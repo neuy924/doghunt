@@ -1,24 +1,49 @@
-# Baygl • Six Walks 1.53.6
+# Baygl • Six Walks 1.69.0
 
-## Midtown update 1.53.1–1.53.6
+## Midnight Manhattan Mystery
 
-- Press I or choose Explore → Performance for frame rate, simulation and drawing times, nearby traffic, estimated art cache size and movement speed. Art memory estimates omit browser and GPU overhead.
-- Press R for keyboard run lock. Stick distance controls five gaits from 1 to 9.5 m/s.
-- Fewer, larger vehicles now move around the player. Traffic is decorative. Distant blocks do not simulate continuously.
-- Adaptive rendering scales back secondary effects under load. Keep the existing deployment URL to retain local saves. Replace all files together and reopen the game online before using offline mode.
+In Midtown (6), open Explore → Midnight Mystery or press N. Start at Times Square. Five lights are missing from the Golden Paw after a storm. Pick any chapter, then Track for a walking trail or Visit to go directly to the clue. Follow the prompts at each stop. Open the mystery again at any time to review the next clue.
 
-## VI · Manhattan After Dark
+* **1.65 • Team.** Select your leader and add or remove companions. The story starts with all four dogs unless you have already chosen a team. Q cycles leaders. Companions follow your route and copy actions outdoors. Your leader plays indoor activities solo. In Midtown Baygl has a longer scent trail and sniff reach, Edie a wider bark, Stella faster bonding and more reach when sitting, and Dino a faster sprint and higher jump.
+* **1.66 • Chapters.** Each case has two stops. Take alternate approaches with Pip, the raccoon and the gull. All dogs can complete every case. After starting, completing Lost & Found, Echo of the Lions, the High Line agility run or the Empire State telescope also solves the first step of its corresponding case.
+* **1.67 • Collection.** Track twelve optional souvenirs. Sniff near each glowing pickup. Completing the set unlocks a golden paw you can switch on and off in Collection.
+* **1.68 • Midnight.** Return through the finale button after restoring five lights. Your selected leader opens the four-dog billboard show. Watch to the reveal or skip to it. Exit before the reveal to keep the finale open. Replay the show or confirm a fresh set of chapters without losing your collection.
+* **1.69 • Saves.** Existing saves are supported. Street restart resets the location and landmark visits, retaining mystery progress, team, medals and souvenirs. Export all walks before upgrading. Keep the existing deployment URL. Replace the complete Pages set and reopen online to install the offline update.
 
-Press 6 or choose Midtown Manhattan. All four dogs can lead. Move with arrows, WASD or the stick. Shift runs, C tiptoes. Q swaps, F barks, X sits, G hops and E points to an unvisited stop. Tap View or press Space to cycle street, exploration and skyline framing. Zoom is available within each view, with a lower limit on wide displays to manage graphics memory.
+## Midtown nights
 
-Explore (J) opens the 36-stop directory. Select a location for an immediate visit or travel on foot. Map (M) opens a north-up map with tappable lights. The street view is isometric. Press V for the camera, Space to shoot and Escape to leave. Photos, encounters and discoveries appear in the shared Journal (P).
+Select walk 6 and open Explore (J) → Midtown nights. Visit any of the ten venues directly or follow a scent from a district walk and enter via Explore on arrival. Use Exit or Escape to return to the street. Your night pass and records persist with your journal. A new playthrough of an activity begins at its first step.
 
-Explore also sets weather and time. A seven-hour evening takes 35 minutes. Selecting a time pauses the clock. Select Midnight screens to go to Times Square at 11:57 pm. The three in-game minutes run for 15 seconds. The clock then returns to sunset.
+Tap a destination in the scene to walk there, or use arrows and WASD. Space or 1 performs the first action, 2 the second and 3 the third. The activity panel lists touch controls.
 
-The grid approximates Midtown at walkable scale. Landmarks are stylised, tower heights are compressed, and many storefronts are imagined. The cinema is retained as a period landmark. Vehicles follow simplified lanes and signals. This release covers exterior exploration. Subway entrances, taxis and the carousel are scenery.
+- **1.59 • Grand Central** — Sniff to reveal scent clues. Walk close and sniff again. Bring the satchel to the clock booth.
+- **1.60 • Rockefeller Center** — Glide through eight gold rings. Use Brake to stop or Spin for a flourish.
+- **1.61 • Bryant Park & NYPL** — Board the carousel for a turn. In the library courtyard, watch five flashes, then repeat the left and right sequence.
+- **1.62 • Empire State** — Ride the elevator, then locate five skyline features with the telescope. Tap a feature or drag and release. H reveals a hint.
+- **1.63 • Edge & High Line** — Step on the five illuminated glass panels. On the High Line approach each obstacle, then jump (G) or walk through the weave gate.
+- **1.64 • Theatre District, Macy’s & Kips Bay** — Perform the eight Broadway cues (F, X, G, P), find five objects in the window, and watch two animated dog shorts. Switch films without losing watched progress during the visit.
 
-Back up before upgrading. Existing v1.43 saves load with an empty Midtown travel log. For offline installation, publish all assets together.
+This is a stylised game map. Landmark activities are self-contained scenes. Skyline positions and architectural proportions are composed for play. The game uses a simplified express subway network.
 
+## Midtown • After dark
+
+Press 6 or choose Midtown. All four dogs can lead. Move with arrows, WASD or the stick. Shift runs, C tiptoes and R toggles keyboard running. Stick radius controls five gaits from 1 to 11.5 m/s. Turn on Zoomies in Explore to raise the top speed to 14 m/s. Q swaps, F barks, X sits and G hops.
+
+1.54 • Ground rendering refreshes exposed strips and indexes nearby animals. The camera pulls back during sprints unless reduced motion is enabled. Press I or choose Explore → Performance for timings and approximate canvas memory. This excludes browser and GPU overhead.
+ 
+1.55 • Explore (J) groups 36 stops into six walks. Tap a map light (M) or a directory entry to follow a scent or visit instantly. E chooses the nearest undiscovered stop if no trail is active. Coloured paws and an arrow guide you. The map shows your route. Distances are straight line estimates. To change goals, choose another stop or end the trail in Explore.
+
+1.56 • Sniff near carts, sit near pigeons and bark to scatter wildlife. Look for ripples on wet streets, steam, subway grates and a visitor during the midnight show.
+
+1.57 • Open Yellow cab & subway in Explore. Cabs travel to discovered stops. Follow a scent to any of 12 subway entrances, then choose Board subway in Explore. Stations have direct connections in this simplified game network. Skip ride arrives immediately. Back cancels.
+
+1.58 • Choose Times Square Superstar in Explore. Start with Enter or the on-screen button. Match 12 prompts using F (bark), X (sit), G (jump) and P (pose) or tap the moves. Bronze begins at 300, silver at 650 and gold at 1000. Best scores are saved per dog. Escape exits.
+
+Tap View or press Space to cycle street, exploration and skyline framing. V opens the camera, Space shoots, Escape exits. Explore controls time and weather. Select Midnight screens to go to Times Square at 11:57 pm. The three in-game minutes run for 15 seconds.
+
+The grid approximates Midtown at walkable scale. Landmarks are stylised, tower heights are compressed and many storefronts are imagined. The cinema is retained as a period landmark. Vehicles follow simplified lanes and signals.
+
+Export before upgrading. Keep the existing deployment URL and replace all assets together. Reopen online and accept the update before going offline.
 
 Open Explore (J) to find activities. Map (M) shows your walk. Menu contains your team, walk selector, journal, motion studio, sound, backup and settings. Q or the portrait swaps dogs. On the bridge, first recruit another dog. Your previous v1.24 saves use the same local keys. Export before replacing files or changing devices.
 
