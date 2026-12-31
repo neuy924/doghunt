@@ -1,6 +1,6 @@
-# Baygl • Three Walks 1.8.0
+# Baygl • Four Walks 1.9.0
 
-A static, installable game for keyboard and touch. All three walks, sound and existing artwork are embedded in index.html. Stella and Edie use two local WebP sprite atlases. No build step or external asset service is required.
+A static, installable game for keyboard and touch. All four walks, sound and existing artwork are embedded in index.html. Stella and Edie use two local WebP sprite atlases. No build step or external asset service is required.
 
 ## Publish on GitHub Pages
 
@@ -27,21 +27,6 @@ Publish each future release as a complete set in one commit at the same address.
 
 For a local test, run `python3 -m http.server 8000` in the extracted folder and open http://localhost:8000/. Opening index.html directly cannot install a service worker. For direct file use, choose the separate standalone HTML edition.
 
-## 1.8.0
-Stella and Edie have separate eight-direction walk, trot and gallop animation atlases plus independent idle and greeting poses. The animal guide has a gait selector. The existing Roosevelt Island quest and save format are preserved. Include both WEBP files when deploying.
+## 1.9.0
 
-
-## Release verification
-
-Base Git commit: 2006478cc427bb15c0878d7f8f2647c2c8a7cc8a (merged PR #1). Original index blob SHA: 32af774eb10ed70eee73457537462851346aefd7.
-
-- 320 independently drawn sprite poses: 2 dogs × (3 gaits × 8 directions × 6 frames + 8 idle poses + 8 greeting poses).
-- Checked each pose for rendered alpha content and visually inspected the 14 source sheets; all seven Frenchie recolors render.
-- Loaded all three walks, exercised keyboard movement, and completed the four-stage side quest using the game action handlers and navigable route. No off-terrain follower samples.
-- Verified export of completed quest, level switch, reload, and offline PWA load.
-- Verified update from the exact merged v1.7.0 at /doghunt/ to v1.8.0, including park/dock progress and the active escort on Roosevelt Island.
-- Tested the standalone file with both new atlases embedded.
-- Idle/greet each use one independently drawn pose per direction, switching between these for social movement. No physical iPhone test. Art review was visual, not a frame-by-frame veterinary biomechanics validation.
-- GitHub publication pending because the integration returned HTTP 403 (Resource not accessible by integration).
-
-For updating the existing doghunt repository, upload index.html, sw.js, stella.webp, edie.webp and README.md in one commit. The manifest and icons are unchanged. Existing saves remain on the same origin. On the game help screen use Check for updates, then Save and update.
+Walk IV • Brooklyn Bridge. Press 4, choose a dog, approach both friends, and bark with Space or F. E reveals a target. M shows remaining birds. Choosing a new leader starts a fresh run.

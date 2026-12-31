@@ -1,11 +1,11 @@
-const root=self.registration.scope,prefix='baygl:'+root+':',key=prefix+'1.8.0'
+const root=self.registration.scope,prefix='baygl:'+root+':',key=prefix+'1.9.0'
 const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable.png','apple-touch-icon.png','stella.webp','edie.webp'].map(f=>new URL(f,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(key)
  try{
  await cache.addAll(assets.map(url=>new Request(url,{cache:'reload'})))
  const page=await cache.match(assets[0])
- if(!(await page.text()).includes('name="baygl-build" content="1.8.0"'))throw Error('Incomplete deployment')
+ if(!(await page.text()).includes('name="baygl-build" content="1.9.0"'))throw Error('Incomplete deployment')
  }catch(error){await caches.delete(key);throw error}
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
