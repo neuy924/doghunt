@@ -1,4 +1,4 @@
-# Baygl • Three Walks 1.6.1
+# Baygl • Three Walks 1.7.0
 
 A static, installable game for keyboard and touch. All three walks, sound and artwork are embedded in index.html. No build step or external asset service is required.
 
