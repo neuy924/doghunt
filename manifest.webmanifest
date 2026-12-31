@@ -1,6 +1,6 @@
 {
- "name":"Baygl • Four Walks","short_name":"Baygl","id":"./","scope":"./","start_url":"./",
- "description":"Explore Mossbell Park, Grand Canal Dock, snowy Roosevelt Island and Brooklyn Bridge with Baygl.",
+ "name":"Baygl • Five Walks","short_name":"Baygl","id":"./","scope":"./","start_url":"./",
+ "description":"Explore Mossbell Park, Grand Canal Dock, snowy Roosevelt Island Brooklyn Bridge and Coney Island with Baygl.",
  "display":"standalone","display_override":["fullscreen","standalone"],
  "background_color":"#112c30","theme_color":"#112c30","lang":"en","categories":["games"],
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
