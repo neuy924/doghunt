@@ -1,4 +1,11 @@
-# Baygl • Six Walks 1.53.0
+# Baygl • Six Walks 1.53.6
+
+## Midtown update 1.53.1–1.53.6
+
+- Press I or choose Explore → Performance for frame rate, simulation and drawing times, nearby traffic, estimated art cache size and movement speed. Art memory estimates omit browser and GPU overhead.
+- Press R for keyboard run lock. Stick distance controls five gaits from 1 to 9.5 m/s.
+- Fewer, larger vehicles now move around the player. Traffic is decorative. Distant blocks do not simulate continuously.
+- Adaptive rendering scales back secondary effects under load. Keep the existing deployment URL to retain local saves. Replace all files together and reopen the game online before using offline mode.
 
 ## VI · Manhattan After Dark
 
