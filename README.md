@@ -1,4 +1,4 @@
-# Baygl • Five Walks 1.17.0
+# Baygl • Five Walks 1.23.0
 
 A static, installable game for keyboard and touch. All five walks, sound and existing artwork are embedded in index.html. Stella and Edie use two local gait sheets and a shared action atlas. No build step or external asset service is required.
 
@@ -27,13 +27,13 @@ Publish each future release as a complete set in one commit at the same address.
 
 For a local test, run `python3 -m http.server 8000` in the extracted folder and open http://localhost:8000/. Opening index.html directly cannot install a service worker. For direct file use, choose the separate standalone HTML edition.
 
-## 1.17.0
+## 1.23.0
 
-Walk IV • Brooklyn Bridge. Press 4, choose a dog, approach both friends, and bark with Space or F. E reveals a target. M shows remaining birds. Choosing a new leader starts a fresh run.
+Walk IV • Brooklyn Bridge. Press 4, choose a dog, approach both friends, and bark with Space or F. E reveals a target. M shows remaining birds. Choosing a new starter from the level selection starts a fresh run. During play, the portrait swaps leaders without restarting.
 
 ## Motion
 Press B for Motion. D cycles dogs. Up and down change motion, left and right rotate. Space pauses, comma and period step, S changes speed and Esc closes.
-Use F for Bark, X for Sit and E for Sniff. Moving gets up. Space performs a contextual action on walks I–III. On the bridge, Space barks and Q hops. The hop is cosmetic and respects collisions.
+Use F for Bark, X for Sit and E for Sniff. Moving gets up. Space performs a contextual action on walks I–III. On the bridge, Space barks, Q swaps and G hops. The hop is cosmetic and respects collisions.
 Deploy actions.webp, edie.webp and stella.webp alongside the updated index.html and sw.js.
 
 ## Updates since 1.10
@@ -46,4 +46,17 @@ Deploy actions.webp, edie.webp and stella.webp alongside the updated index.html 
 - After the bridge is cleared, press R or tap Keep walking to look for remaining keepsakes.
 
 ## Coney Island
-Deploy dino.webp too. Select walk 5. Sniff (E) tracks Dino. Walk near each group and Bark (F) until the area clears. Space cycles three zoom levels. Trails lists destinations and Map tracks nearby landmarks. Journal switches the lead dog. The aquarium exterior is explorable. The amusement rides are scenery in this build. Saved progress includes the rescue stage and remaining threats.
+Deploy dino.webp too. Select walk 5. Sniff (E) tracks Dino. Walk near each group and Bark (F) until the area clears. Space cycles three zoom levels. Trails lists destinations and Map tracks nearby landmarks. Journal switches the lead dog. The aquarium exterior is explorable. Six rides are playable. Saved progress includes the rescue stage and remaining threats.
+
+## Coney Island • Park guide
+
+Choose 5, then tap Park or press R. Rides and Arcade offer a walking trail or an optional express trip to each entrance. I boards at a nearby gate. On a ride, steer with the stick or arrows, use the action button or Space and take a picture with Photo or C. Escape leaves. The full pack boards together unless Solo is selected in Pack.
+
+- v1.18 • Q or the portrait cycles recruited dogs on Brooklyn Bridge and available dogs on Coney Island. G hops on the bridge. The Wonder Wheel has fixed and swinging cabins, six sightings and an automatic summit photo.
+- v1.19 • Time the stars on Cyclone, catch brass rings on B&B Carousell and steer into the marked bumper car.
+- v1.20 • Rescue Dino at Stillwell Avenue, Nathan’s and Steeplechase Pier. Dino then joins the party and can lead on Coney Island. Choose the sunset finale at the Wonder Wheel and complete the full ride.
+- v1.21 • Electric Eden Raceway, Leti’s Treasure and six arcade cabinets. The arcade is on the boardwalk near Stillwell. Finish sessions for tickets. Pack also contains the prize counter.
+- v1.22 • Pack lets you set the light or choose Auto to progress from morning to fireworks. Time advances during exploration. The sunset finale selects sunset manually.
+- v1.23 • Track one of seven optional stories from Quests. Follow the gold dots and use the indicated action near the marker. For the unicorn, select Sunset first. To photograph the walk use Shift + C, Album, or Photo at an active photography stop. Album holds eight images. Tap a photo to download it before it rotates out.
+
+The PWA folder is intended for HTTPS or localhost. Opening its index.html directly may block pictures. Use the separate standalone HTML for file-based play. The park and rides are stylised, and Dino currently uses a smaller set of poses than the original trio. Park activities, rewards and Dino are exclusive to Walk V. Restarting Walk V clears its collection and album. Export before restarting.
