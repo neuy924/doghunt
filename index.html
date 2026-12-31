@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Baygl • Four Walks</title>
-<meta name="baygl-build" content="1.9.1">
+<meta name="baygl-build" content="1.9.2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Baygl">
@@ -65,7 +65,7 @@ main{height:min(64dvh,160vw);margin-top:-16dvh}
 let $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),{sin,cos,hypot,abs,min,max,floor,round,PI,atan2}=Math
 let W,H,t=0,seed=60616,ink='#203443',cream='#fff0c1',gold='#ffd164',red='#d04438',dark='#783338',wood='#925339',light='#efad63'
 var mapDrawn=false
-function resize(){mapDrawn=false;H=360;W=min(960,max(202,round(360*c.clientWidth/max(1,c.clientHeight))));c.width=W;c.height=H;g.imageSmoothingEnabled=false}
+let bridgeScale=1;function resize(){mapDrawn=false;H=360;W=min(960,max(202,round(360*c.clientWidth/max(1,c.clientHeight))));c.width=W*bridgeScale;c.height=H*bridgeScale;g.scale(bridgeScale,bridgeScale);g.imageSmoothingEnabled=false}
 onresize=resize;resize()
 function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 function box(x,y,w,h,k){g.fillStyle=k;g.fillRect(round(x),round(y),round(w),round(h))}
@@ -716,7 +716,7 @@ at(m,176,()=>{oval(0,0,25,7,'#10232b');if(sprites.length)terrier(0,0,false,false
 let lines=mode==='win'?['The old tower calls across the park.',seen.size+' landmarks  ·  '+count(treats)+' biscuits','Keep exploring for secrets.']:['Find the three buried bells.','Sniff to follow a scent. Dig at a glint.','Open Trails to choose a destination.']
 lines.forEach((s,i)=>label(s,m,200+17*i,min(11,(w-14)/(s.length*.62)),cream))
 box(m-82,251,164,29,gold);label(mode==='win'?'Keep exploring':seen.size?'Continue walk':'Start walk',m,270,14,ink)
-label('TAP  /  SPACE     •     v1.9.1',m,300,9,gold)}
+label('TAP  /  SPACE     •     v1.9.2',m,300,9,gold)}
 let mapCache
 function atlas(){
 let w=min(W-10,440),m=W/2,s=min(1.59,(w-14)/256),y=45+101-64*s
@@ -737,29 +737,30 @@ label('Controls and settings',m,333,9,'#d7c6a1')}
 const drawer=$('drawer'),listBody=$('bodyList')
 let trailTab=0,opening=false
 const walkNames=['Mossbell Park','Grand Canal Dock','Roosevelt Island','Brooklyn Bridge']
-const spanKey='baygl.brooklyn.1', spanNames=['Baygl','Edie','Stella'],spanLen=2480
-const flock=[[128,14],[190,-147],[238,140,1],[416,-102],[482,-152,1],[540,194],[683,-193,1],[743,53],[887,90,1],[932,157,1],[980,-77],[1193,-42],[1293,152,1],[1370,-65],[1466,70],[1511,31,1],[1655,-156,1],[1732,77],[1880,197],[1920,-185],[2073,70,1],[2165,-80],[2288,177],[2352,30,1],[2410,-54,1]].map(([x,y,p],id)=>({x,y,p,id}))
+const spanKey='baygl.brooklyn.1', spanNames=['Baygl','Edie','Stella'],spanLen=12800
+const flock=[[128,14],[480,-168],[932,155,1],[1470,-84],[1970,-237,1],[2440,182],[2920,-213,1],[3390,145],[3960,228,1],[4500,-84,1],[4810,-187],[5430,112],[6020,231,1],[6400,-216],[6890,77],[7610,206,1],[8100,-177,1],[8680,119],[9320,224],[9910,-246],[10370,198,1],[10930,-165],[11530,196],[12090,39,1],[12680,-101,1]].map(([x,y,p],id)=>({x,y,p,id}))
 let bridgeOn=false,span,choice=0,previousRun=null
 function validSpan(r){
- return r&&[r.x,r.y].every(Number.isFinite)&&r.x>=0&&r.x<=spanLen&&abs(r.y)<=281&&
+ return r&&[r.x,r.y].every(Number.isFinite)&&r.x>=0&&r.x<=spanLen&&abs(r.y)<=430&&
  [r.team,r.gone].every((a,i)=>Array.isArray(a)&&a.length<=(i?flock.length:3)&&new Set(a).size===a.length&&a.every(k=>Number.isInteger(k)&&k>=0&&k<(i?flock.length:3)))&&r.team.length>0
 }
 function spanRead(){try{let r=JSON.parse(localStorage.getItem(spanKey));if(validSpan(r))return r}catch{}return null}
 function spanSave(){
  if(!span||restoring)return
  let {x,y}=span.dogs[0]
- try{localStorage.setItem(spanKey,JSON.stringify({x,y,team:span.dogs.map(d=>d.k),gone:span.gone,wait:Object.fromEntries(span.gone.map(id=>[id,max(0,span.back[id]-span.elapsed)]))}))}catch{unsaved=true}
+ try{localStorage.setItem(spanKey,JSON.stringify({x,y,length:spanLen,team:span.dogs.map(d=>d.k),gone:span.gone,wait:Object.fromEntries(span.gone.map(id=>[id,max(0,span.back[id]-span.elapsed)]))}))}catch{unsaved=true}
 }
 function spanSelect(){
- if(bridgeOn&&mode==='pick')return;save();bridgeOn=true;span=null;previousRun=spanRead();choice=0;menu('pick')
+ if(bridgeOn&&mode==='pick')return;save();bridgeOn=true;bridgeScale=2;resize();span=null;previousRun=spanRead();choice=0;menu('pick')
  $('act').hidden=true;$('bark').hidden=false
 }
 function spanStart(k){
  let r=k===3?previousRun:{team:[k],x:48,y:0,gone:[]}
  if(!r)return
+ if(k===3&&r.length!==spanLen)r={...r,x:Math.min(spanLen,r.x*spanLen/2480),y:r.y*1.48}
  let others=[0,1,2].filter(i=>i!==r.team[0])
  span={dogs:r.team.map((k,i)=>({k,x:max(0,r.x-i*57),y:r.y,dir:2,q:0})),
- friends:others.map((k,i)=>({k,x:i?1110:334,y:i?52:-42,dir:-1,q:0})).filter(d=>!r.team.includes(d.k)),
+ friends:others.map((k,i)=>({k,x:i?5340:1260,y:i?104:-76,dir:-1,q:0})).filter(d=>!r.team.includes(d.k)),
  gone:r.gone.slice(),back:Object.fromEntries(r.gone.map(id=>[id,Number.isFinite(r.wait?.[id])?max(0,min(40,r.wait[id])):22+id%19])),elapsed:0,flight:[],bark:-10,hint:0,msg:'Find your friends  •  Bark at birds',until:t+4}
  menu('');spanSave()
 }
@@ -777,10 +778,10 @@ function woof(k,i){
  v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(.24,s+.022);v.gain.exponentialRampToValueAtTime(.001,s+.19)
  a.connect(v);v.connect(audio.destination);a.start(s);a.stop(s+.2)
 }
-const towers=[610,1870]
+const towers=[3200,9600]
 function deckEdge(x){
  let d=min(...towers.map(s=>abs(x-s)))
- return 211+max(0,min(1,(173-d)/98))*70
+ return 320+max(0,min(1,(430-d)/280))*110
 }
 function birdState(o){
  let s=span.elapsed*1.35+o.id*2.7,p=o.p
@@ -878,7 +879,16 @@ function spanBird(o,fly=false){
 function spanMove(d,u,v){
  let h=hypot(u,v);d.moving=h>.001
  if(!d.moving)return
- d.x+=u;d.y=max(-deckEdge(d.x),min(deckEdge(d.x),d.y+v));d.q+=h/(d.k===1?52:69);d.dir=round(atan2(u+.5*v,-v*.46+.23*u)*4/PI)
+ let nx=d.x+u
+ // Split the path around the central masonry pier and slide along its face.
+ for(let pier of towers){
+ if(abs(nx-pier)<53&&abs(d.y+v)<63){
+ if(abs(d.x-pier)>=53){
+ nx=pier+Math.sign(d.x-pier)*53
+ v+=(Math.sign(d.y)||Math.sign(v)||1)*abs(u)
+ }else v=(Math.sign(d.y)||1)*63-d.y
+ }}
+ d.x=nx;d.y=max(-deckEdge(d.x),min(deckEdge(d.x),d.y+v));d.q+=h/(d.k===1?52:69);d.dir=round(atan2(u+.5*v,-v*.46+.23*u)*4/PI)
 }
 function spanTick(dt){
  span.elapsed+=dt
@@ -887,7 +897,7 @@ function spanTick(dt){
  let u=joy[0]+(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),v=joy[1]+(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0)
  let x=.46*u-.5*v,y=.23*u+v,m=throttle(min(1,hypot(u,v))),speed=m*(keys.KeyC?58:keys.ShiftLeft||keys.ShiftRight||joy[0]||joy[1]?218:148)
  let scale=dt*speed/max(.001,hypot(x,y))
- spanMove(a,max(-a.x,min(spanLen-a.x,x*scale)),max(-281-a.y,min(281-a.y,y*scale)))
+ spanMove(a,max(-a.x,min(spanLen-a.x,x*scale)),max(-430-a.y,min(430-a.y,y*scale)))
  a.speed=speed
  for(let d of b.friends)if(spanDist(a,d)<76){
  b.dogs.push(d);b.friends=b.friends.filter(z=>z!==d);chime();spanMsg(spanNames[d.k]+' joined the pack!');spanCheck()}
@@ -901,7 +911,7 @@ function spanTick(dt){
  dx+=(gap>.01?(d.x-lead.x)/gap:1)*force
  dy+=(gap>.01?(d.y-lead.y)/gap:0)*force
  }}
- spanMove(d,max(-d.x,min(spanLen-d.x,dx)),max(-281-d.y,min(281-d.y,dy)));d.speed=f*r/max(dt,.001)
+ spanMove(d,max(-d.x,min(spanLen-d.x,dx)),max(-430-d.y,min(430-d.y,dy)));d.speed=f*r/max(dt,.001)
  }
  b.flight=b.flight.filter(o=>t-o.start<1.3)
 }
@@ -910,7 +920,7 @@ function spanStroke(x,y,X,Y,k,r=1){
 }
 let eastView
 function spanSky(pos){
- let shift=round(pos*.035)
+ let shift=round(pos*90/spanLen)
  if(!eastView||eastView.width!==W+96){
  eastView=newCan(W+96,360)
  let prev=g;g=eastView.getContext('2d')
@@ -993,46 +1003,60 @@ function granite(){
  box(1,-415,15,11,'#284875');for(let i=0;i<12;i++)box(3+i%4*3,-414+floor(i/4)*3,1,1,cream)
 }
 function spanScene(){
- let b=span,a=b.dogs[0],cx=round(W*.43-a.x-a.y*.5),cy=round(253+a.x*.23-a.y*.445)
+ let b=span,a=b.dogs[0]
+ const zoom=.75,view=W/zoom
+ let cx=round(view*.45-a.x-a.y*.5),cy=round(308+a.x*.23-a.y*.59)
  spanSky(a.x)
+ g.save();g.scale(zoom,zoom)
  let X=(s,l)=>cx+s+l*.5,Y=(s,l)=>cy-s*.23+l*.46
  let stroke=(s,l,h,z,r,j,c,w)=>spanStroke(X(s,l),Y(s,l)-h,X(z,r),Y(z,r)-j,c,w)
  let strip=(s,z,l,r,k)=>poly(k,X(s,l),Y(s,l),X(z,l),Y(z,l),X(z,r),Y(z,r),X(s,r),Y(s,r))
- let lo=floor((-cx-320)/12)*12,hi=W-cx+320
+ let lo=floor((-cx-450)/24)*24,hi=view-cx+450
  const steel='#283248',shine='#ebaf73'
- // Five traffic lanes, plus the protected two-way cycleway.
- for(let sign of [-1,1]){
- let offset=sign<0?70:21
- g.save();g.translate(0,offset)
- strip(lo,hi,sign*205,sign*381,'#42465e')
- if(sign<0){strip(lo,hi,-380,-327,'#35807b');stroke(lo,-327,0,hi,-327,0,cream,3)}
- for(let j=0;j<3;j++){
- let l=sign*(235+j*55)
- for(let x=lo;x<hi;x+=36)stroke(x,l+sign*25,1,x+18,l+sign*25,1,j===2?gold:cream,1)
- if(sign<0&&j===2)continue
- for(let i=0;i<15;i++){
- let z=((i*251+j*73+sign*t*(105+j*15))%3765+3765)%3765-550
- if(z<lo||z>hi)continue
- at(X(z,l),Y(z,l),()=>{
- g.transform(1,-.23,0,1,0,0)
- let color=[gold,'#be4d44','#7599a3','#fcddaf',steel][(i+j)%5]
- box(-23,-5,46,9,steel);box(-16,-15,29,9,color);box(-13,-14,23,7,'#24394d');box(-3,-14,2,7,color)
- box(-23,-8,46,8,color);box(-22,-8,43,1,cream);box(sign*20,-7,3,3,cream)
- for(let n of [-14,14]){oval(n,1,5,5,'#202436');oval(n,1,2,2,'#8894a5')}})
- }}
- g.restore()
- }
+ bridgeTraffic(lo,hi,X,Y,stroke,strip)
+ // Stagger timber joints and keep every plank and nail in world coordinates.
  for(let i=lo;i<hi;i+=12){
- let h=deckEdge(i)+23,r=deckEdge(i+12)+23
+ let h=deckEdge(i)+23,r=deckEdge(i+12)+23,n=abs(i/12),grain=(n*31+n*n*13)%17
  let plank=(k,left,right)=>poly(k,X(i,left*h),Y(i,left*h),X(i+12,left*r),Y(i+12,left*r),X(i+12,right*r),Y(i+12,right*r),X(i,right*h),Y(i,right*h))
- plank('#895340',-1,1)
- stroke(i+6,-h,0,i+6,h,0,['#ce895f','#dfa26e','#de9967','#d49465','#e6ac79','#ce9067','#da9461'][abs(i/12)%7],12)
- stroke(i,-h,0,i,h,0,'#764339',1.3);stroke(i+2,-h,0,i+2,h,0,'#ffce87',1)
- for(let j=-202;j<=203;j+=67){
+ plank(['#ce9067','#d99c6b','#d39567','#dd9e71','#cf8c5e','#d19667','#dea673'][grain%7],-1,1)
+ stroke(i,-h,0,i,h,0,'#80543ccc',1.45);stroke(i+2,-h,0,i+2,h,0,'#ffe2ac99',1)
+ for(let j=-400;j<=400;j+=80){
  let l=j+abs(i*7+j)%30
- stroke(i+5,l,0,i+5,l+24,0,'#98523655',1)
- stroke(i+8,l+8,0,i+8,l+31,0,'#ffe29e69',1)
- box(X(i+6,j),Y(i+6,j),2,1,'#804739')}
+ if(abs(l)+36>=h)continue
+ stroke(i+5,l,0,i+5,l+24,0,'#9b50384f',1)
+ stroke(i+8,l+8,0,i+8,l+34,0,'#ffe29e69',1)
+ if(j%160===0){
+ box(X(i+6,j),Y(i+6,j),2,1,'#794532')
+ if((n+j/160)%3===0)stroke(i,j,0,i+12,j,0,'#88543e',1)}
+ }
+ }
+ for(let i=floor(lo/720)*720;i<hi;i+=720){
+ for(let side of [-1,1]){
+ let l=side*(deckEdge(i)+19)
+ stroke(i,l,0,i+75,l+65,0,'#5634502e',6)
+ }
+ }
+ // Worn edge strips, expansion joints, side shadows and distance plaques.
+ for(let i=lo;i<hi;i+=24){
+ for(let side of [-1,1]){
+ let l=side*deckEdge(i),r=side*deckEdge(i+24)
+ stroke(i,l,0,i+24,r,0,'#7c3f3170',6)
+ stroke(i,l,0,i+24,r,0,'#ffcc80',2)
+ if(side<0){
+ stroke(i,l,0,i+14,l+41,0,'#4732494a',3)
+ stroke(i+14,l+41,0,i+38,r+41,0,'#4732494a',4)
+ }}
+ if(i%960===0){
+ let l=deckEdge(i)
+ stroke(i,-l,0,i,l,0,'#503537',6);stroke(i,-l,1,i,l,1,'#a37458',3)
+ for(let j=-l;j<l;j+=32)box(X(i,j),Y(i,j)-2,2,2,'#ffd392')
+ }}
+ for(let i=800;i<spanLen;i+=800)if(i>=lo&&i<=hi){
+ let y=-deckEdge(i)+25
+ at(X(i,y),Y(i,y),()=>{
+ g.transform(1,-.23,0,1,0,0)
+ box(-48,-24,96,23,'#503839');box(-46,-22,92,18,'#25515a')
+ label(i===3200?'NY TOWER':i===9600?'BK TOWER':i===6400?'MIDSPAN':'BK  '+round(i/spanLen*100)+'%',0,-9,12,'#ffde97')})
  }
  for(let side of [-1,1]){
  g.save()
@@ -1047,7 +1071,7 @@ function spanScene(){
  stroke(i,l,30,i+24,r,2,steel,2)
  stroke(i,l,2,i+24,r,30,steel,2)
  stroke(i,l,34,i+24,r,34,steel,5);stroke(i,l,37,i+24,r,37,shine,2)
- if(i%240===0&&side<0)at(X(i,l),Y(i,l),()=>{
+ if(i%360===0&&side<0)at(X(i,l),Y(i,l),()=>{
  box(-6,-18,12,18,steel);box(-2,-81,5,68,steel);box(-1,-81,1,64,shine)
  for(let d of [-1,1]){
  spanStroke(0,-64,15*d,-77,steel,3)
@@ -1055,30 +1079,41 @@ function spanScene(){
  poly(steel,-9,-15,0,-24,10,-15)})}
  oval(0,-83,3,4,gold)})
  }
- for(let l of [side*232,side*377]){
- if(side===1)g.globalAlpha=l>300?.12:.21
+ for(let l of [side*337,side*512]){
+ let far=abs(l)>400
+ g.globalAlpha=side===1?(far?.14:.24):(far?.74:.97)
+ let anchor=far?side*500:side*32
  for(let tower of towers){
- for(let j=-7;j<=7;j++)if(j)stroke(tower,l,250,tower+j*80,l,l< -300?-70:0,steel,1)
- for(let j=-630;j<630;j+=42){
- let h=v=>33+217*(1-abs(v)/630)**2,s=tower+j
- if(s<lo-42||s>hi)continue
- stroke(s,l,l< -300?-70:0,s,l,h(j),steel,2)
- stroke(s,l,h(j),s+42,l,h(j+42),steel,7);stroke(s,l,h(j)+2,s+42,l,h(j+42)+2,shine,2)
- box(X(s,l)-2,Y(s,l)-h(j)-4,5,8,steel);box(X(s,l)-1,Y(s,l)-h(j)-4,1,7,cream)}
+ for(let j=-9;j<=9;j++)if(j){
+ let s=tower+j*155
+ if(max(tower,s)<lo||min(tower,s)>hi)continue
+ stroke(tower,anchor,367,s,l,far?-46:4,steel,1.5)
  }}
+ // Continuous main and side spans. Interpolate between saddles and anchorages.
+ function cable(s){
+ let x=max(0,min(spanLen,s)),p=(x-6400)/3200
+ let f=abs(p)<=1?p*p:((2-abs(p))**1.6)
+ return [l+(anchor-l)*f,32+335*f]
+ }
+ for(let i=max(0,floor(lo/80)*80);i<min(spanLen,hi);i+=80){
+ let [l0,z0]=cable(i),[l1,z1]=cable(i+80)
+ stroke(i,l0,z0,i+80,l1,z1,steel,far?6:9)
+ stroke(i,l0,z0+2,i+80,l1,z1,'#da9f6b',far?1:2)
+ stroke(i,l0,z0,i,l,far?-52:0,steel,2)
+ box(X(i,l0)-3,Y(i,l0)-z0-5,6,10,steel)
+ box(X(i,l0)-1,Y(i,l0)-z0-4,2,7,'#ebc293')
+ }
+ }
  g.restore()
  }
  for(let s of towers)if(s>=lo&&s<=hi){
- at(X(s,0),Y(s,0),()=>{
- g.transform(1,.47,0,.76,0,0)
- g.globalAlpha=.34+.66*min(1,max(0,(abs(a.x-s)-80)/94))
- granite()})
+ bridgeTower(X(s,0),Y(s,0),s)
  }
  for(let end of [-20,spanLen+20]){
  if(end<lo||end>hi)continue
- for(let l=-228;l<231;l+=24)stroke(end,l,0,end,l,36,steel,4)
- stroke(end,-231,35,end,231,35,steel,6)
- stroke(end,-231,37,end,231,37,shine,2)
+ for(let l=-336;l<340;l+=24)stroke(end,l,0,end,l,36,steel,4)
+ stroke(end,-340,35,end,340,35,steel,6)
+ stroke(end,-340,37,end,340,37,shine,2)
  at(X(end,0),Y(end,0),()=>{
  box(-3,-93,6,93,steel);panel(-40,-99,80,24);label(end<0?'MANHATTAN':'BROOKLYN',0,-83,12,gold)})
  }
@@ -1088,7 +1123,7 @@ function spanScene(){
  let visible=birdList()
  let depth=d=>Y(d.x,d.y)
  for(let d of [...visible,...b.dogs,...b.friends].sort((a,b)=>depth(a)-depth(b))){
- if(X(d.x,d.y)<-65||X(d.x,d.y)>W+65)continue
+ if(X(d.x,d.y)<-65||X(d.x,d.y)>view+65)continue
  at(X(d.x,d.y),depth(d),()=>{
  if(d.id!==undefined){spanBird(d,false);return}
  let waiting=b.friends.includes(d)
@@ -1101,11 +1136,18 @@ function spanScene(){
  at(X(o.x,o.y)+o.flip*f*215,depth(o)+(o.p?f*f*370-f*180:-f*223),()=>{g.scale(1-f*.56,1-f*.56);g.globalAlpha=min(1,max(0,(1.27-f)*4));if(o.p)g.rotate(sin(f*4)*.36);spanBird(o,true)})}
  let target=[...b.friends,...visible.filter(o=>!o.returning)].sort((x,y)=>spanDist(a,x)-spanDist(a,y))[0]
  if(target&&(b.hint>t||spanDist(a,target)>160)){
- let theta=atan2(depth(target)-depth(a),X(target.x,target.y)-X(a.x,a.y))
- at(X(a.x,a.y)+67*cos(theta),depth(a)+67*sin(theta),()=>{g.rotate(theta);poly(steel,14,0,-10,-12,-6,0,-10,12);poly(gold,10,0,-7,-8,-3,0,-7,8)})}
- panel(7,7,105,34);label('BIRDS  '+b.gone.length+'/'+flock.length,59,21,11,gold);label('PACK   '+b.dogs.length+'/3',59,34,10)
- panel(7,41,105,16);label(spanNames[a.k],59,53,10,'#88f4ce')
- if(b.until>t){let w=min(W-14,b.msg.length*6+18);panel((W-w)/2,321,w,23);label(b.msg,W/2,337,min(11,(w-8)/(.62*b.msg.length)))}
+ let dx=X(target.x,target.y)-X(a.x,a.y),dy=depth(target)-depth(a)
+ let theta=atan2(dy,dx)
+ if(b.hint>t){
+ let len=hypot(dx,dy)
+ for(let j=96;j<min(720,len-28);j+=24){
+ let x=X(a.x,a.y)+j*cos(theta),y=depth(a)+j*sin(theta)
+ oval(x,y,5,4,'#193b43');oval(x,y,3,2,'#ffe792')
+ }}
+ for(let p of towers)if(abs(a.x-p)<120&&abs(a.y)<65&&(a.x-p)*(target.x-p)<0)theta=atan2(.46*(Math.sign(a.y)||1),.5*(Math.sign(a.y)||1))
+ at(X(a.x,a.y)+67*cos(theta),depth(a)+67*sin(theta),()=>{g.rotate(theta);poly('#122633',20,0,-14,-16,-10,0,-14,16);poly('#fff8bb',13,0,-8,-10,-5,0,-8,10);poly('#fd9428',8,0,-4,-5,-2,0,-4,5)})}
+ g.restore()
+ bridgeHUD(b,a)
 }
 function spanCard(){
  let m=W/2,w=min(W-14,400),x=m-w/2
@@ -1127,7 +1169,7 @@ function spanCard(){
  label('MANHATTAN    →    BROOKLYN',m,196,11,gold)
  box(x+10,205,w-20,79,'#a36b4e')
  for(let j of towers)box(x+12+(w-24)*j/spanLen,205,2,79,'#d39160')
- let dot=(d,k,r)=>oval(x+12+(w-24)*d.x/spanLen,244+d.y*.125,r,r,k)
+ let dot=(d,k,r)=>oval(x+12+(w-24)*d.x/spanLen,244+d.y*.08,r,r,k)
  for(let o of birdList())if(!o.returning)dot(o,o.p?'#192139':cream,3)
  for(let d of span.friends)dot(d,gold,5)
  dot(span.dogs[0],'#65ffd0',5)
@@ -1163,6 +1205,285 @@ function spanKeys(e){
 }
 $('bark').onpointerdown=spanBark
 $('bark').onclick=e=>{if(!e.detail)spanBark()}
+
+// The tower is a single cached, extruded stone mask. Fade the composite so
+// mortar, intrados and capstones retain their contrast as the party passes.
+let brooklynStone92
+function bridgeTower(x,y,s){
+ if(!brooklynStone92){
+  const c=newCan(680,1080),p=c.getContext('2d')
+  p.translate(340,760)
+  const pt=(s,l,h)=>[s+.5*l,.46*l-.23*s-h]
+  function polygon(fill,...v){
+   p.beginPath()
+   for(let q of v)p.lineTo(...q)
+   p.closePath();p.fillStyle=fill;p.fill()
+  }
+  function block(s,r,l,u,z,h,face,side,top){
+   polygon(side,pt(s,u,z),pt(r,u,z),pt(r,u,h),pt(s,u,h))
+   polygon(face,pt(s,l,z),pt(s,u,z),pt(s,u,h),pt(s,l,h))
+   if(h<200){
+    polygon(top,pt(s,l,h),pt(-35,l,h),pt(-35,u,h),pt(s,u,h))
+    polygon(top,pt(-35,u-4,h),pt(r,u-4,h),pt(r,u,h),pt(-35,u,h))
+   }else polygon(top,pt(s,l,h),pt(r,l,h),pt(r,u,h),pt(s,u,h))
+  }
+  const rect=(x,y,w,h,k)=>{p.fillStyle=k;p.fillRect(x,y,w,h)}
+  const wall=new Path2D()
+  wall.moveTo(-542,64)
+  for(const mid of [-250,250]){
+   wall.lineTo(mid-208,mid>0?0:64);wall.lineTo(mid-208,-94)
+   wall.quadraticCurveTo(mid-208,-220,mid,-310)
+   wall.quadraticCurveTo(mid+208,-220,mid+208,-94)
+   wall.lineTo(mid+208,mid<0?0:64)
+  }
+  wall.lineTo(542,64);wall.lineTo(542,-380);wall.lineTo(-542,-380);wall.closePath()
+  function facade(s){
+   p.setTransform(.5,.46,0,1,340+s,760-.23*s)
+  }
+  // Ribbed inner vaults, with the recess shaded more deeply than the arrises.
+  for(let s=35;s>=-35;s-=2){
+   p.save();facade(s)
+   p.fillStyle=s===35?'#493747':s===33||s===-29?'#997562':s===17||s===-9?'#463849':s>19?'#604e56':s>-14?'#574653':'#725756'
+   p.fill(wall);p.restore()
+  }
+  for(const l of [-458,42,542]){
+   let top=l===542?380:94
+   for(let z=l===42?0:-64;z<top;z+=13){
+    for(let i=0;i<2;i++){
+     let s=-35+i*35
+     polygon(['#665361','#755e61','#594754','#826760'][(i*7+z+72)%4],pt(s,l,z),pt(s+35,l,z),pt(s+35,l,z+12),pt(s,l,z+12))
+    }
+   }
+  }
+  p.save();facade(-35);p.clip(wall)
+  rect(-542,-380,1084,445,'#654c4a')
+  let stone=['#ad866c','#b28f76','#bd9a79','#c7a887','#b89573','#b58d6f','#ccaa80','#b79377']
+  for(let j=0;j<35;j++){
+   let yy=-380+j*13
+   for(let i=0;i<24;i++){
+    let xx=-590+50*i+(j%2)*25
+    let seed=(i*41+j*17+i*j*21)%83
+    rect(xx,yy,48,12,stone[seed%8]);rect(xx,yy,48,1,'#eed0a0')
+    rect(xx,yy+1,2,11,'#edd0a280');rect(xx,yy+10,48,2,'#674b4433')
+    rect(xx+4+seed%18,yy+2+seed%7,4+seed%17,1,'#684d4938')
+    rect(xx+10+seed%30,yy+2+seed%5,5,1,'#f9d99d8a')
+   }
+  }
+  for(const mid of [-250,250]){
+   for(const sign of [-1,1]){
+    // Individual wedge-shaped voussoirs follow the same curve as the vault.
+    function arch(i,w){
+     let a=i/20
+     return [mid+sign*(208+w)*(1-a*a),-94-(252*a-36*a*a)*(216+w)/216]
+    }
+    for(let i=0;i<20;i++){
+     polygon('#604744',arch(i,0),arch(i,27),arch(i+1,27),arch(i+1,0))
+     polygon(i%3?'#dfba8a':'#d1a878',arch(i,5),arch(i,24),arch(i+.91,24),arch(i+.91,5))
+     polygon('#ffe4ac',arch(i,24),arch(i,27),arch(i+1,27),arch(i+1,24))
+     polygon('#987053',arch(i,3),arch(i,6),arch(i+1,6),arch(i+1,3))
+    }
+    let edge=mid+sign*208
+    for(let z=-94;z<64;z+=13){
+     rect(edge,z,sign*26,12,'#d7ad81')
+     rect(edge,z,sign*5,13,'#805b48')
+     rect(edge+sign*23,z,sign*3,13,'#f8cb93')
+    }
+   }
+   polygon('#92674e',[mid-22,-332],[mid+22,-332],[mid+9,-300],[mid-9,-300])
+   polygon('#f0c797',[mid-18,-333],[mid+18,-333],[mid+6,-304],[mid-6,-304])
+  }
+  for(let z of [-364,-348,-98,-18]){
+   rect(-542,z,1084,7,'#785445');rect(-542,z,1084,2,'#f1c48b')
+   rect(-542,z+7,1084,4,'#42334645')
+  }
+  p.restore()
+  // Only the side piers descend to the lower road. The center pier
+  // disappears into the elevated timber deck at grade.
+  for(let l of [-500,0,500]){
+   for(let z of (l?[-36,-25,-2,89]:[0,12,89])){
+    block(-39,38,l-46,l+46,z,z+6,'#997258','#594759','#ebc397')
+   }
+  }
+  block(-39,39,-547,547,371,383,'#b38969','#70565a','#ecc8a1')
+  for(let l of [-500,0,500]){
+   block(-37,37,l-43,l+43,383,396,'#bd9270','#675356','#f6d5aa')
+   block(-40,40,l-46,l+46,396,401,'#956f5c','#594651','#f4c996')
+   block(-19,19,l-24,l+24,401,409,'#554557','#302c40','#a88069')
+  }
+  rect(-1,-470,3,62,'#312b41');rect(0,-470,1,62,'#e5bf89')
+  for(let i=0;i<13;i++)for(let j=0;j<53;j++){
+   rect(j+2,-468+i*2+Math.round(2*Math.sin(j/9)),1,2,j<22&&i<7?'#283860':i%2?'#fff5cd':'#bd443b')
+  }
+  for(let j=0;j<5;j++)for(let i=0;i<3;i++)rect(5+j*4,-465+i*4+Math.round(2*Math.sin(j*4/9)),1,1,'#fffad3')
+  brooklynStone92=c
+ }
+ let img=brooklynStone92
+ let masks=[]
+ for(let d of [...span.dogs,...span.friends,...birdList()]){
+ let dx=d.x-s
+ if(dx< -55||dx>565)continue
+ let px=340+dx+.5*d.y,py=760-.23*dx+.46*d.y
+ if(px< -90||px>770)continue
+ masks.push([px,py-(d.k===undefined?16:27),d.k===undefined?58:106,Math.min(1,(dx+55)/38)])
+ }
+ if(masks.length){
+ let layer=bridgeTower.scratch??=newCan(680,1080),ctx=layer.getContext('2d')
+ ctx.clearRect(0,0,680,1080);ctx.drawImage(img,0,0)
+ ctx.save();ctx.globalCompositeOperation='destination-out'
+ for(let [px,py,r,f] of masks){
+ let gradient=ctx.createRadialGradient(px,py,.42*r,px,py,r)
+ gradient.addColorStop(0,'rgba(0,0,0,'+(.94*f)+')');gradient.addColorStop(1,'#0000')
+ ctx.fillStyle=gradient;ctx.fillRect(px-r,py-r,r*2,r*2)}
+ ctx.restore();img=layer
+ }
+ g.drawImage(img,Math.round(x)-340,Math.round(y)-760)
+}
+
+
+// Orthographic car body. In the sheared frame one transverse metre
+// projects to (.5, .575), preserving the road's two vanishing directions.
+function bridgeCar92(index,dir,rotation){
+ const paints=[['#ffb518','#ffe382','#ce7219'],['#e15a44','#ffaf7c','#91373c'],['#85afc2','#c0d8df','#4a6885'],['#394355','#6c819d','#20263f'],['#ede3c9','#fff8dc','#b5a99e'],['#347d89','#70bdbe','#264660']]
+ const cab=index%4===0,wagon=!cab&&index%3===0,[color,top,side]=paints[cab?0:1+index%5],dark='#151f33'
+ const h=wagon?17:14,r=wagon?32:27
+ const nearEnd=dir>0?-26:-31,farEnd=dir>0?31:26
+ const rearRoof=wagon?24:16,A=dir>0?-rearRoof:-17,B=dir>0?17:rearRoof
+ const floorLine=10,roofLine=8
+ const paint=(c,...p)=>poly(c,...p)
+ // Tire shadows, undercarriage, hood, trunk and bumper.
+ paint('#12162870',-48,-8,38,-8,63,12,-30,12,-47,3)
+ paint(dark,-54,-16,35,-16,54,4,50,9,-35,9,-54,-9)
+ paint(side,-35,8,-35,10-h,53,10-h,53,6,48,8)
+ paint(side,-53,-10,-53,-10-h,-35,10-h,-35,8)
+ paint(top,-53,-10-h,35,-10-h,53,10-h,-35,10-h)
+ paint(color,35,-10-h,53,10-h,B+6,10-h,B-11,-10-h)
+ paint(color,-53,-10-h,-35,10-h,nearEnd+8,10-h,nearEnd-8,-10-h)
+ box(-35,6,86,3,dark);box(-34,10-h,85,1,top)
+ // Cabin, raked glass and B pillars.
+ paint(dark,nearEnd-9,-10-h,nearEnd+9,10-h,farEnd+9,10-h,B+7,roofLine-r,A-7,-roofLine-r)
+ paint('#41647d',nearEnd-8,-10-h,nearEnd+8,9-h,A+6,roofLine-r,A-6,-roofLine-r)
+ paint('#bdc6c7',nearEnd-6,-8-h,nearEnd-2,-4-h,A+1,-r,A-3,-4-r)
+ paint('#7296a5',A+8,roofLine-r+1,B+7,roofLine-r+1,farEnd+7,8-h,nearEnd+11,8-h)
+ paint('#263a50',A+9,roofLine-r+3,B+6,roofLine-r+3,farEnd+5,8-h,nearEnd+12,8-h)
+ paint('#638097',A+8,roofLine-r+2,1,roofLine-r+2,-4,6-h,nearEnd+11,6-h)
+ paint('#54728a',14,roofLine-r+2,22,roofLine-r+2,17,6-h,10,6-h)
+ box(5,roofLine-r,3,r-h+1,dark)
+ paint(top,A-7,-roofLine-r,B-7,-roofLine-r,B+7,roofLine-r,A+7,roofLine-r)
+ paint(color,A-5,-roofLine-r+1,B-8,-roofLine-r+1,B+4,roofLine-r-1,A+7,roofLine-r-1)
+ box(A+7,roofLine-r,B-A,1,top)
+ box(6,10-h,1,h-5,side);box(dir>0?10:0,12-h,4,1,top)
+ box(dir>0?32:-20,6-h,6,4,dark);box(dir>0?32:-20,6-h,5,2,color)
+ if(cab){
+  paint(dark,-8,-r-6,5,-r-6,11,3-r,-4,3-r)
+  box(-4,-r-3,14,5,'#fff1ae');box(-2,-r-2,10,2,dark)
+  for(let i=0;i<11;i++)box(-12+i*3,11-h+i%2*2,3,2,dark)
+  oval(-2,3,4,4,dark);box(-4,1,5,1,top);box(-2,2,1,3,top)
+ }
+ // End face and lights: a rear plate when travelling toward Brooklyn.
+ paint(dir>0?color:dark,-50,-5-h,-38,7-h,-38,1,-50,-11);paint(dark,-53,-13,-35,5,-35,8,-53,-10)
+ paint('#eab45f',-47,-10,-42,-5,-42,-2,-47,-7)
+ for(let x of [-52,-41]){
+  let y=x+42-h
+  paint(dir>0?'#9d2834':'#ffb558',x,y,x+5,y+5,x+5,y+9,x,y+4)
+  box(x+1,y+3,4,2,dir>0?'#ff6946':'#fff8c5')
+ }
+ box(49,11-h,4,3,dir>0?'#fff4bf':'#fe4a41')
+ for(let x of [-19,35]){
+  oval(x,floorLine-6,8,8,side);oval(x,floorLine-6,7,7,'#11192b')
+  oval(x,floorLine-6,4,4,'#58637a')
+  for(let i=0;i<3;i++){let a=rotation+i*2*PI/3;box(x+cos(a)*2.8-1,3+sin(a)*2.8,2,2,'#bfc9cc')}
+  box(x-1,3,2,2,dark)
+ }
+}
+function bridgeTraffic(lo,hi,X,Y,stroke,strip){
+ const asphalt='#45475b',ivory='#e6d5aa',iron='#21293d'
+ for(let side of [-1,1]){
+  const far=side<0
+  g.save();g.translate(0,far?27:18)
+  strip(lo,hi,side*312,side*542,asphalt)
+  strip(lo,hi,side*312,side*370,'#282d455c')
+  stroke(lo,side*339,0,hi,side*339,0,'#e5ac5c',2)
+  stroke(lo,side*532,0,hi,side*532,0,ivory,2)
+  if(far){
+   strip(lo,hi,-532,-470,'#356f73')
+   stroke(lo,-470,0,hi,-470,0,iron,6);stroke(lo,-470,3,hi,-470,3,ivory,3)
+  }
+  for(let j=0;j<3;j++){
+   let l=side*(372+j*64)
+   if(!(far&&j===2)){
+    for(let d of [-14,14])stroke(lo,l+d,0,hi,l+d,0,'#30354b56',6)
+   }
+   if(j===2&&!far)continue
+   let edge=far&&j===2?-502:l+side*32
+   for(let z=floor(lo/54)*54;z<hi;z+=54)
+    stroke(z,edge,0,z+25,edge,0,j===2?'#f0c673':ivory,2)
+  }
+  // World-anchored steel expansion joints, not camera-relative repeats.
+  for(let z=floor(lo/480)*480;z<hi;z+=480){
+   stroke(z,side*324,0,z,side*532,0,iron,3)
+   stroke(z+3,side*324,0,z+3,side*532,0,'#858697',1)
+  }
+  stroke(lo,side*540,0,hi,side*540,0,iron,7)
+  if(far)stroke(lo,-540,4,hi,-540,4,'#c79876',2)
+  // Enumerate only visible traffic. Cell identity and wheel phase continue
+  // uninterrupted over the full bridge, in both directions of travel.
+  for(let j of far?[1,0]:[0,1,2]){
+   let l=side*(372+j*64),gap=231+21*j,dist=side*t*(151-16*j)+j*124
+   for(let i=floor((lo-dist)/gap)-1;i<=(hi-dist)/gap+1;i++){
+    let id=((i*17+j*31+side*49)%997+997)%997
+    let s=i*gap+dist+(id*47%70),x=X(s,l),y=Y(s,l)
+    if(x< -68||x>W/.75+68||y< -60||y>H/.75+55)continue
+    at(x,y,()=>{g.transform(1,-.23,0,1,0,0);bridgeCar92(id,side,dist/7)})
+   }
+  }
+  if(!far){
+   stroke(lo,540,0,hi,540,0,iron,10);stroke(lo,540,5,hi,540,5,'#ba8667',3)
+   for(let s=floor(lo/28)*28;s<hi;s+=28)stroke(s,540,0,s,540,16,iron,3)
+   stroke(lo,540,16,hi,540,16,iron,4)
+  }
+  g.restore()
+ }
+}
+
+
+function bridgeHUD(b,a){
+ const mint='#96f0d7',ocean='#112a35',border='#edc576'
+ const count=max(0,flock.length-b.gone.length),pos=max(0,min(1,a.x/spanLen))
+ // Match the canvas projection to the actual DOM nav, including safe area insets.
+ let layout=bridgeHUD.layout
+ if(!layout||layout.w!==W||layout.vw!==innerWidth||layout.vh!==innerHeight){
+  const screen=c.getBoundingClientRect(),nav=document.querySelector('nav').getBoundingClientRect()
+  const edge=(nav.left-screen.left)*W/screen.width,bottom=(nav.bottom-screen.top)*360/screen.height
+  const touch=matchMedia('(pointer:coarse),(max-width:900px)').matches
+  layout=bridgeHUD.layout={w:W,vw:innerWidth,vh:innerHeight,y:edge<176&&bottom>0?Math.ceil(bottom)+6:7,
+    overlay:touch&&innerWidth>innerHeight}
+ }
+ const x=7,y=layout.y,w=156
+ g.save()
+ // Remaining targets are unique birds. A returning bird does not increase this count.
+ box(x-1,y-1,w+2,37,ocean);box(x,y,w,35,border);box(x+1,y+1,w-2,33,'#12343a')
+ poly(cream,x+4,y+7,x+9,y+8,x+11,y+10,x+14,y+7,x+18,y+7,x+11,y+13)
+ label(count+' LEFT',x+20,y+13,9,count?gold:mint,'left')
+ box(x+62,y+5,1,10,'#4c7475')
+ label(spanNames[a.k],x+70,y+13,11,cream,'left')
+ label(b.dogs.length+'/3',x+w-8,y+13,11,mint,'right')
+ const start=x+24,end=x+w-25,mark=round(start+(end-start)*pos)
+ label('MN',x+7,y+28,9,cream,'left');label('BK',x+w-7,y+28,9,cream,'right')
+ box(start,y+24,end-start+1,2,'#648789');box(start,y+24,mark-start,2,mint)
+ for(let s of towers){
+  let j=round(start+(end-start)*s/spanLen)
+  box(j-2,y+21,5,2,border);box(j-2,y+22,1,7,border);box(j+2,y+22,1,7,border)
+ }
+ poly(ocean,mark-6,y+25,mark,y+19,mark+6,y+25,mark,y+31)
+ poly(mint,mark-4,y+25,mark,y+21,mark+4,y+25,mark,y+29)
+ if(b.until>t&&b.msg){
+  let width=min(W-14,b.msg.length*7+18),top=layout.overlay?y+42:322
+  panel(round((W-width)/2),top,width,22)
+  label(b.msg,round(W/2),top+15,min(11,(width-10)/(.62*b.msg.length)))
+ }
+ g.restore()
+}
+
 
 function currentWalk(){return bridgeOn?4: island?3:dock?2:1}
 function hideSheet(){if(drawer.open)drawer.close();$('closeMap').hidden=true}
@@ -2034,7 +2355,7 @@ function palSigns(){
 }
 function walkLevel(n){
 if(n===4)return spanSelect()
-if(bridgeOn){spanSave();bridgeOn=false;$('bark').hidden=true;$('act').hidden=false}
+if(bridgeOn){spanSave();bridgeOn=false;bridgeScale=1;resize();$('bark').hidden=true;$('act').hidden=false}
 
 if(!dock&&jump){if(landing&&!clear(p.x,p.y))p={...landing};jump=0;landing=null}
 guideOn=false;sniff=0
@@ -2425,7 +2746,7 @@ function levels(){
 if(!levelInfo)levelInfo=[0,1,2].map(walkSummary).concat((spanRead()?.gone.length||0)+' / 25 birds away')
 let w=min(W-12,348),m=W/2
 panel(m-w/2,15,w,329)
-label('B A Y G L',m,46,24,gold);label('FOUR WALKS   /   1.9.1',m,65,10)
+label('B A Y G L',m,46,24,gold);label('FOUR WALKS   /   1.9.2',m,65,10)
 for(let i=0;i<4;i++){
  let y=77+i*56;box(m-w/2+11,y,w-22,52,['#285344','#285069','#33496b','#854942'][i])
  at(m-w/2+37,y+37,()=>{if(i===3)spanBird({id:1,p:true},false)
@@ -2523,7 +2844,7 @@ async function checkGame(){
  }catch{appState('Update check unavailable. Try again online.')}
 }
 function appPanel(row){
- lineText('BAYGL   /   1.9.1','h3')
+ lineText('BAYGL   /   1.9.2','h3')
  let note=document.createElement('p');note.id='appStatus';note.textContent=offlineState;note.setAttribute('role','status');listBody.append(note)
  row(updateAvailable?'Save and update':'Check for updates',checkGame).id='checkGame'
  if(!matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches&&!navigator.standalone){
