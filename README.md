@@ -1,8 +1,28 @@
-# Baygl • Five Walks 1.35.0
+# Baygl • Six Walks 1.53.0
+
+## VI · Manhattan After Dark
+
+Press 6 or choose Midtown Manhattan. All four dogs can lead. Move with arrows, WASD or the stick. Shift runs, C tiptoes. Q swaps, F barks, X sits, G hops and E points to an unvisited stop. Tap View or press Space to cycle street, exploration and skyline framing. Zoom is available within each view, with a lower limit on wide displays to manage graphics memory.
+
+Explore (J) opens the 36-stop directory. Select a location for an immediate visit or travel on foot. Map (M) opens a north-up map with tappable lights. The street view is isometric. Press V for the camera, Space to shoot and Escape to leave. Photos, encounters and discoveries appear in the shared Journal (P).
+
+Explore also sets weather and time. A seven-hour evening takes 35 minutes. Selecting a time pauses the clock. Select Midnight screens to go to Times Square at 11:57 pm. The three in-game minutes run for 15 seconds. The clock then returns to sunset.
+
+The grid approximates Midtown at walkable scale. Landmarks are stylised, tower heights are compressed, and many storefronts are imagined. The cinema is retained as a period landmark. Vehicles follow simplified lanes and signals. This release covers exterior exploration. Subway entrances, taxis and the carousel are scenery.
+
+Back up before upgrading. Existing v1.43 saves load with an empty Midtown travel log. For offline installation, publish all assets together.
+
 
 Open Explore (J) to find activities. Map (M) shows your walk. Menu contains your team, walk selector, journal, motion studio, sound, backup and settings. Q or the portrait swaps dogs. On the bridge, first recruit another dog. Your previous v1.24 saves use the same local keys. Export before replacing files or changing devices.
 
-## New activities
+## 1.36–1.43 • Camera and animal encounters
+
+- Pinch, scroll or press + and − on a walk. Tap the camera control to step through four views, double tap to restore that walk’s default. Each walk remembers its own zoom.
+- Choose Menu → Camera or press V to freeze a scene. Zoom, take a photo with the shutter or Space, then exit with Escape. Journal → Photo album holds six photos shared across all walks. Download a favourite before removing it to free space. This album is separate from the tram and Coney Island collections.
+- Try Bark (F), Sit (X) or Sniff (E) near wandering dogs. Each has a name and a temperament. Give them space between greetings. Check Journal → Animal encounters for friends and wildlife. Three hearts mark a friendship. The bridge keeps its own recruitable pack and bird encounters.
+- Export all walks before upgrading. Existing v1.35 saves are supported. Images and friendships stay on your device unless you export them.
+
+## Walk activities
 * I · Choose Mossbell circuit and follow the gold trail. Run left from GO, cross the rope bridge, pass through the tunnel and hop as you approach the striped ring. Double back if you miss a flag. Choose the circuit again to cancel. Choose Firefly hollow to set out at dusk.
 * II · Choose Docklands cruise to find a quay, then Sail. Ring at three buoys (Space), skip to the opposite quay (Enter) or return (Escape). Take the five ticket scraps to the theatre to see the curtain call.
 * III · At Tram Plaza, chime then Ride, or board through Explore. Take photos (P) of the red tug and clock tower. The latest photo replaces the previous one in the journal. Exit returns to the plaza. Fetch at McManus Field sends a snowball out for 30 seconds.
@@ -54,7 +74,7 @@ Deploy actions.webp, edie.webp, dino.webp and stella.webp alongside the updated 
 - After the bridge is cleared, press R or tap Keep walking to look for remaining keepsakes.
 
 ## Coney Island
-Deploy dino.webp too. Select walk 5. Sniff (E) tracks the stranded dog. Walk near each group and Bark (F) until the area clears. Space cycles three zoom levels. Explore lists destinations and Map tracks nearby landmarks. Journal switches the lead dog. The aquarium exterior is explorable. Six rides are playable. Saved progress includes the rescue stage and remaining threats.
+Deploy dino.webp too. Select walk 5. Sniff (E) tracks the stranded dog. Walk near each group and Bark (F) until the area clears. Space cycles camera presets. Explore lists destinations and Map tracks nearby landmarks. Journal switches the lead dog. The aquarium exterior is explorable. Six rides are playable. Saved progress includes the rescue stage and remaining threats.
 
 ## Coney Island • Park guide
 
