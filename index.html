@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Baygl • Four Walks</title>
-<meta name="baygl-build" content="1.9.0">
+<meta name="baygl-build" content="1.9.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Baygl">
@@ -716,7 +716,7 @@ at(m,176,()=>{oval(0,0,25,7,'#10232b');if(sprites.length)terrier(0,0,false,false
 let lines=mode==='win'?['The old tower calls across the park.',seen.size+' landmarks  ·  '+count(treats)+' biscuits','Keep exploring for secrets.']:['Find the three buried bells.','Sniff to follow a scent. Dig at a glint.','Open Trails to choose a destination.']
 lines.forEach((s,i)=>label(s,m,200+17*i,min(11,(w-14)/(s.length*.62)),cream))
 box(m-82,251,164,29,gold);label(mode==='win'?'Keep exploring':seen.size?'Continue walk':'Start walk',m,270,14,ink)
-label('TAP  /  SPACE     •     v1.9.0',m,300,9,gold)}
+label('TAP  /  SPACE     •     v1.9.1',m,300,9,gold)}
 let mapCache
 function atlas(){
 let w=min(W-10,440),m=W/2,s=min(1.59,(w-14)/256),y=45+101-64*s
@@ -738,17 +738,17 @@ const drawer=$('drawer'),listBody=$('bodyList')
 let trailTab=0,opening=false
 const walkNames=['Mossbell Park','Grand Canal Dock','Roosevelt Island','Brooklyn Bridge']
 const spanKey='baygl.brooklyn.1', spanNames=['Baygl','Edie','Stella'],spanLen=2480
-const flock=[[128,14],[177,-62],[238,86,1],[440,-75],[477,-41,1],[540,82],[683,-57,1],[743,53],[887,90,1],[932,62,1],[980,-77],[1193,-42],[1293,86,1],[1370,-65],[1466,70],[1511,31,1],[1655,-73,1],[1732,77],[1880,0],[1920,-65],[2073,70,1],[2165,-80],[2288,77],[2352,30,1],[2410,-54,1]].map(([x,y,p],id)=>({x,y,p,id}))
+const flock=[[128,14],[190,-147],[238,140,1],[416,-102],[482,-152,1],[540,194],[683,-193,1],[743,53],[887,90,1],[932,157,1],[980,-77],[1193,-42],[1293,152,1],[1370,-65],[1466,70],[1511,31,1],[1655,-156,1],[1732,77],[1880,197],[1920,-185],[2073,70,1],[2165,-80],[2288,177],[2352,30,1],[2410,-54,1]].map(([x,y,p],id)=>({x,y,p,id}))
 let bridgeOn=false,span,choice=0,previousRun=null
 function validSpan(r){
- return r&&[r.x,r.y].every(Number.isFinite)&&r.x>=0&&r.x<=spanLen&&abs(r.y)<=103&&
+ return r&&[r.x,r.y].every(Number.isFinite)&&r.x>=0&&r.x<=spanLen&&abs(r.y)<=281&&
  [r.team,r.gone].every((a,i)=>Array.isArray(a)&&a.length<=(i?flock.length:3)&&new Set(a).size===a.length&&a.every(k=>Number.isInteger(k)&&k>=0&&k<(i?flock.length:3)))&&r.team.length>0
 }
 function spanRead(){try{let r=JSON.parse(localStorage.getItem(spanKey));if(validSpan(r))return r}catch{}return null}
 function spanSave(){
  if(!span||restoring)return
  let {x,y}=span.dogs[0]
- try{localStorage.setItem(spanKey,JSON.stringify({x,y,team:span.dogs.map(d=>d.k),gone:span.gone}))}catch{unsaved=true}
+ try{localStorage.setItem(spanKey,JSON.stringify({x,y,team:span.dogs.map(d=>d.k),gone:span.gone,wait:Object.fromEntries(span.gone.map(id=>[id,max(0,span.back[id]-span.elapsed)]))}))}catch{unsaved=true}
 }
 function spanSelect(){
  if(bridgeOn&&mode==='pick')return;save();bridgeOn=true;span=null;previousRun=spanRead();choice=0;menu('pick')
@@ -760,7 +760,7 @@ function spanStart(k){
  let others=[0,1,2].filter(i=>i!==r.team[0])
  span={dogs:r.team.map((k,i)=>({k,x:max(0,r.x-i*57),y:r.y,dir:2,q:0})),
  friends:others.map((k,i)=>({k,x:i?1110:334,y:i?52:-42,dir:-1,q:0})).filter(d=>!r.team.includes(d.k)),
- gone:r.gone.slice(),flight:[],bark:-10,hint:0,msg:'Find your friends  •  Bark at birds',until:t+4}
+ gone:r.gone.slice(),back:Object.fromEntries(r.gone.map(id=>[id,Number.isFinite(r.wait?.[id])?max(0,min(40,r.wait[id])):22+id%19])),elapsed:0,flight:[],bark:-10,hint:0,msg:'Find your friends  •  Bark at birds',until:t+4}
  menu('');spanSave()
 }
 function spanMsg(s){span.msg=s;span.until=t+2.2;$('voice').textContent=s}
@@ -777,27 +777,117 @@ function woof(k,i){
  v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(.24,s+.022);v.gain.exponentialRampToValueAtTime(.001,s+.19)
  a.connect(v);v.connect(audio.destination);a.start(s);a.stop(s+.2)
 }
+const towers=[610,1870]
+function deckEdge(x){
+ let d=min(...towers.map(s=>abs(x-s)))
+ return 211+max(0,min(1,(173-d)/98))*70
+}
+function birdState(o){
+ let s=span.elapsed*1.35+o.id*2.7,p=o.p
+ let x=min(spanLen-8,o.x+(p?66:12)*sin(s*.84)),y=o.y+(p?37:6)*sin(s*1.68)
+ return {...o,x,y,flip:cos(s*.84)<0?-1:1,step:s*7,returning:span.gone.includes(o.id)}
+}
+function birdList(){
+ return flock.filter(o=>!span.gone.includes(o.id)||span.elapsed>=span.back[o.id]).map(birdState)
+}
 function spanBark(){
- if(!bridgeOn||!span||mode||t-span.bark<.62||spanWon())return
+ if(!bridgeOn||!span||mode||t-span.bark<.68||spanWon())return
  let b=span;b.bark=t;b.pulse=b.dogs.map((d,i)=>{woof(d.k,i);return {...d}})
- let hits=0
- for(let o of flock)if(!b.gone.includes(o.id)&&b.pulse.some(d=>spanDist(d,o)<=120)){
- b.flight.push({...o,start:t});b.gone.push(o.id);hits++}
- if(hits){spanMsg(hits===1?'One bird away!':hits+' birds away!');spanCheck()}
+ let hits=0,repeat=0
+ for(let o of birdList())if(b.pulse.some(d=>spanDist(d,o)<=120)){
+ b.flight.push({...o,start:t})
+ if(o.returning)repeat++
+ else {b.gone.push(o.id);hits++}
+ b.back[o.id]=b.elapsed+22+(o.id*13%19)
+ }
+ if(hits){spanMsg(hits===1?'One new bird away!':hits+' new birds away!');spanCheck()}
+ else if(repeat)spanMsg('Back to the river!')
  else spanMsg('Get closer  •  Sniff for a trail')
+}
+const muzzles=[
+ [[0,-31],[17,-32],[27,-34],[22,-40],[0,-45],[-22,-40],[-27,-34],[-17,-32]],
+ [[1,-34],[16,-35],[30,-36],[21,-41],[0,-44],[-21,-41],[-30,-36],[-16,-35]],
+ [[0,-46],[24,-41],[42,-53],[24,-54],[0,-58],[-24,-54],[-42,-53],[-24,-41]]]
+function spanDog(d,age=-1){
+ let {dir,k,q,speed,moving}=d,r=(dir+8)%8
+ let barking=age>=0&&age<.48
+ let i=barking?min(7,floor(age/.06)):0
+ let push=[0,-.8,1,1.3,1,.6,-.15,0][i],jaw=[0,0,2,4,3,1,0,0][i]
+ let u=sin(r*PI/4),v=cos(r*PI/4),[x,y]=muzzles[k][r]
+ oval(0,0,k===2?24:20,6,'#39233368')
+ g.save()
+ // Brace on the rear paws, lift the chest and open the muzzle.
+ g.translate(u*push*3,0);g.rotate(-u*push*.083);g.scale(1-push*.027,1+push*.084)
+ if(k===0){g.save();g.scale(1.16,1.16);pose(dir,barking?2:moving?(speed>170?5:speed>85?3:1):2,barking?0:moving?q:0);g.restore()}
+ else paintPet(g,k===1?7:6,0,dir,floor(q*6),k===1?62:80,barking?'idle':moving?(speed>170?'gallop':speed>85?'trot':'walk'):'idle')
+ if(jaw&&v>-.1){
+ at(x,y,()=>{g.rotate(-u*.26);oval(0,1,4,jaw,'#321a28');box(-2,jaw-1,5,2,'#ff8480');box(-3,-1,1,1,'#fff0c1')})}
+ g.restore()
+ if(barking&&i>=2&&i<=6){
+ let sx=x+u*12,sy=y-8+v*6,theta=atan2(v,u)
+ at(sx,sy,()=>{g.rotate(theta)
+ for(let j of [-1,0,1]){
+ let a=j*.51,R=5+i*2
+ for(let [color,w] of [['#603348',4],['#fff69c',2]])spanStroke(R*cos(a),R*sin(a),(R+9)*cos(a),(R+9)*sin(a),color,w)
+ }})
+ }
+}
+function spanBird(o,fly=false){
+ const navy='#192136',snow='#fffbea',feet='#ffab39',shade='#a2bbcc',slate='#344563',sun='#ffdf86'
+ let f=o.step??t*7,s=sin(f),flap=sin(t*22+o.id),look=sin(f*.24)
+ g.scale(o.flip||1,1)
+ if(!fly){oval(0,0,15,4,'#43223960');if(o.returning){box(-6,4,12,2,'#88f4ce')}}
+ if(o.p){
+ for(let j of [-1,1])at(j*5+j*round(3*cos(f)),fly?-4:-max(0,round(s*j*5)),()=>{
+ poly('#803835',-5,-5,2,-6,9,0,7,2,-5,1);poly(feet,-4,-5,2,-5,7,0,-4,0);box(2,-2,3,1,sun)})
+ at(0,-4-abs(s)*2,()=>{
+ g.rotate(fly?-.23:.14*s)
+ let wing=fly?-19+flap*7:-5+s*5
+ poly(navy,7,-24,14,-20,19,wing,10,-10)
+ oval(0,-15,13,17,navy);oval(0,-17,12,15,slate);oval(3,-14,10,14,shade);oval(4,-15,9,12,snow)
+ oval(3,-31,12,12,navy);oval(2,-34,10,8,slate);oval(4,-31,10,9,navy)
+ oval(7,-29,7,7,snow);oval(7,-32,3,3,navy);box(7,-34,2,2,'white')
+ poly('#bd582c',11,-31,21,-28,11,-25);poly(feet,11,-31,20,-28,11,-28)
+ box(-10,-24,20,4,'#14617a');box(-8,-24,18,2,'#53e4de')
+ poly('#18999d',-7,-23,-17,-18+s*3,-18,-22+s*3);box(-5,-21,4,7,'#3ed1c6')
+ poly(navy,-8,-21,-14,-19,-19,wing,-14,wing+1,-6,-12)
+ spanStroke(-11,-18,-16,wing-2,slate,3)
+ })
+ }else{
+ let bob=fly?0:max(0,sin(f*.45)-.78)*32
+ if(!fly)for(let j of [-1,1]){let x=j*5+j*round(s*3);box(x,-10,2,10,'#cf663c');box(x,-2,7,2,feet)}
+ at(0,-bob,()=>{
+ poly(navy,-5,-16,-25,-21,-18,-12,0,-6)
+ oval(0,-13,15,9,slate);oval(1,-14,15,8,shade);oval(3,-15,13,7,snow)
+ at(12,-23+(fly?3:look*2),()=>{
+ oval(0,0,8,8,slate);oval(0,-1,7,7,snow);box(1,-3,3,3,navy);box(2,-3,1,1,'white')
+ poly('#c35836',6,-2,17,0,16,3,6,2);box(6,-2,10,3,feet);box(7,-2,7,1,sun)})
+ if(fly){
+ let h=-15+flap*23
+ poly('#63768c',6,-16,4,h,-12,h+flap*10,-6,h,0,-12)
+ poly(navy,4,-12,-12,h,-29,h+flap*10,-19,h,-13,h-flap*5,1,-18)
+ poly(shade,4,-14,-11,h,-22,h+flap*6,-11,h-flap*5,2,-18)
+ spanStroke(1,-18,-11,h-flap*5,snow,2)
+ }else{
+ poly('#607792',8,-16,-4,-21,-22,-17,-15,-11,-4,-10,5,-12)
+ poly('#b6ccde',7,-17,-4,-20,-17,-16,-7,-12,2,-13)
+ poly(navy,-12,-16,-24,-18,-16,-12);box(-17,-16,3,1,snow);box(-9,-16,8,1,snow)}
+ })
+ }
 }
 function spanMove(d,u,v){
  let h=hypot(u,v);d.moving=h>.001
  if(!d.moving)return
- d.x+=u;d.y+=v;d.q+=h/(d.k===1?52:69);d.dir=round(atan2(u+.5*v,-v*.74+.31*u)*4/PI)
+ d.x+=u;d.y=max(-deckEdge(d.x),min(deckEdge(d.x),d.y+v));d.q+=h/(d.k===1?52:69);d.dir=round(atan2(u+.5*v,-v*.46+.23*u)*4/PI)
 }
 function spanTick(dt){
+ span.elapsed+=dt
  let b=span,a=b.dogs[0]
  if(spanWon()){if(!mode&&t-(b.win??-10)>1.4)menu('clear');return}
  let u=joy[0]+(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),v=joy[1]+(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0)
- let x=.74*u-.5*v,y=.31*u+v,m=throttle(min(1,hypot(u,v))),speed=m*(keys.KeyC?58:keys.ShiftLeft||keys.ShiftRight||joy[0]||joy[1]?218:148)
+ let x=.46*u-.5*v,y=.23*u+v,m=throttle(min(1,hypot(u,v))),speed=m*(keys.KeyC?58:keys.ShiftLeft||keys.ShiftRight||joy[0]||joy[1]?218:148)
  let scale=dt*speed/max(.001,hypot(x,y))
- spanMove(a,max(-a.x,min(spanLen-a.x,x*scale)),max(-103-a.y,min(103-a.y,y*scale)))
+ spanMove(a,max(-a.x,min(spanLen-a.x,x*scale)),max(-281-a.y,min(281-a.y,y*scale)))
  a.speed=speed
  for(let d of b.friends)if(spanDist(a,d)<76){
  b.dogs.push(d);b.friends=b.friends.filter(z=>z!==d);chime();spanMsg(spanNames[d.k]+' joined the pack!');spanCheck()}
@@ -811,146 +901,205 @@ function spanTick(dt){
  dx+=(gap>.01?(d.x-lead.x)/gap:1)*force
  dy+=(gap>.01?(d.y-lead.y)/gap:0)*force
  }}
- spanMove(d,max(-d.x,min(spanLen-d.x,dx)),max(-103-d.y,min(103-d.y,dy)));d.speed=f*r/max(dt,.001)
+ spanMove(d,max(-d.x,min(spanLen-d.x,dx)),max(-281-d.y,min(281-d.y,dy)));d.speed=f*r/max(dt,.001)
  }
  b.flight=b.flight.filter(o=>t-o.start<1.3)
-}
-function spanDog(d,barking=false){
- let {dir,k,q,speed,moving}=d
- oval(0,0,k===2?24:20,6,'#39233368')
- at(0,barking?-5:0,()=>{
- if(k===0){g.scale(1.16,1.16);pose(dir,moving?(speed>170?5:speed>85?3:1):1,moving?q:0)}
- else paintPet(g,k===1?7:6,0,dir,floor(q*6),k===1?62:80,barking?'greet':moving?(speed>170?'gallop':speed>85?'trot':'walk'):'idle')
- })
- if(barking)label('ARF!',0,k===2?-81:-65,13,'#fffada')
-}
-function spanBird(o,fly){
- const navy='#20243a',snow='#fff8e4',feet='#ffab39',shade='#afbcd1'
- g.scale(o.id%2?1:-1,1)
- if(!fly){oval(0,0,13,4,'#46283d60');g.translate(0,round(min(0,5+7*sin(t*4+o.id))))}
- for(let i of [-5,4]){box(i,-8,2,7,feet);box(i-1,-2,6,2,feet)}
- if(o.p){
- oval(0,-16,11,15,navy);oval(2,-14,8,11,shade);oval(3,-15,7,10,snow)
- oval(1,-28,9,9,navy);oval(4,-27,6,6,snow)
- box(4,-30,3,4,navy);box(5,-30,1,1,snow);poly(feet,8,-28,16,-25,8,-23)
- poly(navy,-7,-24,-14,fly?-30:-9,-9,-11,-4,-19)
- box(-9,-22,17,3,'#39adba');box(-7,-20,4,6,'#278696')
- }else{
- poly(navy,-7,-12,-20,-17,-14,-9,0,-6);oval(0,-10,12,7,shade);oval(2,-11,11,6,snow)
- oval(9,-18,6,7,snow);box(10,-20,2,3,navy);poly(feet,13,-19,23,-16,13,-15)
- let h=fly?round(sin(t*19+o.id)*19)-17:-14
- poly('#899cb5',4,-13,-10,h-4,-20,h,-10,-9,1,-9);poly(navy,-13,h-2,-21,h,-12,h+4)
- }
 }
 function spanStroke(x,y,X,Y,k,r=1){
  g.strokeStyle=k;g.lineWidth=r;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()
 }
+let eastView
 function spanSky(pos){
- let colors=['#967698','#df8987','#ffab79','#ffcd88','#ffe6ab']
- colors.forEach((v,i)=>box(0,i*21,W,22,v))
- let sun=W*.24
- oval(sun,60,30,30,'#fff4c2')
- for(let i=0;i<18;i++)box((i*137+t*2)%(W+80)-80,9+i*27%62,20+i*7%54,2,'#ffdeac88')
- for(let i=-1;i<W/21+6;i++){
- let x=i*21-floor(pos*.034),h=19+abs(i*47%48)
- box(x,113-h,22,h,'#ae7583');box(x+4,108-h,13,6,'#ae7583')
+ let shift=round(pos*.035)
+ if(!eastView||eastView.width!==W+96){
+ eastView=newCan(W+96,360)
+ let prev=g;g=eastView.getContext('2d')
+ let w=W+96,mid=round(W*.42)+38
+ let sky=g.createLinearGradient(0,0,0,143)
+ ;['#415281','#a97298','#fa947c','#ffcc87','#ffdf9a'].forEach((v,i)=>sky.addColorStop(i/4,v))
+ g.fillStyle=sky;g.fillRect(0,0,w,152)
+ let sun=mid+60
+ for(let r of [45,33,23])oval(sun,71,r,r,r>23?'#ffc47544':'#fff3ba')
+ for(let j=0;j<57;j++){
+ let x=j*139%w,y=8+j*41%84
+ box(x,y,12+j%28,1,'#ffb49077');box(x-5,y+1,11+j%13,1,'#ffd7af66')}
+ for(let j=0;j<w;j+=9){let h=12+j*23%42;box(j,141-h,12,h,'#b17f89');box(j+2,138-h,6,5,'#b17f89')}
+ function office(x,y,r,k,lit){
+ box(x,y,r,146-y,k);box(x+r-4,y,4,146-y,'#ae7167')
+ box(x+3,y-3,r-7,4,k)
+ for(let i=3;i<r-4;i+=4)for(let j=y+4;j<143;j+=5)box(x+i,j,2,2,(j*7+i+x)%7<2?lit:'#87798a')}
+ for(let j=0;j<w;j+=19)office(j,79+(j*13%40),18,'#615773','#ffbc78')
+ // Faceted glass of One WTC, fluted Beekman facade, copper Woolworth crown.
+ at(mid-41,0,()=>{
+ box(-1,6,2,25,'#36374f');box(0,6,1,16,'#fff5ce');box(-2,18,4,12,'#515474');box(-1,4,2,2,'#ff7365')
+ poly('#403e60',-10,29,10,29,16,137,-16,137)
+ poly('#7393ad',-10,30,10,30,0,138);poly('#57708e',-10,30,0,138,-15,137)
+ poly('#e7af98',10,30,15,137,0,138)
+ for(let y=34;y<131;y+=3)box(-10-(y-30)/22,y,20+(y-30)/11,1,'#27395955')
+ box(-10,29,20,1,cream);spanStroke(9,30,0,132,'#fbd7ae')})
+ at(mid+12,0,()=>{
+ office(-14,62,28,'#393957','#fee2a4')
+ for(let y=62;y<140;y+=2)for(let x=-13;x<13;x+=6){
+ let xx=x+sin(y*.19+x*.64)*2
+ box(xx,y,3,2,'#9893aa');box(xx+2,y,1,2,'#f9c5a1')}
+ box(-11,59,20,4,'#54516f')})
+ at(mid+98,0,()=>{
+ office(-13,89,26,'#615166',gold);office(-9,69,18,'#75586a',gold)
+ for(let j of [-7,7,0]){
+ let y=j?58:42,r=j?3:6
+ poly('#285363',j-r,71,j,y,j+r,71);poly('#72b0a7',j,71,j,y,j+r,71);box(j,y-3,1,4,gold)}
+ for(let i=-9;i<10;i+=4)box(i,72,1,47,'#eaa37b')})
+ for(let j=0;j<w;j+=17)office(j,110+j*11%21,17,'#343754','#ffcb84')
+ box(0,145,w,215,'#355d78')
+ for(let i=0;i<800;i++){
+ let x=i*149%w,y=146+i*37%209
+ box(x,y,2+i%20,1+i%2,abs(x-sun)<12+i%37?'#ffae79':'#6291a4')}
+ g=prev
  }
- for(let i=-1;i<W/35+9;i++){
- let x=i*35-floor(pos*.09),h=24+abs(i*19%50),k=i%3?'#494361':'#664e68'
- if(i%7===3){h=87;box(x+9,20,16,16,k);box(x+14,11,6,14,k);box(x+16,1,2,18,k)}
- box(x,121-h,33,h,k);box(x+25,121-h,8,h,'#956475')
- for(let j=0;j<h-7;j+=6)for(let f=4;f<24;f+=6)box(x+f,125-h+j,3,2,(i+j+f)%5?'#806880':'#ffce87')
- }
- box(0,119,W,241,'#38627b')
- for(let i=0;i<440;i++){
- let x=(i*173+t*7)%(W+45)-45,y=120+i*47%240
- box(x,y,5+i%28,1+i%2,abs(x-sun)<23+i%51?'#f4af79':'#658597')}
+ g.drawImage(eastView,-shift,0)
  let x=(t*14+83)%(W+90)-50
- poly('#232f46',x-24,149,x+26,149,x+18,158,x-18,158);box(x-17,140,34,9,cream);box(x-11,134,19,6,cream)
- for(let i=-13;i<15;i+=6)box(x+i,142,4,4,ink)
+ poly('#232f46',x-24,165,x+26,165,x+18,172,x-18,172);box(x-17,156,34,9,cream);box(x-11,150,19,6,cream)
+ for(let i=-13;i<15;i+=6)box(x+i,158,4,4,ink)
+}
+function granite(){
+ // Paired pointed openings cut through a running bond ashlar wall.
+ g.save()
+ g.beginPath();g.rect(-162,-365,324,419)
+ for(let x of [-75,75]){
+ g.moveTo(x-54,60);g.lineTo(x-54,-162)
+ g.quadraticCurveTo(x-54,-226,x,-278)
+ g.quadraticCurveTo(x+54,-226,x+54,-162);g.lineTo(x+54,60);g.closePath()}
+ g.clip('evenodd')
+ box(-164,-365,328,425,'#61404b')
+ for(let j=0;j<39;j++)for(let i=-6;i<6;i++){
+ let x=i*33+(j%2)*16,y=44-j*11
+ box(x,y,32,10,['#ac7360','#bf8868','#ce9973','#b88067','#d8a57e'][abs(i*43+j*7)%5])
+ box(x,y,32,1,'#edc28a');box(x,y,2,10,'#874f4b77');box(x+6+abs(i+j)%14,y+3,6,1,'#ffd9a44a')}
+ for(let x of [-75,75])for(let sign of [-1,1]){
+ for(let j=0;j<18;j++){
+ let a=j/18,b=(j+1)/18
+ let X=f=>x+sign*54*(1-f*f),Y=f=>-162-128*f+12*f*f
+ spanStroke(X(a),Y(a),X(b),Y(b),'#664449',29)
+ spanStroke(X(a),Y(a),X(b),Y(b),j%2?'#e7b584':'#d99c72',25)
+ spanStroke(X(a),Y(a),X(b),Y(b),'#74484a',6)}
+ box(x+sign*54-4,-165,9,220,'#804e45')}
+ for(let h of [-355,-322,-167,-45,10]){
+ box(-163,h,326,10,'#75494a');box(-163,h,326,6,'#edbc86');box(-162,h+1,324,2,'#ffdaa0')}
+ box(-23,-341,46,16,'#75494a');label('NY',0,-329,11,cream)
+ g.restore()
+ for(let x of [-144,0,144]){box(x-19,-374,38,12,'#b67757');box(x-21,-376,42,4,'#ffd096')}
+ box(-1,-417,2,42,'#263448')
+ for(let i=0;i<13;i++)box(1,-415+i*1.6,32,2,i%2?cream:'#b43c3d')
+ box(1,-415,15,11,'#284875');for(let i=0;i<12;i++)box(3+i%4*3,-414+floor(i/4)*3,1,1,cream)
 }
 function spanScene(){
- let b=span,a=b.dogs[0],cx=round(W*.43-a.x-a.y*.5),cy=round(211+a.x*.31-a.y*.74)
+ let b=span,a=b.dogs[0],cx=round(W*.43-a.x-a.y*.5),cy=round(253+a.x*.23-a.y*.445)
  spanSky(a.x)
- let X=(s,l)=>cx+s+l*.5,Y=(s,l)=>cy-s*.31+l*.74
+ let X=(s,l)=>cx+s+l*.5,Y=(s,l)=>cy-s*.23+l*.46
  let stroke=(s,l,h,z,r,j,c,w)=>spanStroke(X(s,l),Y(s,l)-h,X(z,r),Y(z,r)-j,c,w)
  let strip=(s,z,l,r,k)=>poly(k,X(s,l),Y(s,l),X(z,l),Y(z,l),X(z,r),Y(z,r),X(s,r),Y(s,r))
- let lo=floor((-cx-240)/16)*16,hi=W-cx+240
- const steel='#263449',shine='#cd8b65'
- strip(lo,hi,110,197,'#33384d')
- for(let i=lo;i<hi;i+=32)strip(i,i+16,158,161,cream)
- for(let i=0;i<8;i++){
- let s=(i*409+t*94)%3280-400
- at(X(s,151),Y(s,151),()=>{box(-22,-7,42,12,steel);box(-16,-15,25,11,'#89b2ba');box(-20,-8,43,9,i%2?red:gold);box(17,-6,5,3,cream);oval(-13,2,4,4,steel);oval(13,2,4,4,steel)})}
- strip(lo,hi,-126,126,'#734237')
- for(let i=lo;i<hi;i+=16){
- strip(i,i+15,-121,121,['#cd8c59','#d99763','#e1a36b','#d8955e','#ce895c'][abs(i/16)%5])
- stroke(i,-121,0,i,121,0,'#ffd392',1)
- for(let j=-110;j<118;j+=43){let l=j+abs(i*7+j)%21;stroke(i+6,l,0,i+6,l+15,0,'#90503366',1);box(X(i+6,j),Y(i+6,j),2,1,'#804f3d')}
- }
- for(let l of [-112,112]){
- stroke(lo,l,0,hi,l,0,steel,7);stroke(lo,l,2,hi,l,2,shine,2)
- let near=l>0
- g.save();if(near)g.globalAlpha=.38
- for(let i=lo;i<hi;i+=16){
- stroke(i,l,0,i,l,34,steel,3);stroke(i,l,32,i+16,l,2,steel,2)
- if(i%192===0&&!near)at(X(i,l),Y(i,l),()=>{
- box(-5,-14,10,14,steel);box(-2,-78,5,68,steel);box(-7,-88,15,18,steel);box(-5,-86,11,13,'#fff8b6');box(0,-86,1,13,shine)
- poly(steel,-10,-88,0,-99,11,-88);oval(0,-80,17,17,'#ffda6f29')})}
- stroke(lo,l,34,hi,l,34,steel,5);stroke(lo,l,36,hi,l,36,'#ffc586',2)
- for(let tower of [610,1870]){
- for(let j=-6;j<=6;j++)stroke(tower,l,282,tower+j*91,l,34,steel,1)
- for(let j=-630;j<630;j+=42){
- let h=v=>96+194*(1-abs(v)/630)**2,s=tower+j
- if(s<lo-42||s>hi)continue
- stroke(s,l,34,s,l,h(j),steel,2);stroke(s,l,h(j),s+42,l,h(j+42),steel,7);stroke(s,l,h(j)+3,s+42,l,h(j+42)+3,shine,2)}
- }
+ let lo=floor((-cx-320)/12)*12,hi=W-cx+320
+ const steel='#283248',shine='#ebaf73'
+ // Five traffic lanes, plus the protected two-way cycleway.
+ for(let sign of [-1,1]){
+ let offset=sign<0?70:21
+ g.save();g.translate(0,offset)
+ strip(lo,hi,sign*205,sign*381,'#42465e')
+ if(sign<0){strip(lo,hi,-380,-327,'#35807b');stroke(lo,-327,0,hi,-327,0,cream,3)}
+ for(let j=0;j<3;j++){
+ let l=sign*(235+j*55)
+ for(let x=lo;x<hi;x+=36)stroke(x,l+sign*25,1,x+18,l+sign*25,1,j===2?gold:cream,1)
+ if(sign<0&&j===2)continue
+ for(let i=0;i<15;i++){
+ let z=((i*251+j*73+sign*t*(105+j*15))%3765+3765)%3765-550
+ if(z<lo||z>hi)continue
+ at(X(z,l),Y(z,l),()=>{
+ g.transform(1,-.23,0,1,0,0)
+ let color=[gold,'#be4d44','#7599a3','#fcddaf',steel][(i+j)%5]
+ box(-23,-5,46,9,steel);box(-16,-15,29,9,color);box(-13,-14,23,7,'#24394d');box(-3,-14,2,7,color)
+ box(-23,-8,46,8,color);box(-22,-8,43,1,cream);box(sign*20,-7,3,3,cream)
+ for(let n of [-14,14]){oval(n,1,5,5,'#202436');oval(n,1,2,2,'#8894a5')}})
+ }}
  g.restore()
  }
- // Granite piers and pointed openings over the promenade.
- for(let s of [610,1870])if(s>=lo&&s<=hi){
- for(let l of [-151,151])at(X(s,l),Y(s,l),()=>{
- g.save();if(l>0)g.globalAlpha=.34
- box(-33,-364,66,379,'#554353')
- for(let j=0;j<28;j++){
- box(-31,-j*13,41,12,j%3?'#bb8162':'#cf9572');box(11,-j*13,20,12,'#875751')
- box(-27+j%2*20,-j*13,1,12,'#915950');box(-30,-j*13,40,1,'#f3bf85')}
- for(let j of [8,137,284,341]){box(-37,-j,75,10,steel);box(-37,-j,73,6,'#edb380')}
- g.restore()})
- for(let l of [-75,75]){
- for(let d of [-1,1])for(let j=0;j<10;j++){
- let point=i=>[l+d*75*(1-(i/10)**2),135+i*14]
- let [v,h]=point(j),[w,r]=point(j+1)
- stroke(s,v,h,s,w,r,'#75494a',21);stroke(s,v,h+4,s,w,r,j%2?'#c98e69':'#ecb37a',16)}
+ for(let i=lo;i<hi;i+=12){
+ let h=deckEdge(i)+23,r=deckEdge(i+12)+23
+ let plank=(k,left,right)=>poly(k,X(i,left*h),Y(i,left*h),X(i+12,left*r),Y(i+12,left*r),X(i+12,right*r),Y(i+12,right*r),X(i,right*h),Y(i,right*h))
+ plank('#895340',-1,1)
+ stroke(i+6,-h,0,i+6,h,0,['#ce895f','#dfa26e','#de9967','#d49465','#e6ac79','#ce9067','#da9461'][abs(i/12)%7],12)
+ stroke(i,-h,0,i,h,0,'#764339',1.3);stroke(i+2,-h,0,i+2,h,0,'#ffce87',1)
+ for(let j=-202;j<=203;j+=67){
+ let l=j+abs(i*7+j)%30
+ stroke(i+5,l,0,i+5,l+24,0,'#98523655',1)
+ stroke(i+8,l+8,0,i+8,l+31,0,'#ffe29e69',1)
+ box(X(i+6,j),Y(i+6,j),2,1,'#804739')}
  }
- stroke(s,-155,302,s,155,302,'#966255',53);stroke(s,-160,322,s,160,322,'#ffc488',6)
+ for(let side of [-1,1]){
+ g.save()
+ if(side===1)g.globalAlpha=.43
+ for(let i=lo;i<hi;i+=24){
+ let l=side*(deckEdge(i)+19),r=side*(deckEdge(i+24)+19)
+ stroke(i,l,0,i+24,r,0,steel,7)
+ stroke(i,l,0,i,l,36,steel,4)
+ for(let j=0;j<24;j+=6){
+ let v=l+(r-l)*j/24
+ stroke(i+j,v,0,i+j,v,32,steel,1)}
+ stroke(i,l,30,i+24,r,2,steel,2)
+ stroke(i,l,2,i+24,r,30,steel,2)
+ stroke(i,l,34,i+24,r,34,steel,5);stroke(i,l,37,i+24,r,37,shine,2)
+ if(i%240===0&&side<0)at(X(i,l),Y(i,l),()=>{
+ box(-6,-18,12,18,steel);box(-2,-81,5,68,steel);box(-1,-81,1,64,shine)
+ for(let d of [-1,1]){
+ spanStroke(0,-64,15*d,-77,steel,3)
+ at(15*d,-78,()=>{oval(0,-7,14,14,'#ffd36242');box(-6,-15,13,16,steel);box(-4,-13,9,12,'#fff8b6');box(0,-13,1,13,shine)
+ poly(steel,-9,-15,0,-24,10,-15)})}
+ oval(0,-83,3,4,gold)})
+ }
+ for(let l of [side*232,side*377]){
+ if(side===1)g.globalAlpha=l>300?.12:.21
+ for(let tower of towers){
+ for(let j=-7;j<=7;j++)if(j)stroke(tower,l,250,tower+j*80,l,l< -300?-70:0,steel,1)
+ for(let j=-630;j<630;j+=42){
+ let h=v=>33+217*(1-abs(v)/630)**2,s=tower+j
+ if(s<lo-42||s>hi)continue
+ stroke(s,l,l< -300?-70:0,s,l,h(j),steel,2)
+ stroke(s,l,h(j),s+42,l,h(j+42),steel,7);stroke(s,l,h(j)+2,s+42,l,h(j+42)+2,shine,2)
+ box(X(s,l)-2,Y(s,l)-h(j)-4,5,8,steel);box(X(s,l)-1,Y(s,l)-h(j)-4,1,7,cream)}
+ }}
+ g.restore()
+ }
+ for(let s of towers)if(s>=lo&&s<=hi){
+ at(X(s,0),Y(s,0),()=>{
+ g.transform(1,.47,0,.76,0,0)
+ g.globalAlpha=.34+.66*min(1,max(0,(abs(a.x-s)-80)/94))
+ granite()})
  }
  for(let end of [-20,spanLen+20]){
  if(end<lo||end>hi)continue
- for(let l=-108;l<120;l+=24)stroke(end,l,0,end,l,36,steel,4)
- stroke(end,-112,35,end,112,35,steel,6)
- stroke(end,-112,37,end,112,37,shine,2)
+ for(let l=-228;l<231;l+=24)stroke(end,l,0,end,l,36,steel,4)
+ stroke(end,-231,35,end,231,35,steel,6)
+ stroke(end,-231,37,end,231,37,shine,2)
  at(X(end,0),Y(end,0),()=>{
  box(-3,-93,6,93,steel);panel(-40,-99,80,24);label(end<0?'MANHATTAN':'BROOKLYN',0,-83,12,gold)})
  }
  for(let d of b.pulse||[]){
  let r=120*(t-b.bark)/.55;if(r>120)continue
- g.beginPath();g.ellipse(X(d.x,d.y),Y(d.x,d.y),r*1.12,r*.8,-.08,0,PI*2);g.strokeStyle='#fffaad';g.lineWidth=3;g.stroke()}
- let visible=flock.filter(o=>!b.gone.includes(o.id))
+ g.beginPath();g.ellipse(X(d.x,d.y),Y(d.x,d.y),r*1.12,r*.514,0,0,PI*2);g.strokeStyle='#fffaad';g.lineWidth=3;g.stroke()}
+ let visible=birdList()
  let depth=d=>Y(d.x,d.y)
  for(let d of [...visible,...b.dogs,...b.friends].sort((a,b)=>depth(a)-depth(b))){
  if(X(d.x,d.y)<-65||X(d.x,d.y)>W+65)continue
  at(X(d.x,d.y),depth(d),()=>{
- if(d.id!==undefined)return spanBird(d,false)
+ if(d.id!==undefined){spanBird(d,false);return}
  let waiting=b.friends.includes(d)
  if(waiting||d===a)oval(0,0,26,8,waiting?'#fff39c':'#88f4ce')
- spanDog(d,!waiting&&t-b.bark<.34)
+ spanDog(d,waiting||!b.pulse?.some(z=>z.k===d.k)?-1:t-b.bark-b.dogs.indexOf(d)*.095)
  if(waiting){let h=depth(d)<123?12:-94;panel(-24,h,48,16);label(spanNames[d.k],0,h+12,11,gold)}
  })}
  for(let o of b.flight){
- let f=t-o.start
- at(X(o.x,o.y)+(o.id%2?1:-1)*f*176,depth(o)+(o.p?f*f*370-f*180:-f*223),()=>{g.scale(1-f*.56,1-f*.56);if(o.p)g.rotate(f*4);spanBird(o,true)})}
- let target=[...b.friends,...visible].sort((x,y)=>spanDist(a,x)-spanDist(a,y))[0]
+ let f=t-o.start;o.step=t*15
+ at(X(o.x,o.y)+o.flip*f*215,depth(o)+(o.p?f*f*370-f*180:-f*223),()=>{g.scale(1-f*.56,1-f*.56);g.globalAlpha=min(1,max(0,(1.27-f)*4));if(o.p)g.rotate(sin(f*4)*.36);spanBird(o,true)})}
+ let target=[...b.friends,...visible.filter(o=>!o.returning)].sort((x,y)=>spanDist(a,x)-spanDist(a,y))[0]
  if(target&&(b.hint>t||spanDist(a,target)>160)){
  let theta=atan2(depth(target)-depth(a),X(target.x,target.y)-X(a.x,a.y))
  at(X(a.x,a.y)+67*cos(theta),depth(a)+67*sin(theta),()=>{g.rotate(theta);poly(steel,14,0,-10,-12,-6,0,-10,12);poly(gold,10,0,-7,-8,-3,0,-7,8)})}
@@ -960,24 +1109,39 @@ function spanScene(){
 }
 function spanCard(){
  let m=W/2,w=min(W-14,400),x=m-w/2
- spanSky(0);panel(x,30,w,300)
- label('BROOKLYN BRIDGE',m,64,min(24,w/10),gold)
+ spanSky(0)
  if(mode==='map'){
- label('Manhattan   →   Brooklyn',m,95,11)
- box(x+10,115,w-20,110,'#a36b4e')
- let dot=(d,k,r)=>oval(x+12+(w-24)*d.x/spanLen,170+d.y*.45,r,r,k)
- for(let o of flock)if(!span.gone.includes(o.id))dot(o,o.p?'#192139':cream,3)
+ let left=W*.19,right=W*.81
+ for(let x of [left,right]){
+ for(let sign of [-1,1]){
+ for(let i=1;i<=7;i++)spanStroke(x,64,x+sign*i*W*.039,147,'#37344d',1)
+ for(let i=0;i<16;i++){
+ let h=j=>133-72*(1-j/16)**2,X=j=>x+sign*j*W*.31/16
+ spanStroke(X(i),h(i),X(i+1),h(i+1),'#292946',3)
+ spanStroke(X(i),h(i),X(i),147,'#49394a',1)
+ }}
+ at(x,149,()=>{g.scale(min(.24,W/1040),.245);granite()})}
+ box(0,146,W,8,'#202944');box(0,147,W,2,'#cb8563')
+ for(let j=0;j<W;j+=8)spanStroke(j,149,j+5,154,'#a47258')
+ panel(x,175,w,175)
+ label('MANHATTAN    →    BROOKLYN',m,196,11,gold)
+ box(x+10,205,w-20,79,'#a36b4e')
+ for(let j of towers)box(x+12+(w-24)*j/spanLen,205,2,79,'#d39160')
+ let dot=(d,k,r)=>oval(x+12+(w-24)*d.x/spanLen,244+d.y*.125,r,r,k)
+ for(let o of birdList())if(!o.returning)dot(o,o.p?'#192139':cream,3)
  for(let d of span.friends)dot(d,gold,5)
  dot(span.dogs[0],'#65ffd0',5)
- label('Mint • You    Gold • Friends',m,250,10)
- label('White • Gulls    Navy • Penguins',m,270,9)
- label('Tap to return',m,308,12,gold);return}
+ label('Mint • You    Gold • Friends',m,302,10)
+ label('White • Gulls    Navy • Penguins',m,319,9)
+ label('Tap to return',m,339,11,gold);return}
+ panel(x,30,w,300)
+ label('BROOKLYN BRIDGE',m,64,min(24,w/10),gold)
  let pick=mode==='pick'
  label(pick?'Choose your lead dog':'All 25 birds away!',m,93,13)
  for(let i=0;i<3;i++){
  let cell=(w-12)/3,z=x+6+cell*(i+.5)
  box(z-cell/2+2,112,cell-4,106,pick&&choice===i?'#41786a':'#28505a')
- at(z,190,()=>{let f=min(1,cell/82);g.scale(f,f);spanDog({k:i,dir:0,q:0},false)})
+ at(z,190,()=>{let f=min(1,cell/82);g.scale(f,f);spanDog({k:i,dir:0,q:0},-1)})
  label(spanNames[i],z,209,12,gold)}
  label(pick?'Find both friends • Bark together':'The whole pack made it!',m,243,min(12,w/23))
  label(pick?'Sniff (E)    Bark (Space)':'Tap to play again',m,264,11)
@@ -1041,7 +1205,7 @@ function sheetBody(tab=0){
  let row=(...args)=>makeButton(listBody,...args)
  head.textContent=mode==='help'?'Controls':mode==='confirm'?'Restart this walk?':walkNames[currentWalk()-1]
  if(bridgeOn&&mode==='book'){
- lineText('Approach each friend to recruit them. Each Bark sends birds away from every dog in your pack. Clear the bridge and collect both friends.')
+ lineText('Approach each friend to recruit them. Each Bark sends birds away from every dog in your pack. Find both friends and bark away each bird once. Birds return after 22–40 seconds with a mint mark. They never erase progress.')
  lineText(span.gone.length+' of 25 birds away • '+span.dogs.map(d=>spanNames[d.k]).join(' + '),'h3')
  row('Show the bridge',()=>menu('map'));row('Find nearest dog or bird',()=>{menu('');nose()});return}
  if(bridgeOn&&mode==='help')lineText('Bark with Space or F. Sniff points to the nearest bird or friend. Press 4 to change leader and start again.')
@@ -2261,7 +2425,7 @@ function levels(){
 if(!levelInfo)levelInfo=[0,1,2].map(walkSummary).concat((spanRead()?.gone.length||0)+' / 25 birds away')
 let w=min(W-12,348),m=W/2
 panel(m-w/2,15,w,329)
-label('B A Y G L',m,46,24,gold);label('FOUR WALKS   /   1.9.0',m,65,10)
+label('B A Y G L',m,46,24,gold);label('FOUR WALKS   /   1.9.1',m,65,10)
 for(let i=0;i<4;i++){
  let y=77+i*56;box(m-w/2+11,y,w-22,52,['#285344','#285069','#33496b','#854942'][i])
  at(m-w/2+37,y+37,()=>{if(i===3)spanBird({id:1,p:true},false)
@@ -2359,7 +2523,7 @@ async function checkGame(){
  }catch{appState('Update check unavailable. Try again online.')}
 }
 function appPanel(row){
- lineText('BAYGL   /   1.9.0','h3')
+ lineText('BAYGL   /   1.9.1','h3')
  let note=document.createElement('p');note.id='appStatus';note.textContent=offlineState;note.setAttribute('role','status');listBody.append(note)
  row(updateAvailable?'Save and update':'Check for updates',checkGame).id='checkGame'
  if(!matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches&&!navigator.standalone){
