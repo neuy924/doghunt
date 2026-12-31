@@ -1,13 +1,21 @@
-# Baygl • Five Walks 1.23.0
+# Baygl • Five Walks 1.35.0
 
-A static, installable game for keyboard and touch. All five walks, sound and existing artwork are embedded in index.html. Stella and Edie use two local gait sheets and a shared action atlas. No build step or external asset service is required.
+Open Explore (J) to find activities. Map (M) shows your walk. Menu contains your team, walk selector, journal, motion studio, sound, backup and settings. Q or the portrait swaps dogs. On the bridge, first recruit another dog. Your previous v1.24 saves use the same local keys. Export before replacing files or changing devices.
+
+## New activities
+* I · Choose Mossbell circuit and follow the gold trail. Run left from GO, cross the rope bridge, pass through the tunnel and hop as you approach the striped ring. Double back if you miss a flag. Choose the circuit again to cancel. Choose Firefly hollow to set out at dusk.
+* II · Choose Docklands cruise to find a quay, then Sail. Ring at three buoys (Space), skip to the opposite quay (Enter) or return (Escape). Take the five ticket scraps to the theatre to see the curtain call.
+* III · At Tram Plaza, chime then Ride, or board through Explore. Take photos (P) of the red tug and clock tower. The latest photo replaces the previous one in the journal. Exit returns to the plaza. Fetch at McManus Field sends a snowball out for 30 seconds.
+* IV · For flocks marked with two dots, Bark twice in four seconds or bring a friend. Sniff near a flock to spread out. Try the three-stop cooperative relay in Explore after recruiting another dog. Explore also switches the view and saves a PNG postcard.
+* V · The existing park guide, rescue story and rides remain available. Journal now shows progress across all five walks.
+* Maps, scale and vistas are stylised. The tram returns to Roosevelt Island. Manhattan is a backdrop. Fast activities restart when you leave. Records, quests and tram photo persist.
 
 ## Publish on GitHub Pages
 
 1. Unzip the deployment archive. Put index.html, manifest.webmanifest, sw.js all four PNG files and all four WebP files together at the top level of the repository. Include .nojekyll if visible. Keep private save files out of the repository.
 2. Commit to main. Under Settings → Pages → Build and deployment choose Deploy from a branch, main and / (root). Save.
 3. Open the HTTPS address shown by GitHub once deployment finishes. A project site usually ends in /baygl/ if the repository is named baygl. The paths in this package are relative.
-4. Start a walk and open ? → Controls. Scroll down to Baygl and wait for Ready offline. Test by reloading with networking disabled. A new browser or Home Screen installation needs an online first launch.
+4. Start a walk and open Menu → Controls, saves & settings. Scroll down to Baygl and wait for Ready offline. Test by reloading with networking disabled. A new browser or Home Screen installation needs an online first launch.
 
 [GitHub Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -19,7 +27,7 @@ On iPhone, use Safari → Share → Add to Home Screen. Enable Open as Web App i
 
 ## Keep your saves
 
-Use ? → Export all walks to download a JSON file with all available walks and control settings. Choose Import a backup in the other edition to restore it. Import replaces all walks after confirmation, including resetting any absent walks. Close other game tabs first. Saves are local. Browser cleanup, a change of origin or a separate installed app can leave progress unavailable. The game has no cloud sync. Earlier local HTML files may have isolated saves, so retain the previous file. A new version cannot read another browser's private storage.
+Use Menu → Controls, saves & settings → Export all walks to download a JSON file with all available walks and control settings. Choose Import a backup in the other edition to restore it. Import replaces all walks after confirmation, including resetting any absent walks. Close other game tabs first. Saves are local. Browser cleanup, a change of origin or a separate installed app can leave progress unavailable. The game has no cloud sync. Earlier local HTML files may have isolated saves, so retain the previous file. A new version cannot read another browser's private storage.
 
 ## Update
 
@@ -27,14 +35,14 @@ Publish each future release as a complete set in one commit at the same address.
 
 For a local test, run `python3 -m http.server 8000` in the extracted folder and open http://localhost:8000/. Opening index.html directly cannot install a service worker. For direct file use, choose the separate standalone HTML edition.
 
-## 1.23.0
+## 1.24.0
 
-Walk IV • Brooklyn Bridge. Press 4, choose a dog, approach both friends, and bark with Space or F. E reveals a target. M shows remaining birds. Choosing a new starter from the level selection starts a fresh run. During play, the portrait swaps leaders without restarting.
+Walk IV • Brooklyn Bridge. Press 4, choose a dog, approach your friends, and bark with Space or F. E reveals a target. M shows remaining birds. Choosing a new starter from the level selection starts a fresh run. During play, the portrait swaps leaders without restarting.
 
 ## Motion
 Press B for Motion. D cycles dogs. Up and down change motion, left and right rotate. Space pauses, comma and period step, S changes speed and Esc closes.
 Use F for Bark, X for Sit and E for Sniff. Moving gets up. Space performs a contextual action on walks I–III. On the bridge, Space barks, Q swaps and G hops. The hop is cosmetic and respects collisions.
-Deploy actions.webp, edie.webp and stella.webp alongside the updated index.html and sw.js.
+Deploy actions.webp, edie.webp, dino.webp and stella.webp alongside the updated index.html and sw.js.
 
 ## Updates since 1.10
 - Restyled park, Dublin, Roosevelt Island and Brooklyn Bridge. Updated phone layout.
@@ -46,7 +54,7 @@ Deploy actions.webp, edie.webp and stella.webp alongside the updated index.html 
 - After the bridge is cleared, press R or tap Keep walking to look for remaining keepsakes.
 
 ## Coney Island
-Deploy dino.webp too. Select walk 5. Sniff (E) tracks Dino. Walk near each group and Bark (F) until the area clears. Space cycles three zoom levels. Trails lists destinations and Map tracks nearby landmarks. Journal switches the lead dog. The aquarium exterior is explorable. Six rides are playable. Saved progress includes the rescue stage and remaining threats.
+Deploy dino.webp too. Select walk 5. Sniff (E) tracks the stranded dog. Walk near each group and Bark (F) until the area clears. Space cycles three zoom levels. Explore lists destinations and Map tracks nearby landmarks. Journal switches the lead dog. The aquarium exterior is explorable. Six rides are playable. Saved progress includes the rescue stage and remaining threats.
 
 ## Coney Island • Park guide
 
@@ -54,9 +62,18 @@ Choose 5, then tap Park or press R. Rides and Arcade offer a walking trail or an
 
 - v1.18 • Q or the portrait cycles recruited dogs on Brooklyn Bridge and available dogs on Coney Island. G hops on the bridge. The Wonder Wheel has fixed and swinging cabins, six sightings and an automatic summit photo.
 - v1.19 • Time the stars on Cyclone, catch brass rings on B&B Carousell and steer into the marked bumper car.
-- v1.20 • Rescue Dino at Stillwell Avenue, Nathan’s and Steeplechase Pier. Dino then joins the party and can lead on Coney Island. Choose the sunset finale at the Wonder Wheel and complete the full ride.
+- v1.20 • Rescue your friend at Stillwell Avenue, Nathan’s and Steeplechase Pier. Dino can lead from the start. Baygl takes his place in the rescue when Dino leads. Choose the sunset finale at the Wonder Wheel and complete the full ride.
 - v1.21 • Electric Eden Raceway, Leti’s Treasure and six arcade cabinets. The arcade is on the boardwalk near Stillwell. Finish sessions for tickets. Pack also contains the prize counter.
 - v1.22 • Pack lets you set the light or choose Auto to progress from morning to fireworks. Time advances during exploration. The sunset finale selects sunset manually.
 - v1.23 • Track one of seven optional stories from Quests. Follow the gold dots and use the indicated action near the marker. For the unicorn, select Sunset first. To photograph the walk use Shift + C, Album, or Photo at an active photography stop. Album holds eight images. Tap a photo to download it before it rotates out.
 
-The PWA folder is intended for HTTPS or localhost. Opening its index.html directly may block pictures. Use the separate standalone HTML for file-based play. The park and rides are stylised, and Dino currently uses a smaller set of poses than the original trio. Park activities, rewards and Dino are exclusive to Walk V. Restarting Walk V clears its collection and album. Export before restarting.
+The PWA folder is intended for HTTPS or localhost. Opening its index.html directly may block pictures. Use the separate standalone HTML for file-based play. The park and rides are stylised, with independently animated dogs. Park activities and rewards are exclusive to Walk V. Restarting Walk V clears its collection and album. Export before restarting.
+
+## 1.24.0 • Dino and the pack
+
+- All five walks support Dino from the start. Use Journal (P) or Q to change lead. On a new Brooklyn Bridge walk pick a starter and recruit the other three. Resuming an older trio keeps that run intact. Start a new bridge walk to use the four-dog roster.
+- On Coney Island the stranded dog is Dino by default. If you choose the stranded dog to lead, Baygl and Dino exchange rescue roles. Rescue progress is retained. The whole pack can take the sunset ride.
+- Motion (B) lets you compare the four dogs. D switches dogs. Arrows select the action and heading. Space pauses. Comma and period step through the frames.
+- Dino has five gaits and idle, bark, sniff, sit and jump sequences. Each uses eight headings and eight frames. The 2560 × 5120 sprite sheet contains 160 × 128 cells. The left eight columns are gait frames and the right eight columns are actions. Heading rows begin at south and continue through southeast, east, northeast, north, northwest, west and southwest.
+- Followers follow the path you take and ease to a halt. On the bridge, dogs also steer around masonry and yield to one another. Tight reversals can cause brief overlaps.
+- For an existing installation, export all walks before upgrading. Replace the complete Pages package, including dino.webp and sw.js together.

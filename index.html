@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Baygl • Five Walks</title>
-<meta name="baygl-build" content="1.23.0">
+<meta name="baygl-build" content="1.35.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Baygl">
@@ -112,7 +112,7 @@ aside{left:max(3%,env(safe-area-inset-left));right:max(3%,env(safe-area-inset-ri
 @media(min-width:901px) and (pointer:fine) and (max-aspect-ratio:1/1){body{--pad:58px}}
 </style>
 
-<button hidden id="upgrade" style="position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:7;color:#112c30;background:#ffe4a0;padding:9px;font-size:12px">Update ready ↑</button><main><canvas tabindex="-1" aria-label="Baygl. Press 1, 2, 3, 4 or 5 for a walk. Press question mark for controls." id=c width=640 height=360></canvas><nav><button id=levelsBtn>Levels</button><button id=book>Trails</button><button id=journalBtn>Journal</button><button id=hero>Motion</button><button id=map>Map</button><button id=sound>Sound</button><button id=help aria-label="Controls and settings">?</button></nav><button hidden id=closeMap>Back</button><aside><div id=stick><i></i></div><footer><button id=restDog>Sit</button><button id=hopDog hidden>Hop</button><button id=act>Hop</button><button id=nose>Sniff</button><button id=bark>Bark</button></footer></aside><small>WASD / arrows · move　 Shift · run　 X · sit　 F · bark　 E · sniff　 Space · action　 J · trails　 M · map　 ? · controls</small></main><div id=loading role=status hidden></div><div id=voice aria-live=polite></div>
+<button hidden id="upgrade" style="position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:7;color:#112c30;background:#ffe4a0;padding:9px;font-size:12px">Update ready ↑</button><main><canvas tabindex="-1" aria-label="Baygl. Press 1, 2, 3, 4 or 5 for a walk. Press question mark for controls." id=c width=640 height=360></canvas><nav><button id=levelsBtn>Levels</button><button id=book>Explore</button><button id=journalBtn>Journal</button><button id=hero>Motion</button><button id=map>Map</button><button id=sound>Sound</button><button id=help aria-label="Menu">Menu</button></nav><button hidden id=closeMap>Back</button><aside><div id=stick><i></i></div><footer><button id=restDog>Sit</button><button id=hopDog hidden>Hop</button><button id=act>Hop</button><button id=nose>Sniff</button><button id=bark>Bark</button></footer></aside><small>WASD / arrows · move　 Shift · run　 X · sit　 F · bark　 E · sniff　 Space · action　 J · explore　 M · map　 ? · controls</small></main><div id=loading role=status hidden></div><div id=voice aria-live=polite></div>
 <style>
 #dock123{position:absolute;top:15%;right:1.6%;display:flex;flex-direction:column;align-items:end;gap:7px;z-index:3}
 #dock123 button{font: bold 13px monospace;min-height:42px;padding:0 10px;background:#102e38ed}
@@ -150,6 +150,19 @@ aside{left:max(3%,env(safe-area-inset-left));right:max(3%,env(safe-area-inset-ri
 @media(max-width:370px){#joy123{width:72px;height:72px;flex-shrink:0}#fun123 .pad123 button{padding:5px 6px;min-width:0}}
 #dock123{display:none}
 #fun123 .pad123 button:focus-visible{outline:2px solid white}
+#riWindow::backdrop{background:#07171dde}
+#riWindow,#riWindow *{touch-action:pan-y}
+#riWindow button:first-child{color:#183237!important;background:#ffdd8f!important}
+nav #levelsBtn,nav #journalBtn,nav #hero,nav #sound{display:none}
+nav button{font-size:clamp(12px,3vw,15px);padding:0 15px;min-height:42px}
+nav #book{color:#102f36;background:#ffda8b}
+nav{gap:8px}
+#drawer .stamp135{border-left:3px solid #446869;margin:7px 0;padding:7px 12px;background:#0d272e;border-radius:4px}
+.stamp135 div{font:14px/1.5 system-ui;color:#b1dad2}
+#drawer .present{border-color:#ffda8b;color:#ffda8b}
+#drawer .row span{flex-shrink:0;max-width:45%}
+#dock123 button{min-height:44px}
+@media(max-height:460px){nav button{font-size:12px;padding:0 9px;min-height:38px}}
 </style>
 <dialog id="fun123" aria-label="Coney Island park"></dialog>
 <dialog id=drawer aria-labelledby=sheetTitle><header><h2 id=sheetTitle></h2><button id=dismiss>Back</button></header><div id=tabs></div><div id=bodyList></div></dialog>
@@ -217,6 +230,8 @@ line(a1,b1,a1+dx,b1+dy,'#6e9446',3)
 for(let j=0;j<32;j+=2){let i=a1+dx*j/32,h=b1+dy*j/32;oval(i,h,3,2,'#83ba50');box(i,h-3,2,2,'#cae877');if(rnd()<.3)box(i+2,h-5,1,4,'#649d43')}
 }}
 if(k==='bridge'){for(let i=0;i<32;i+=5){line(i,i/2,i-32,16+i/2,'#633e39',5);line(i,i/2-1,i-32,15+i/2,'#cd8650',4);line(i,i/2-1,i-32,15+i/2,light)}return}
+if(k==='shallow'){for(let i=0;i<7;i++){let u=rnd(),v=rnd(),xx=(u-v)*29,yy=(u+v)*16
+oval(xx,yy,4,2,'#0e766c60');oval(xx,yy-1,3,1,i%2?'#a7d6a5':'#89c7a6');box(xx-1,yy-2,3,1,'#e5f6c1')}}
 if(k==='water'||k==='shallow'){for(let i=0;i<5;i++){let u=rnd(),v=rnd();box((u-v)*28+sin(t*2+y+i)*3,(u+v)*16,3+i,1,i%2?'#81dacf':'#268899')}if(x===30)line(0,0,-32,16,'#20667a',4);if(x===32)line(32,16,0,32,'#a2efcd',2);return}
 for(let i=0;i<(grass?17:10);i++){let u=rnd(),v=rnd(),xx=(u-v)*31,yy=(u+v)*16+a*u
 box(xx,yy,2+rnd()*3,1,grass?(i%2?'#24584333':'#fff89366'):(i%2?'#b36e413b':'#ffefa566'))
@@ -330,6 +345,10 @@ dy=s;dx=-s*13/129
 if(cityFree(p.x+dx,p.y))p.x+=dx
 if(cityFree(p.x,p.y+dy))p.y+=dy
 }else{
+if(course135?.step&&u<-.6&&abs(v)<.5&&abs(p.x+p.y-50)<1.25){
+ let adjust=(50-p.x-p.y)*min(.5,dt*6)
+ dx+=adjust;dy+=adjust
+}
 if(valid(p.x+dx,p.y))p.x+=dx
 if(valid(p.x,p.y+dy))p.y+=dy}
 let moved=dist(old)*(island?2.6/.52:dock?45.255/(cityScale*dockDog):45.255);walk=moved>.001;idle=walk||jump||dig||sniff||ride?0:idle+dt
@@ -337,9 +356,9 @@ gait=!walk?0:velocity<.18?1:velocity<.46?2:velocity<.71?3:velocity<.91?4:5
 running=gait>=4
 shake=max(0,shake-dt);if(k==='shallow')wet=1;else if(wet){wet=0;shake=.65;burst(p,'#9bede9')}
 if(walk&&!jump){
-phase=(phase+moved/(strideLen[gait]*[1,.89,1.14][leadDog()]))%1;stride+=moved
+phase=(phase+moved/(strideLen[gait]*[1,.89,1.14,1.24][leadDog()]))%1;stride+=moved
 if(stride>max(11,strideLen[gait]*.42)){
-stride=0;let a=atan2(-u,v),sgn=(foot=-foot);if(prints.length>60)prints.shift();prints.push({x:(island?IX:dock?PX:X)(p.x,p.y)+cos(a)*sgn*(dock?3:5),y:(island?IY:dock?PY:Y)(p.x,p.y)+sin(a)*sgn*(dock?1.7:3),a,time:t,k:k==='sand'?'#9c572d':k==='shallow'?'#bcffff':k==='mud'?'#5c3223':'#305c45'})
+stride=0;let a=atan2(-u,v),sgn=(foot=-foot);if(prints.length>(island?280:60))prints.shift();prints.push({x:(island?IX:dock?PX:X)(p.x,p.y)+cos(a)*sgn*(dock?3:5),y:(island?IY:dock?PY:Y)(p.x,p.y)+sin(a)*sgn*(dock?1.7:3),a,time:t,k:k==='sand'?'#9c572d':k==='shallow'?'#bcffff':k==='mud'?'#5c3223':'#305c45'})
 if(k==='shallow'||k==='leaves'||k==='mud')for(let j=0;j<5;j++)particles.push({x:X(p.x,p.y),y:Y(p.x,p.y),vx:Math.random()*65-32,vy:-Math.random()*38,k:k==='shallow'?'#acf5fc':k==='mud'?wood:gold,life:.42})
 stepFX(k)
 }}}
@@ -354,7 +373,7 @@ if(!dock&&carry)at(sin(face*PI/4)*21,-22+cos(face*PI/4)*10-air*20,()=>itemIcon(c
 if(k==='shallow'&&!jump){oval(0,-2,18,4,'#67c6c982');box(-13,-3,19,1,cream)}
 if(k==='reeds')for(let i=-16;i<17;i+=3)line(i,1,i+sin(t*3+i)*3,-9-abs(i%7),'#879638',2)}
 let ball={x:22.3,y:26.3,vx:0,vy:0,z:0,vz:0,spin:0},labels={swing:'Swing',slide:'Slide',mill:'Spin',castle:'Build',bench:'Rest',spring:'Ride'}
-for(let [x,y,k] of [[23.8,23.2,'spring'],[17,23,'bench'],[26,19,'bench'],[27,34,'bench'],[15,13,'spring'],[37,33,'spring'],[16,35,'bench'],[20,23,'lamp'],[26,20,'lamp'],[29,11,'lamp'],[33.6,14,'lamp'],[29,36,'lamp'],[33.6,33,'lamp'],[13,14,'bucket'],[8,12,'bucket'],[22,18,'sign'],[22,31,'sign'],[35,13,'sign']])add(x,y,k,.38)
+for(let [x,y,k] of [[23.8,23.2,'spring'],[17,23,'bench'],[26,19,'bench'],[27,34,'bench'],[15,13,'spring'],[37,33,'spring'],[14,38,'bench'],[20,23,'lamp'],[26,20,'lamp'],[29,11,'lamp'],[33.6,14,'lamp'],[29,36,'lamp'],[33.6,33,'lamp'],[13,14,'bucket'],[8,12,'bucket'],[22,18,'sign'],[22,31,'sign'],[35,13,'sign']])add(x,y,k,.38)
 const point=(x,y,name)=>({x,y,name}),stickItem=point(-19.5,-18.5,'Pine branch'),toy=point(22,59,'Red ball'),buddy=point(-15,38,'Pip'),lever=point(60.5,49.5,'Boathouse'),moon=point(65.5,-22.5,'Star charm'),gates=[tunnel,point(63,17,'West tunnel')],ferry=[pier,point(-27,65,'West dock')]
 let grid=new Map()
 function hash(x,y){return floor(x/8)*100+floor(y/8)}
@@ -366,8 +385,99 @@ for(let o of grid.get(i*100+j)||[])if((x-o.x)**2+(y-o.y)**2<o.r*o.r&&!(hop&&(o.t
 return false}
 function clear(x,y){return x>lo+.55&&x<hi-.55&&y>lo+.55&&y<hi-.55&&terrain(x,y)!=='water'&&!solid(x,y)}
 function valid(x,y){return clear(x,y)||jump>.05&&x>lo+.55&&x<hi-.55&&y>lo+.55&&y<hi-.55&&terrain(x,y)!=='water'&&!solid(x,y,true)}
+let course135=null
+const checkpoints135=[0,90,202,313,387,465]
+function raceTarget135(){let h=checkpoints135[course135.step]/64;return {x:22-h,y:28+h}}
+function start135(){
+ menu('')
+ if(course135){course135=null;sniff=0;return say('Circuit closed')}
+ clearGuide();guideOn=false;course135={step:0,start:t};sniff=60;findTrail()
+}
+function raceHint135(){
+ let a=course135
+ if(!a.step)return 'Follow gold to the GO flag'
+ let target=raceTarget135(),d=X(p.x,p.y)-X(target.x,target.y)
+ return (t-a.start).toFixed(1)+'s  '+(a.step===4?'Hop through ring':d< -24?'Back to flag →':a.step===5?'Finish ←':'Run left ←')+'  '+a.step+'/5'
+}
+function raceTick135(){
+ if(!journal.glow&&night()>.55&&dist(garden)<3){journal.glow=true;keepJournal();burst(p);say('Firefly hollow • Found!');chime()}
+ if(!course135||ride)return
+ let a=course135,d=dist(raceTarget135())
+ if(d>(a.step===4?.42:.78)||a.step===4&&jump<.06)return
+ if(!a.step){a.start=t;sniff=0}
+ tone(440+a.step*90)
+ if(++a.step<6)return
+ let lap=max(.01,t-a.start)
+ if(!journal.lap||journal.lap>lap)journal.lap=lap
+ keepJournal();course135=null;sniff=0;burst(p);chime();say(lap.toFixed(2)+'s  •  Best '+journal.lap.toFixed(2)+'s')
+}
+function lift135(d){return d<0||d>250?0:d<70?d*.6:d>180?(250-d)*.6:42-9*sin((d-70)/110*PI)}
+function garden135(cx,cy){
+ for(let o of localObjects(14)){
+ if(o.type!=='tree')continue
+ let x=X(o.x,o.y),y=Y(o.x,o.y)
+ if(abs(x-cx)>W/2+68||abs(y-cy)>223)continue
+ oval(x+20,y+6,39,13,'#153e442e')
+ if(quality)for(let j=0;j<9;j++){
+ let a=x+round(24+27*sin(j*12.3+o.id)+sin(t+j)*2),b=y+6+cos(j*8)*11
+ oval(a,b,6+j%4,3,j%3?'#154f4824':'#ffffa033')
+ }
+ }
+ if(dist(garden)<12&&night()>.42)for(let i=0;i<40;i++){
+ let a=i*2.4+t*.22,x=X(garden.x,garden.y)+cos(a)*(20+i*2),y=Y(garden.x,garden.y)+sin(a)*27-22+sin(i+t*2)*9
+ oval(x,y,6,5,'#ffff782b');box(x,y,2,2,'#ffff9d')
+ }
+}
+function lane135(front){
+ if(abs(Y(p.x,p.y)-800)>260||abs(X(p.x,p.y)+425)>W/2+353)return
+ let teal='#146063',sun='#ffce62',rust='#a34036'
+ if(!front){
+ for(let i=0;i<52;i++){
+ let x=-494+10*i
+ box(x,-17,10,37,i%2?'#276860':'#2e7168')
+ box(x,-17,9,2,'#76c5a6');box(x,18,10,3,'#163e49')
+ if(i%4===0)poly('#ffdb84',x,0,x+6,-4,x+6,4)
+ }
+ for(let x of [-465,0]){
+ for(let j=0;j<8;j++)for(let n=0;n<2;n++)box(x+n*4,-16+j*4,4,4,(n+j)%2?cream:ink)
+ beam(x,-14,x,-57);poly(rust,x,-56,x-28,-56,x-22,-49,x-28,-42,x,-42);label(x?'END':'GO',x-12,-46,9,cream)
+ }
+ for(let x of [-180,-70]){
+ box(x-6,-40,12,53,'#603739');box(x-3,-40,7,53,wood);box(x-2,-38,2,51,light)
+ oval(x,13,9,3,ink)
+ }
+ for(let d=0;d<250;d+=5){
+ let y=-lift135(d)
+ box(-d,y-13,5,31,'#633637');box(-d,y-13,4,27,d%10?light:'#d07b41')
+ box(-d,y-12,4,2,cream);box(-d,y+11,4,2,'#a45232')
+ }
+ }
+ for(let i=70;i<=180;i+=10){
+ let x=-i,y=(front?14:-12)-lift135(i)
+ if(i===70||i===180){box(x-3,y-26,6,29,teal);box(x-2,y-26,2,25,'#58c5b6');box(x-4,y-29,8,5,sun)}
+ else line(x,y,x,y-20,'#964536',2)
+ if(i<180){let z=(front?14:-12)-lift135(i+10)
+ line(x,y-20,x-10,z-20,ink,3);line(x,y-20,x-10,z-20,sun,1)}
+ }
+ if(!front){oval(-350,-14,23,26,ink);oval(-350,-14,20,22,'#1c3642')}
+ else{
+ g.save()
+ if(abs(Y(p.x,p.y)-800)<23&&abs(X(p.x,p.y)+505)<62)g.globalAlpha=.44
+ for(let x=-350;x<=-284;x+=6){
+ box(x,-40,7,52,ink);box(x,-38,6,47,x%12===-2?'#de563a':'#ef813c');box(x,-35,6,5,'#ffb659');box(x,-4,6,11,rust)
+ }
+ oval(-284,-14,19,26,ink);oval(-284,-15,17,24,sun);oval(-284,-14,14,21,'#2d2937');g.restore()
+ }
+ for(let i=0;i<32;i++){
+ let a=PI*(i/32+(front?0:1)),x=-387+17*cos(a),y=-24+24*sin(a)
+ oval(x,y,4,4,ink);oval(x,y,3,3,i%8<4?cream:'#e34845')
+ }
+ if(front&&course135){let x=-checkpoints135[course135.step],y=-68+3*sin(t*5)
+ poly(ink,x-8,y,x+8,y,x,y+11);poly(sun,x-6,y+1,x+6,y+1,x,y+9)}
+}
+
 function populate(){
-objects=objects.filter(o=>o.x>1&&o.x<47&&o.y>1&&o.y<47)
+objects=objects.filter(o=>!(abs(o.x+o.y-50)<1.9&&o.x>=13&&o.x<23&&['tree','bush','rock'].includes(o.type))&&o.x>1&&o.x<47&&o.y>1&&o.y<47)
 for(let [x,y,k,r] of [[59,48,'house',1.25],[64,11,'wind',1.1],[20,57,'table',.8],[24,60,'table',.8],[18,62,'gazebo',1],[64,-24,'gazebo',1],[10,-18,'door',.8],[62,16,'door',.8],[-17,41,'bench'],[-20,-21,'lamp'],[53,69,'bench'],[50,68,'lamp'],[13,-15,'lamp'],[66,14,'mill'],[-25,64,'house',1],[73,62,'house',1],[53,67,'sign']])add(x,y,k,r)
 for(let o of objects)indexObject(o)
 seed=95611
@@ -384,6 +494,7 @@ treats[13].x=8.5
 let tracks=['Story','Pip','Star','Treats','Explore'],trail=[],nextTrail=0
 function nearest(arr){let best,d=Infinity;for(let a of arr){let v=dist(a);if(v<d){best=a;d=v}}return best}
 function goal(){
+if(course135)return [raceTarget135(),course135.step?'Run left • Hop through hoop':'Find the striped post',gold]
 if(waypoint)return [waypoint,'To '+waypoint.name,'#91e5ff']
 if(carry==='toy')return [buddy,'Return the ball to Pip','#ffa4da']
 if(carry==='branch')return [lever,'Fix the boathouse winch','#c4a4ff']
@@ -427,11 +538,11 @@ case 'Drop':{let o=carry==='branch'?stickItem:toy;o.x=p.x;o.y=p.y;carry='';say('
 sniff=0;trail=[];save()}
 let guideOn=false
 function pinned(){if(bridgeOn)return false;return island?palTrack||nyTarget>=0:dock?cTarget>=0:!!waypoint}
-function nose(){if(ciOn){if(!mode)CI.sniffTrail();return}if(!mode){trick('sniff');if((bridgeOn||!ride)&&discover())return}if(bridgeOn){if(!mode){span.hint=t+6;spanMsg(span.roam?'Track a keepsake in Journal':'Follow the gold arrow')}return}if(mode||ride)return
+function nose(){if(ciOn){if(!mode)CI.sniffTrail();return}if(!mode){trick('sniff');if((bridgeOn||!ride)&&discover())return}if(bridgeOn){if(!mode){span.hint=t+6;let a=span.dogs[0],o=span.trial?birdState(span.trial.goal):birdList().filter(o=>!o.returning).sort((x,y)=>spanDist(a,x)-spanDist(a,y))[0];brFan135(o);spanMsg(span.fan?'Fan out • Bark together':span.roam?'Track a keepsake in Journal':'Follow the gold arrow')}return}if(mode||ride)return
 if(pinned()&&guideOn&&sniff){sniff=0;guideOn=false;say('Scent hidden · Sniff to show');return}
 guideOn=pinned()
-if(island&&!pinned()&&nyLit.length===lights.length){say('All lit · Choose a place in Trails');return}
-if(dock&&!island&&!pinned()&&finished&&visited.length===32&&sticker.length===16){say('Walk complete · Choose a stop in Trails');return}
+if(island&&!pinned()&&nyLit.length===lights.length){say('All lit · Choose a place in Explore');return}
+if(dock&&!island&&!pinned()&&finished&&visited.length===32&&sticker.length===16){say('Walk complete · Choose a stop in Explore');return}
 if(island)return iceSniff();if(dock)return dockSniff();sniff=5;nextTrail=0;tone(780,.09);say(goal()[1]);findTrail()}
 let passable
 function findTrail(){
@@ -649,6 +760,12 @@ function airDraw(){
  skyWash.addColorStop(1,'rgba(22,29,69,'+(nite*.24)+')')
  box(0,0,W,H,skyWash)
  if(wet){
+  if(n!==3&&quality){
+   for(let j=0;j<14;j++){
+    const u=(t*1.25+j*.31)%1,x=(j*237+17)%W,y=93+j*137%216
+    if(u<.55){g.strokeStyle='#c1fbff65';g.lineWidth=.8;g.beginPath();g.ellipse(x,y,1+u*13,.5+u*5,0,0,tau);g.stroke()}
+   }
+  }
   box(0,0,W,H,'#20456918')
   g.beginPath();g.rect(0,45,W,H-83);g.clip()
   for(let i=0;i<(quality?68:27);i++){
@@ -663,6 +780,11 @@ function airDraw(){
 function weather(){return showers()}
 function sky(){
 let d=night();box(0,0,W,H,'rgba(23,26,84,'+d*.48+')')
+if(d>.38&&!weather()){
+for(let i=0;i<(quality?28:10);i++){
+let x=(i*113+cos(t+i)*11-X(p.x,p.y)+100000)%W,y=(i*73+sin(t*.72+i)*7-Y(p.x,p.y)+100000)%H
+if(sin(t*2+i)>.1){oval(x,y,5,4,'#dcff5333');box(x,y,2,2,'#ffff94')}}
+}
 if(d>.45){g.globalCompositeOperation='lighter'
 for(let o of localObjects(14))if(o.type==='lamp'||o.type==='tower'){let x=X(o.x,o.y)-X(p.x,p.y)+W/2,y=Y(o.x,o.y)-Y(p.x,p.y)+130;for(let i=1;i<5;i++)oval(x,y,i*13,i*12,'#ffb43813')}
 if(flags.moon)oval(W/2,171,58,50,'#c7e9ff30');g.globalCompositeOperation='source-over'}
@@ -789,10 +911,11 @@ function chime(){[659,988,1318].forEach((f,i)=>setTimeout(()=>tone(f,.7),i*125))
 function say(s){$('voice').textContent=s;msg=s;until=t+2.6}
 function burst(o,k=gold){for(let i=0;i<20;i++)particles.push({x:X(o.x,o.y),y:Y(o.x,o.y),vx:Math.random()*90-45,vy:-Math.random()*90-30,k,life:.85})}
 function near(){return bells.find(o=>!o.got&&dist(o)<1.75)}
-function action(){if(ride)return 'Stop';let o=nearby();return near()?'Dig':dist(home)<2.3?'Ring':special()?special():o===ball?'Kick':o?labels[o.type]:'Hop'}
+function action(){if(ride)return 'Stop';if(course135?.step)return 'Hop';let o=nearby();return near()?'Dig':dist(home)<2.3?'Ring':special()?special():o===ball?'Kick':o?labels[o.type]:'Hop'}
 function doAct(){if(ciOn&&!mode)return CI.cycle();
 if(mode==='levels'){goWalk(walkCursor+1);return}if(bridgeOn&&!mode)return spanBark();if(!mode&&island)return iceAct();if(!mode&&dock){dockDo();return}if(mode){menu('');return}
 if(ride){ride=null;return}if(jump||dig)return
+if(course135?.step){landing={...p};jump=.48;tone(490,.09);return}
 let b=near()
 if(b){b.got=true;dig=.6;sniff=0;burst(b,wood);chime();say(count(bells)===3?'All three! Sniff for the next clue.':b.name+' bell found!');save()}
 else if(dist(home)<2.3){if(count(bells)===3&&!flags.key){say(goal()[1]);return}if(count(bells)===3){won=true;menu('win');save();chime();burst(home)}else{tone(330);say('Find '+(3-count(bells))+' more. Sniff for a trail.')}}
@@ -808,7 +931,7 @@ if(!pinned())guideOn=false
 if(island)return iceUpdate(dt);if(dock){dockUpdate(dt);return}
 tickPark(dt);let from={...p}
 jump=max(0,jump-dt);dig=max(0,dig-dt);sniff=max(0,sniff-dt)
-if(landing&&!jump&&!valid(p.x,p.y)){p={...landing}};move(dt);worldTick(dt);
+if(landing&&!jump&&!valid(p.x,p.y)){p={...landing}};move(dt);worldTick(dt);raceTick135();
 for(let o of treats)if(!o.got&&dist(o)<.95){o.got=true;burst(o);tone(1100);say('Biscuit!  '+count(treats)+' / 16');save()}
 for(let q of particles){q.life-=dt;q.x+=dt*q.vx;q.y+=dt*q.vy;q.vy+=dt*175}
 particles=particles.filter(q=>q.life>0);$('act').textContent=action()}
@@ -827,7 +950,7 @@ const artIDs={tower:10,lamp:13,bush:7,rock:6,table:12,house:8,wind:9,door:11,gaz
 function scenic(o){
 if(!art.length)return false
 let i=artIDs[o.type]
-if(o.type==='tree')i=o.x<1&&o.y<20?(o.id%3?1:2):o.x<15&&o.y>29?4:abs(o.x-31)<6||pondRadius(o.x,o.y)<1.6?5:o.y>48||o.y<-18?3:[0,0,1,2][o.id%4]
+if(o.type==='tree')g.transform(1,0,.014*sin(t*1.6+o.id*.38),1,0,0);if(o.type==='tree')i=o.x<1&&o.y<20?(o.id%3?1:2):o.x<15&&o.y>29?4:abs(o.x-31)<6||pondRadius(o.x,o.y)<1.6?5:o.y>48||o.y<-18?3:[0,0,1,2][o.id%4]
 if(i===undefined)return false
 let s=[106,117,99,112,96,116,44,48,151,154,121,112,78,82,135,37][i]+(i<6?o.id%19-10:0)
 let dy=[10,9,10,9,9,12,8,7,17,14,13,16,16,8,14,6][i]
@@ -859,6 +982,8 @@ if(k==='water'||k==='shallow'){
 if(terrain(x-0.5,y+.5)!==k&&terrain(x-0.5,y+.5)!=='water')line(a,b-14,a-31,b+2,'#acfff08c',2)
 if(terrain(x+.5,y-.5)!==k&&terrain(x+.5,y-.5)!=='water')line(a,b-14,a+31,b+2,'#acfff08c',2)
 let d=sin(t*2+x*32+y*7);box(a+d*9,b+d*4,11,1,'#c7ffffaa');box(a-14,b+6,5,1,'#b3fdea88')}
+if(k==='shallow'&&(x*13+y*3)%5===0){
+let l=a+round(sin(t+x)*2);oval(l,b,9,4,'#085d5c');oval(l,b-2,9,3,'#509947');box(l-6,b-4,9,1,'#d7e879');poly('#f7a8a0',l,b-2,l-5,b-8,l,b-6,l+3,b-10,l+5,b-5);box(l,b-6,2,2,cream)}
 if(k==='reeds'&&(x*7+y*5)%9===0)at(a,b,()=>scenic({type:'reed'}))
 if(k==='leaves')for(let j=0;j<6;j++)box(a+sin(j+x)*13,b+cos(j+y)*9,4,2,j%2?'#fda550':'#b85026')
 }}
@@ -871,7 +996,7 @@ function draw(){if(drawer.open)return;if(mode==='levels'){box(0,0,W,H,'#0e2931')
 let cx=round(X(p.x,p.y)),cy=round(Y(p.x,p.y)),mx=W/2,my=187
 box(0,0,W,H,'#255759')
 g.save();g.translate(round(mx)-cx,my-cy)
-paintGround(cx,cy);
+paintGround(cx,cy);garden135(cx,cy);
 for(let o of localObjects(18))if(o.type==='slide'||o.type==='swing')playSurface111(o)
 extras();
 details();for(let o of bells)at(X(o.x,o.y),Y(o.x,o.y),()=>{oval(0,0,13,5,wood);oval(0,-2,10,4,o.got?dark:light);if(!o.got){let y=-17+3*sin(t*4);box(-1,y-6,3,13,cream);box(-5,y-1,11,3,gold)}})
@@ -881,13 +1006,15 @@ drawables.sort((a,b)=>Y(a.x,a.y)-Y(b.x,b.y))
 for(let o of drawables){let a=X(o.x,o.y),b=Y(o.x,o.y);at(a,b,()=>{if(o.x0!==undefined)actor(o);else{if(ride?.o!==o&&abs(a-cx)<70&&b>=cy&&b<cy+116&&['tree','tower','slide','swing','flags','mill','lamp','sign','spring','bench','house','wind','door','gazebo','table'].includes(o.type)){
 let old=g;g=veil.getContext('2d');g.clearRect(0,0,184,188);at(92,161,()=>scenery(o));g=old;g.globalAlpha=.28;g.drawImage(veil,-92,-161)
 }else scenery(o)}})}
-if(!ride)at(cx,cy,dog)
+at(X(22,28),Y(22,28),()=>lane135(false))
+if(!ride)at(cx,cy-lift135(X(22,28)-cx)*max(0,min(1,(24-abs(cy-Y(22,28)))/9)),dog)
+at(X(22,28),Y(22,28),()=>lane135(true))
 if(ride)at(X(ride.o.x,ride.o.y),Y(ride.o.x,ride.o.y),()=>rideDog(ride.o))
 for(let q of particles)box(q.x,q.y,3,3,q.k)
 g.restore();sky();if(sniff){g.save();g.translate(round(mx)-cx,my-cy);scent();g.restore()}
 for(let i=0;i<32;i++){let x=(i*173+t*13-cx*.72+3000)%W,y=(i*91+sin(t+i)*10+t*6-cy*.7+3000)%H;box(x,y,2,2,'#fff8b88a')}
 panel(10,10,117,25);bell(24,24);label(count(bells)+'/3',47,27,12);at(77,23,biscuit);label(count(treats)+'/16',102,27,12)
-let hint=ride?'Stop to get off':until>t?msg:near()?'Dig here!':dist(home)<2.3?(flags.key?'Ring the tower':goal()[1]):sniff?goal()[1]:action()!=='Hop'?(matchMedia('(pointer:coarse)').matches?'Tap ':'Space  /  ')+action():''
+let hint=course135?raceHint135():ride?'Stop to get off':until>t?msg:near()?'Dig here!':dist(home)<2.3?(flags.key?'Ring the tower':goal()[1]):sniff?goal()[1]:action()!=='Hop'?(matchMedia('(pointer:coarse)').matches?'Tap ':'Space  /  ')+action():''
 if(hint){let w=min(W-10,hint.length*6+22);panel(mx-w/2,40,w,22);label(hint,mx,55,min(10,(w-8)/(.61*hint.length)))}
 if(!mode){
 let here=nearest(landmarks)
@@ -910,11 +1037,11 @@ panel(m-w/2,46,w,269)
 label('B  A  Y  G  L     /     I',m,70,11,gold)
 g.font='bold '+min(33,w/7)+'px Georgia';g.fillStyle=cream;g.textAlign='center';g.fillText(mode==='win'?'The bells sing!':'Mossbell Park',m,107)
 for(let i of [-1,1]){if(art.length)g.drawImage(art[i<0?0:3],m+i*64-31,113,63,63)}
-at(m,176,()=>{oval(0,0,25,7,'#10232b');if(sprites.length)terrier(0,0,false,false)})
-let lines=mode==='win'?['The old tower calls across the park.',seen.size+' landmarks  ·  '+count(treats)+' biscuits','Keep exploring for secrets.']:['Find the three buried bells.','Sniff to follow a scent. Dig at a glint.','Open Trails to choose a destination.']
+at(m,176,()=>{oval(0,0,25,7,'#10232b');if(sprites.length)drawCanine(g,leadDog(),0,'sit',.5,57)})
+let lines=mode==='win'?['The old tower calls across the park.',seen.size+' landmarks  ·  '+count(treats)+' biscuits','Keep exploring for secrets.']:['Find the three buried bells.','Sniff to follow a scent. Dig at a glint.','Open Explore to choose a destination.']
 lines.forEach((s,i)=>label(s,m,200+17*i,min(11,(w-14)/(s.length*.62)),cream))
 box(m-82,251,164,29,gold);label(mode==='win'?'Keep exploring':seen.size?'Continue walk':'Start walk',m,270,14,ink)
-label('TAP  /  SPACE     •     v1.23.0',m,300,9,gold)}
+label('TAP  /  SPACE     •     v1.35.0',m,300,9,gold)}
 let mapCache
 function atlas(){
 let w=min(W-10,440),m=W/2,s=min(1.59,(w-14)/256),y=45+101-64*s
@@ -935,31 +1062,45 @@ label('Controls and settings',m,333,9,'#d7c6a1')}
 const drawer=$('drawer'),listBody=$('bodyList')
 let trailTab=0,opening=false
 const walkNames=['Mossbell Park','Grand Canal Dock','Roosevelt Island','Brooklyn Bridge','Coney Island']
-const spanKey='baygl.brooklyn.1', spanNames=['Baygl','Edie','Stella'],spanLen=12800
+const spanKey='baygl.brooklyn.1', spanNames=['Baygl','Edie','Stella','Dino'],spanLen=12800
 const flock=[[128,14],[480,-168],[932,155,1],[1470,-84],[1970,-237,1],[2440,182],[2920,-213,1],[3390,145],[3960,228,1],[4500,-84,1],[4810,-187],[5430,112],[6020,231,1],[6400,-216],[6890,77],[7610,206,1],[8100,-177,1],[8680,119],[9320,224],[9910,-246],[10370,198,1],[10930,-165],[11530,196],[12090,39,1],[12680,-101,1]].map(([x,y,p],id)=>({x,y,p,id}))
 let bridgeOn=false,span,choice=0,previousRun=null
+// Unmarked bridge saves originally had a three-dog objective.
+function spanRoster(r){return r.roster??(r.team.includes(3)?4:3)}
 function validSpan(r){
- return r&&[r.x,r.y].every(Number.isFinite)&&r.x>=0&&r.x<=spanLen&&abs(r.y)<=430&&
- [r.team,r.gone].every((a,i)=>Array.isArray(a)&&a.length<=(i?flock.length:3)&&new Set(a).size===a.length&&a.every(k=>Number.isInteger(k)&&k>=0&&k<(i?flock.length:3)))&&r.team.length>0
+ return r&&Array.isArray(r.team)&&[3,4].includes(spanRoster(r))&&[r.x,r.y].every(Number.isFinite)&&r.x>=0&&r.x<=spanLen&&abs(r.y)<=430&&
+ [r.team,r.gone].every((a,i)=>Array.isArray(a)&&a.length<=(i?flock.length:spanRoster(r))&&new Set(a).size===a.length&&a.every(k=>Number.isInteger(k)&&k>=0&&k<(i?flock.length:spanRoster(r))))&&r.team.length>0
 }
 function spanRead(){try{let r=JSON.parse(localStorage.getItem(spanKey));if(validSpan(r))return r}catch{}return null}
 function spanSave(){
  if(!span||restoring)return
  let {x,y}=span.dogs[0]
- try{localStorage.setItem(spanKey,JSON.stringify({x,y,length:spanLen,team:span.dogs.map(d=>d.k),gone:span.gone,wait:Object.fromEntries(span.gone.map(id=>[id,max(0,span.back[id]-span.elapsed)]))}))}catch{unsaved=true}
+ try{localStorage.setItem(spanKey,JSON.stringify({x,y,length:spanLen,roster:span.roster,team:span.dogs.map(d=>d.k),gone:span.gone,wait:Object.fromEntries(span.gone.map(id=>[id,max(0,span.back[id]-span.elapsed)]))}))}catch{unsaved=true}
 }
 function spanSelect(){
  if(bridgeOn&&mode==='pick')return;save();bridgeOn=true;bridgeScale=2;resize();span=null;previousRun=spanRead();choice=0;menu('pick')
  $('act').hidden=true;$('hopDog').hidden=false
 }
 function spanStart(k){
- let r=k===3?previousRun:{team:[k],x:48,y:0,gone:[]}
+ let r=k===4?previousRun:{team:[k],roster:4,x:48,y:0,gone:[]}
  if(!r)return
- if(k===3&&r.length!==spanLen)r={...r,x:Math.min(spanLen,r.x*spanLen/2480),y:r.y*1.48}
- let others=[0,1,2].filter(i=>i!==r.team[0])
- span={dogs:r.team.map((k,i)=>({k,x:max(0,r.x-i*57),y:r.y,dir:2,q:0})),
- friends:others.map((k,i)=>({k,x:i?5340:1260,y:i?104:-76,dir:-1,q:0})).filter(d=>!r.team.includes(d.k)),
+ if(k===4&&r.length!==spanLen)r={...r,x:Math.min(spanLen,r.x*spanLen/2480),y:r.y*1.48}
+ let roster=spanRoster(r),others=spanNames.map((_,i)=>i).slice(0,roster).filter(i=>i!==r.team[0])
+ let stops=[[1260,-76],[5340,104],[8860,-138]]
+ span={roster,dogs:r.team.map((k,i)=>({k,x:r.x-i*68,y:r.y,dir:2,q:0})),
+ friends:others.map((k,i)=>({k,x:stops[i][0],y:stops[i][1],dir:-1,q:0})).filter(d=>!r.team.includes(d.k)),
  gone:r.gone.slice(),back:Object.fromEntries(r.gone.map(id=>[id,Number.isFinite(r.wait?.[id])?max(0,min(40,r.wait[id])):22+id%19])),elapsed:0,flight:[],bark:-10,hint:0,msg:'Find your friends  •  Bark at birds',until:t+4}
+ gesture=''
+ // Seed distinct legal spots even when a save is beside a pier or end rail.
+ span.dogs.forEach((d,i)=>{
+  spanPlace(d)
+  if(!i)return
+  let a=span.dogs[0],free=()=>span.dogs.slice(0,i).every(p=>spanDist(d,p)>=62)
+  for(let n=0;n<24&&!free();n++){
+   let r=86+72*floor(n/8)
+   d.x=a.x+r*cos(n*PI/4);d.y=a.y+r*sin(n*PI/4);spanPlace(d)
+  }
+ })
  menu('');spanSave()
 }
 function spanMsg(s){span.msg=s;span.until=t+2.2;$('voice').textContent=s}
@@ -967,7 +1108,7 @@ const spanDist=(a,b)=>hypot(a.x-b.x,a.y-b.y)
 function spanWon(){return !span.friends.length&&span.gone.length===flock.length}
 function spanCheck(){
  spanSave()
- if(spanWon()){spanMsg('Bridge clear!');chime();span.win=t}
+ if(spanWon()){spanMsg('Sunset • Bridge clear!');chime();span.win=t;span.trial=null;span.wide=true;for(let d of span.dogs){d.moving=false;d.dir=0}}
 }
 function woof(k,i){
  if(!fx||!audio)return
@@ -983,22 +1124,100 @@ function deckEdge(x){
 }
 function birdState(o){
  let s=span.elapsed*1.35+o.id*2.7,p=o.p
- let x=min(spanLen-8,o.x+(p?66:12)*sin(s*.84)),y=o.y+(p?37:6)*sin(s*1.68)
- return {...o,x,y,flip:cos(s*.84)<0?-1:1,step:s*7,returning:span.gone.includes(o.id)}
+ let hop=p?0:max(0,sin(s*.76))**4
+ let x=max(26,min(spanLen-26,o.x+(p?83:16+hop*54)*sin(s*.84))),y=o.y+(p?41:7+hop*17)*sin(s*1.68)
+ let land={x,y};spanPlace(land);x=land.x;y=land.y
+ return {...o,x,y,hop:hop*38,flip:cos(s*.84)<0?-1:1,step:s*7,returning:span.gone.includes(o.id)}
 }
 function birdList(){
  return flock.filter(o=>!span.gone.includes(o.id)||span.elapsed>=span.back[o.id]).map(birdState)
 }
+
+// Brooklyn | A flock is one persistent encounter, so old saves keep their 25 IDs.
+function brFlock135(o){return o.trial||[4,7,9,13,16,19,21,24].includes(o.id)}
+function brWide135(){
+ if(!span)return
+ menu('');span.wide=!span.wide;spanMsg(span.wide?'Tower panorama':'Close view')
+}
+function brPhoto135(){
+ if(!span)return
+ menu('')
+ try{
+  span.snapshot=true;spanScene()
+  const a=document.createElement('a')
+  a.href=c.toDataURL('image/png');a.download='Brooklyn-'+spanNames[span.dogs[0].k]+'-'+round(span.dogs[0].x)+'.png';a.click()
+  spanMsg('Brooklyn postcard')
+ }catch{spanMsg('Photo unavailable')}
+ finally{span.snapshot=false}
+}
+function brRound135(){
+ let a=span.dogs[0],n=span.trial.n,dx=(a.x>spanLen-400?-1:1)*[135,198,242][n]
+ let goal={x:a.x+dx,y:max(-232,min(232,a.y+[102,-157,116][n])),trial:true,id:31+n,p:n===1}
+ spanPlace(goal)
+ if(towers.some(x=>abs(goal.x-x)<112))goal.y=goal.y<0?-182:182
+ span.trial.goal=goal
+}
+function brTrial135(){
+ if(!span)return
+ menu('')
+ if(span.trial){span.trial=null;span.fan=null;return spanMsg('Relay ended')}
+ if(span.dogs.length<2)return spanMsg('Recruit a friend first')
+ span.trial={n:0,end:span.elapsed+45}
+ brRound135();spanMsg('Sniff near the star, then Bark')
+}
+function brFan135(o){
+ const a=span.dogs[0]
+ if(!o||span.dogs.length<2||spanDist(a,o)>200)return
+ const angle=atan2(a.y-o.y,a.x-o.x)
+ span.fan={until:span.elapsed+3.8,angle,x:o.x,y:o.y}
+}
+function brBurst135(b){
+ let age=t-b.win
+ if(!(age>=0&&age<5))return
+ g.save()
+ g.globalAlpha=min(1,age*2,5-age)
+ box(0,0,W,H,'#ff994724')
+ for(let j=0;j<7;j++){
+  let f=(age-j*.46)/1.45
+  if(f<0||f>1)continue
+  let x=W*(.18+(j*37%65)/100),y=66+j*67%79,r=62*(1-(1-f)**3)
+  for(let i=0;i<24;i++){
+   let a=i*PI/12,l=i%2?r:r*.73,X=x+cos(a)*l,Y=y+sin(a)*l+f*f*44
+   let color=['#fff5b4','#80ffdf','#ff9489'][j%3]
+   spanStroke(X,Y,X-cos(a)*7,Y-sin(a)*7,color,1.3)
+   box(X-1,Y-1,2,2,'#fffada')
+  }
+ }
+ g.restore()
+}
 function spanBark(){
  if(!bridgeOn||!span||mode||t-span.bark<.68||(spanWon()&&!span.roam))return
  let b=span;if(gesture!=='jump'){gesture='';span.action=''}b.bark=t;b.pulse=b.dogs.map((d,i)=>{woof(d.k,i);return {...d}})
- let hits=0,repeat=0
- for(let o of birdList())if(b.pulse.some(d=>spanDist(d,o)<=120)){
+ let hits=0,repeat=0,held=false
+ for(let o of (b.trial?[birdState(b.trial.goal)]:birdList()))if(b.pulse.some(d=>spanDist(d,o)<=120)){
+ if(brFlock135(o)){
+  const duo=b.pulse.filter(d=>spanDist(d,o)<=150).length>=2
+  if(!duo&&(o.trial||!(b.echo?.id===o.id&&b.echo.until>b.elapsed))){
+   b.echo={id:o.id,until:b.elapsed+4}
+   brFan135(o);held=true
+   spanMsg(o.trial?'Move closer • Bark together':'Bark again • Call the pack')
+   continue
+  }
+  for(let dir of [-1,1])b.flight.push({...o,x:o.x+39*dir,y:o.y+28*dir,flip:dir,start:t})
+  b.echo=null;b.fan=null
+  if(o.trial){
+   if(++b.trial.n===3){
+    journal.relay=min(journal.relay||45,max(.01,45-b.trial.end+b.elapsed));keepJournal();spanMsg('Relay clear!  '+max(0,45-b.trial.end+b.elapsed).toFixed(1)+' s');b.trial=null;chime()
+   }else{brRound135();spanMsg('Together! • Find the next star')}
+   return
+  }
+ }
  b.flight.push({...o,start:t})
  if(o.returning)repeat++
  else {b.gone.push(o.id);hits++}
  b.back[o.id]=b.elapsed+22+(o.id*13%19)
  }
+ if(held&&!hits)return
  if(hits){spanMsg(hits===1?'One new bird away!':hits+' new birds away!');spanCheck()}
  else if(repeat)spanMsg('Back to the river!')
  else spanMsg('Get closer  •  Sniff for a trail')
@@ -1006,7 +1225,8 @@ function spanBark(){
 const muzzles=[
  [[0,-31],[17,-32],[27,-34],[22,-40],[0,-45],[-22,-40],[-27,-34],[-17,-32]],
  [[1,-34],[16,-35],[30,-36],[21,-41],[0,-44],[-21,-41],[-30,-36],[-16,-35]],
- [[0,-46],[24,-41],[42,-53],[24,-54],[0,-58],[-24,-54],[-42,-53],[-24,-41]]]
+ [[0,-46],[24,-41],[42,-53],[24,-54],[0,-58],[-24,-54],[-42,-53],[-24,-41]],
+ [[0,-46],[27,-48],[46,-52],[30,-57],[0,-60],[-30,-57],[-46,-52],[-27,-48]]]
 // Anchors in feet-relative pixels on the three standing sprites.
 // Eyelid tint 0 charcoal, 1 cream, 2 apricot. Back views never receive eyes.
 const idleMarks=[
@@ -1071,9 +1291,18 @@ const canineTracks={
  sit:[[-1,1,0,3,2,0,1,-1],[-1,1,0,0,3,2,1,-1],[-1,1,0,2,3,0,1,-1]],
  jump:[[-1,2,1,0,3,1,2,-1],[-1,2,1,3,0,0,2,-1],[-1,2,1,3,3,0,2,-1]]
 }
-const canineHeight=[65,62,80]
+const canineHeight=[65,62,80,88]
 function drawCanine(ctx,k,dir,action,cycle,height){
  const r=(dir+8)%8,q=cycle-floor(cycle),i=floor(q*8),h=canineHeight[k]
+ if(k===3){
+  if(!ciArt.naturalWidth)return
+  // Each band has eight headings with eight authored frames per heading.
+  const band=typeof action==='number'?action-1:5+['idle','bark','sniff','sit','jump'].indexOf(action)
+  const lift=action==='jump'?height*.40*max(0,1-((q-.5)/.356)**2):0
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+  ctx.drawImage(ciArt,(i+(band>=5?8:0))*160,((band%5)*8+r)*128,160,128,-height*.625,-height*123/128-lift,height*1.25,height)
+  ctx.restore();return
+ }
  const track=canineTracks[action],cel=track?track[k][i]:-1
  const moving=typeof action==='number'
  ctx.save()
@@ -1137,17 +1366,21 @@ function spanDog(d,age=-1){
  let {dir,k,q,speed,moving}=d,r=(dir+8)%8
  let playing=bridgeOn&&span&&mode!=='pick'&&mode!=='clear',lead=playing&&span.dogs[0]===d
  let barking=age>=0&&age<.48
- let gait=speed>193?5:speed>155?4:speed>92?3:speed>60?2:1
- let action=moving?gait:'idle',phase=moving?q:(t/[2.7,2.1,3.2][k]+k*.28)%1
+ let gait=d.gait||1
+ // Hysteresis keeps small formation corrections from alternating sprite sheets.
+ while(gait<5&&speed>[0,64,96,162,200][gait])gait++
+ while(gait>1&&speed<[0,0,56,86,149,186][gait])gait--
+ if(moving)d.gait=gait
+ let action=moving?gait:'idle',phase=moving?q:(t/[2.7,2.1,3.2,3.4][k]+k*.28)%1
  if(lead&&gesture==='jump'){action='jump';phase=trickPhase(action,t-gestureStart)}
- else if(!moving&&barking){action='bark';phase=age/.48}
+ else if(barking){action='bark';phase=age/.48}
  else if(!moving&&lead&&gesture){action=gesture;phase=trickPhase(action,t-gestureStart)}
  else if(!moving&&playing&&!lead&&!barking){
   let a=(t+k*2.2)%10
   if(a<.95){action='sniff';phase=a/.95}
   else if(a>6&&a<8){action='sit';phase=(a-6)/2}
  }
- oval(0,0,k===2?24:20,6,'#39233368')
+ oval(0,0,k>=2?26:20,6,'#39233368')
  drawCanine(g,k,dir,action,phase,canineHeight[k])
  if(barking&&age>.07&&age<.42){
  let u=sin(r*PI/4),v=cos(r*PI/4),[x,y]=muzzles[k][r]
@@ -1162,6 +1395,7 @@ function classicPose(){
  const k=leadDog(),size=canineHeight[k]*.86
  if(jump)return drawCanine(g,k,face,'jump',1-jump/.48,size)
  if(dig)return drawCanine(g,k,face,'sniff',.37+.18*sin(t*24),size)
+ if(gesture==='bark'&&t-gestureStart<.39)return drawCanine(g,k,face,'bark',trickPhase('bark',t-gestureStart),size)
  if(walk&&gait)return drawCanine(g,k,face,gait,phase,size)
  if(gesture)return drawCanine(g,k,face,gesture,trickPhase(gesture,t-gestureStart),size)
  if(idle>6)return drawCanine(g,k,face,'sit',min(.55,(idle-6)*.8),size)
@@ -1236,7 +1470,7 @@ function spanMove(d,u,v,dt=0){
  if(dt>0)d.speed=travel/dt
  if(!d.moving){d.speed=0;return}
  // Keep the same paw phase across gait changes. Longer strides at speed.
- let stride=[41,36,49][d.k]+min(245,d.speed||0)*[.245,.205,.28][d.k]
+ let stride=[41,36,49,54][d.k]+min(245,d.speed||0)*[.245,.205,.28,.30][d.k]
  d.q=(d.q||0)+travel/stride
  d.dir=round(atan2(dx+.5*dy,.46*dy-.23*dx)*4/PI)
 }
@@ -1281,11 +1515,11 @@ function spanSteer(d,x,y,speed,dt,goal){
   if(d.heading==null||!d.pace)d.heading=theta
   let delta=atan2(sin(theta-d.heading),cos(theta-d.heading))
   // Shorten the stride through a sharp turn, then accelerate out of it.
-  let limit=dt*([17,19,15][d.k]+9*(1-min(1,d.pace/200)))
+  let limit=dt*([17,19,15,14][d.k]+9*(1-min(1,d.pace/200)))
   d.heading+=max(-limit,min(limit,delta))
   if(abs(delta)>1.1)speed*=max(.22,1-(abs(delta)-1.1)*.52)
  }
- let rate=d.pace>speed?1950:[1380,1580,1210][d.k]
+ let rate=d.pace>speed?1950:[1380,1580,1210,1150][d.k]
  d.pace+=max(-dt*rate,min(dt*rate,speed-d.pace))
  let u=sin(d.heading),v=cos(d.heading)
  let fx=.46*u-.5*v,fy=.23*u+v,m=hypot(fx,fy)
@@ -1299,28 +1533,32 @@ function spanSteer(d,x,y,speed,dt,goal){
  // No stored momentum aimed into a wall.
  if(d.speed<d.pace-.01)d.pace=d.speed
 }
+// Follow the route actually walked, as on Roosevelt Island. Coordinates are
+// deck units, so changing camera zoom or rotating the lead cannot fling the pack.
+function recordSpanTrail(b,a){
+ let pts=b.crumbs??=[],p=pts.at(-1),delta=p?spanDist(a,p):Infinity
+ if(delta>32){b.crumbs=[{x:a.x,y:a.y,s:0}];return}
+ if(delta<1e-6)return
+ let q=pts.at(-2)
+ if(q&&p.s-q.s<6&&abs((p.x-q.x)*(a.y-p.y)-(p.y-q.y)*(a.x-p.x))<.00001
+ &&(p.x-q.x)*(a.x-p.x)+(p.y-q.y)*(a.y-p.y)>0)pts.pop()
+ pts.push({x:a.x,y:a.y,s:p.s+delta})
+ while(pts.length>2&&pts[1].s<p.s-300)pts.shift()
+}
 function spanFollow(b,i,dt){
- let a=b.dogs[0],d=b.dogs[i],k=d.k
- let fx=a.fx??1,fy=a.fy??0
- // Stagger the pack, with a tighter line in narrow passages.
- let lane=(i===1?-1:1)*([47,40,58][k]+min(1,a.speed/120)*7*sin(b.elapsed*[2,2.7,1.7][k]+k))
- let back=(i===1?60:102)+[0,-6,9][k]
- let goal={x:a.x-back*fx-lane*fy,y:a.y-back*fy+lane*fx}
- if(goal.x<0||goal.x>spanLen){
-  goal.x=max(0,min(spanLen,goal.x))
-  goal.y=a.y+(i===1?-1:1)*83
-  if(abs(goal.y)>deckEdge(goal.x))goal.x+=goal.x===0?94:-94
+ let d=b.dogs[i],k=d.k,pts=b.crumbs,s=pts.at(-1).s-i*70
+ // At a fresh start or resume, wait until the lead has opened a gap.
+ let goal={x:d.x,y:d.y}
+ if(s>=0){
+  let j=pts.length-1
+  while(j>1&&pts[j-1].s>s)j--
+  let u=pts[j-1],v=pts[j],w=(s-u.s)/(v.s-u.s)
+  goal.x=u.x+(v.x-u.x)*w;goal.y=u.y+(v.y-u.y)*w
  }
- let edge=deckEdge(goal.x)-10
- if(abs(goal.y)>edge){
-  goal.y=Math.sign(goal.y)*edge
-  goal.x+=Math.sign(goal.x-a.x||1)*28
- }
- // On tight reversals steer around the leader on the open side of the rail.
- if(abs(a.y)>deckEdge(a.x)-58&&abs(fx)>.75){
-  let side=Math.sign(a.y)
-  goal.x=a.x-back*fx
-  goal.y=side*min(abs(a.y)-i*38,side*goal.y)
+ let lane=i%2?1:-1
+ if(b.fan){
+  let a=b.fan.angle+[0,PI,PI/2,-PI/2][i]
+  goal.x=b.fan.x+cos(a)*67;goal.y=b.fan.y+sin(a)*67
  }
  spanPlace(goal)
  let x=goal.x-d.x,y=goal.y-d.y
@@ -1334,13 +1572,15 @@ function spanFollow(b,i,dt){
   }
  }
  let r=hypot(x,y)
- let speed=r<(d.moving?1.5:4)?0:min([277,296,285][k],r*[8,9,7][k])
+ let speed=r<(d.moving?.45:2)?0:min([277,296,285,282][k],r*8.6)
  spanSteer(d,x,y,speed,dt,goal)
 }
 function spanTick(dt){
  span.elapsed+=dt
+ if(span.trial&&span.elapsed>=span.trial.end){span.trial=null;spanMsg('Time up • Retry in Explore')}
+ if(span.fan&&(span.elapsed>span.fan.until||spanDist(span.fan,span.dogs[0])>230))span.fan=null
  let b=span,a=b.dogs[0]
- if(spanWon()&&!b.roam){if(!mode&&t-(b.win??-10)>1.4)menu('clear');return}
+ if(spanWon()&&!b.roam){if(!mode&&t-(b.win??-10)>5)menu('clear');return}
  if(dt<=0)return
  let u=joy[0]+(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),v=joy[1]+(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0)
  let x=.46*u-.5*v,y=.23*u+v,m=throttle(min(1,hypot(u,v))),speed=m*(keys.KeyC?58:keys.ShiftLeft||keys.ShiftRight||hypot(...joy)>.08?218:148)
@@ -1351,7 +1591,20 @@ function spanTick(dt){
   for(let d of b.friends)if(spanDist(a,d)<76){
    b.dogs.push(d);b.friends=b.friends.filter(z=>z!==d);chime();spanMsg(spanNames[d.k]+' joined the pack!');spanCheck()
   }
-  for(let i=1;i<b.dogs.length;i++)spanFollow(b,i,h)
+  recordSpanTrail(b,a)
+  for(let i=1;i<b.dogs.length;i++){
+   spanFollow(b,i,h)
+   let d=b.dogs[i]
+   // Followers yield to earlier dogs without displacing the player through walls.
+   for(let pass=0;pass<2;pass++)for(let j=i-1;j>=0;j--){
+    let p=b.dogs[j],r=spanDist(d,p)
+    if(r>=51)continue
+    let x=r>.001?(d.x-p.x)/r:0,y=r>.001?(d.y-p.y)/r:1
+    let {dir,speed,moving}=d,l=min(51-r,h*540)
+    spanMove(d,x*l,y*l)
+    Object.assign(d,{dir,speed,moving,lastX:d.x,lastY:d.y})
+   }
+  }
  }
  b.flight=b.flight.filter(o=>t-o.start<1.3)
 }
@@ -1408,6 +1661,19 @@ function spanSky(pos){
  g=prev
  }
  g.drawImage(eastView,-shift,0)
+ // Windswept glints and a second ferry on the East River.
+ for(let i=0;i<46;i++){
+  let y=152+i*29%119,x=(i*113+sin(t*1.4+i)*7-shift+W+90)%(W+90)
+  box(x,y,3+6*(1+sin(t*2+i)),1,i%4?'#b0e4eb77':'#ffd78a')
+ }
+ at(W+70-(t*22)%(W+160),192,()=>{
+  for(let j=0;j<11;j++)box(28+j*6,7+sin(t*3+j)*3,8,1,'#acf1ef')
+  poly('#172e4b',-38,-1,36,-1,31,9,-26,9)
+  box(-25,-13,53,12,'#e69145');box(-17,-20,34,8,'#ffc177')
+  for(let i=-22;i<26;i+=6)box(i,-10,4,5,'#413949')
+  box(-18,-21,36,2,cream);box(0,-29,2,9,'#354658')
+  for(let i=-14;i<16;i+=6)box(i,-18,4,4,'#314361')
+ })
  let x=(t*14+83)%(W+90)-50
  poly('#232f46',x-24,165,x+26,165,x+18,172,x-18,172);box(x-17,156,34,9,cream);box(x-11,150,19,6,cream)
  for(let i=-13;i<15;i+=6)box(x+i,158,4,4,ink)
@@ -1445,16 +1711,26 @@ function granite(){
 }
 function spanScene(){
  let b=span,a=b.dogs[0]
- const zoom=.75,view=W/zoom
- let cx=round(view*.45-a.x-a.y*.5),cy=round(308+a.x*.23-a.y*.59)
+ const zoom=b.wide?.35:.75,view=W/zoom
+ let camX=view*.45-a.x-a.y*.5,camY=(b.wide?755:308)+a.x*.23-a.y*.59,cx=round(camX),cy=round(camY)
  spanSky(a.x)
- g.save();g.scale(zoom,zoom)
+ g.save();g.scale(zoom,zoom);g.translate(camX-cx,camY-cy)
  let X=(s,l)=>cx+s+l*.5,Y=(s,l)=>cy-s*.23+l*.46
  let stroke=(s,l,h,z,r,j,c,w)=>spanStroke(X(s,l),Y(s,l)-h,X(z,r),Y(z,r)-j,c,w)
  let strip=(s,z,l,r,k)=>poly(k,X(s,l),Y(s,l),X(z,l),Y(z,l),X(z,r),Y(z,r),X(s,r),Y(s,r))
  let lo=floor((-cx-450)/24)*24,hi=view-cx+450
  const steel='#283248',shine='#ebaf73'
  bridgeTraffic(lo,hi,X,Y,stroke,strip)
+ // Cache the static deck and cables with overscan. Traffic, towers and actors stay live.
+ let tile=spanScene.tile,pad=168,scale=bridgeScale*zoom
+ if(!tile||tile.view!==view||abs(cx-tile.x)>pad-4||abs(cy-tile.y)>pad-4){
+  let image=tile?.view===view?tile.image:newCan(Math.ceil((view+pad*2)*scale),Math.ceil((H/zoom+pad*2)*scale))
+  let main=g,left=lo,right=hi
+  g=image.getContext('2d')
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,image.width,image.height)
+  g.setTransform(scale,0,0,scale,pad*scale,pad*scale)
+  lo-=pad;hi+=pad
+  try{
  // Stagger timber joints and keep every plank and nail in world coordinates.
  for(let i=lo;i<hi;i+=12){
  let h=deckEdge(i)+23,r=deckEdge(i+12)+23,n=abs(i/12),grain=(n*31+n*n*13)%17
@@ -1476,6 +1752,18 @@ function spanScene(){
  let l=side*(deckEdge(i)+19)
  stroke(i,l,0,i+75,l+65,0,'#5634502e',6)
  }
+ }
+ // Directional bronze compass medallions set into the observation bays.
+ for(let s of [2760,3640,6400,9160,10040])if(s>=lo&&s<=hi)for(let l of [-201,201]){
+  at(X(s,l),Y(s,l),()=>{
+   g.transform(1,-.23,.5,.46,0,0)
+   for(let [r,color] of [[49,'#583d40'],[46,'#f8cb82'],[43,'#9b6152'],[39,'#294554']])oval(0,0,r,r,color)
+   for(let j=0;j<8;j++){
+    let len=j%2?23:35
+    poly('#ffde93',0,0,len,0,8,-7);poly('#bf865b',0,0,len,0,8,7);g.rotate(PI/4)
+   }
+   oval(0,0,5,5,'#fff2c0')
+  })
  }
  // Low sunlight casts the hangers and rail across the planking.
  for(let i=floor((lo-320)/80)*80;i<hi;i+=80){
@@ -1545,24 +1833,29 @@ function spanScene(){
  }
  for(let l of [side*337,side*512]){
  let far=abs(l)>400
- g.globalAlpha=side===1?(far?.14:.24):(far?.74:.97)
+ g.globalAlpha=side===1?(far?.10:.17):(far?.68:.88)
  let anchor=far?side*500:side*32
  for(let tower of towers){
  for(let j=-9;j<=9;j++)if(j){
  let s=tower+j*155
  if(max(tower,s)<lo||min(tower,s)>hi)continue
- stroke(tower,anchor,367,s,l,far?-46:4,steel,1.5)
+ stroke(tower,anchor,385,s,l,far?-46:4,steel,1.2)
+ stroke(s,l,far?-46:4,s+(tower-s)*.029,l+(anchor-l)*.029,far?-33:16,'#a47258',3)
  }}
  // Continuous main and side spans. Interpolate between saddles and anchorages.
  function cable(s){
  let x=max(0,min(spanLen,s)),p=(x-6400)/3200
  let f=abs(p)<=1?p*p:((2-abs(p))**1.6)
- return [l+(anchor-l)*f,32+335*f]
+ return [l+(anchor-l)*f,32+359*f]
  }
  for(let i=max(0,floor(lo/80)*80);i<min(spanLen,hi);i+=80){
  let [l0,z0]=cable(i),[l1,z1]=cable(i+80)
  stroke(i,l0,z0,i+80,l1,z1,steel,far?6:9)
- stroke(i,l0,z0+2,i+80,l1,z1,'#da9f6b',far?1:2)
+ stroke(i,l0,z0+2,i+80,l1,z1+2,'#da9f6b',far?1:2)
+ for(let j=1;j<4;j++){
+  let l2=l0+(l1-l0)*j/4,h=z0+(z1-z0)*j/4
+  stroke(i+j*20-1,l2,h-3,i+j*20+1,l2,h+4,'#2d334c',1)
+ }
  stroke(i,l0,z0,i,l,far?-52:0,steel,2)
  box(X(i,l0)-3,Y(i,l0)-z0-5,6,10,steel)
  box(X(i,l0)-1,Y(i,l0)-z0-4,2,7,'#ebc293')
@@ -1575,7 +1868,18 @@ function spanScene(){
  }
  g.restore()
  }
+  }finally{g=main;lo=left;hi=right}
+  tile=spanScene.tile={image,view,x:cx,y:cy}
+ }
+ g.save();g.imageSmoothingEnabled=true
+ g.drawImage(tile.image,cx-tile.x-pad,cy-tile.y-pad,tile.image.width/scale,tile.image.height/scale)
+ g.restore()
  for(let s of towers)if(s>=lo&&s<=hi){
+ // Shadow of the center buttress and paired ribs on the promenade
+ for(let l of [-44,-25,0,25]){
+  let u=X(s-35,l),v=Y(s-35,l)
+  poly('#37234026',u,v,u+67,v-16,u+178,v+31,u+89,v+44)
+ }
  bridgeTower(X(s,0),Y(s,0),s)
  }
  for(let end of [-20,spanLen+20]){
@@ -1589,22 +1893,40 @@ function spanScene(){
  for(let d of b.pulse||[]){
  let r=120*(t-b.bark)/.55;if(r>120)continue
  g.beginPath();g.ellipse(X(d.x,d.y),Y(d.x,d.y),r*1.12,r*.514,0,0,PI*2);g.strokeStyle='#fffaad';g.lineWidth=3;g.stroke()}
- let visible=birdList()
+ let visible=b.trial?[birdState(b.trial.goal)]:birdList()
  let depth=d=>Y(d.x,d.y)
  for(let d of [...visible,...b.dogs,...b.friends].sort((a,b)=>depth(a)-depth(b))){
  if(X(d.x,d.y)<-65||X(d.x,d.y)>view+65)continue
- at(X(d.x,d.y),depth(d),()=>{
- if(d.id!==undefined){spanBird(d,false);return}
+ g.save();g.translate(X(d.x,d.y),depth(d));(()=>{
+ if(d.id!==undefined){
+ let alert=b.echo?.id===d.id&&b.echo.until>b.elapsed
+ if(brFlock135(d)){
+  for(let j of [-1,1]){
+   let z=j*8+sin(t*3+d.id+j)*4
+   at(j*39,z,()=>{g.scale(.73,.73);spanBird({...d,flip:j,step:d.step+j*2},false)})
+  }
+  if(!b.snapshot){
+   let y=-57-d.hop+3*sin(t*4)
+   if(d.trial){poly('#293348',0,y-14,4,y-5,14,y-4,6,y+3,9,y+13,0,y+7,-9,y+13,-6,y+3,-14,y-4,-4,y-5)
+    label('★',0,y+6,18,gold)}
+   else for(let j of [-1,1]){oval(j*6,y,6,6,'#213448');oval(j*6,y,4,4,alert&&j===1?'#e65337':gold)}
+  }
+ }
+ if(d.hop>5){
+  oval(0,0,15,4,'#43223960')
+  g.translate(0,-d.hop);spanBird(d,true)
+ }else spanBird(d,false)
+ return}
  let waiting=b.friends.includes(d)
- if(waiting||d===a)oval(0,0,26,8,waiting?'#fff39c':'#88f4ce')
+ if(!b.snapshot&&(waiting||d===a))oval(0,0,26,8,waiting?'#fff39c':'#88f4ce')
  spanDog(d,waiting||!b.pulse?.some(z=>z.k===d.k)?-1:t-b.bark-b.dogs.indexOf(d)*.095)
- if(waiting){let h=depth(d)<123?12:-94;panel(-24,h,48,16);label(spanNames[d.k],0,h+12,11,gold)}
- })}
+ if(waiting&&!b.snapshot){let h=depth(d)<123?12:-94;panel(-24,h,48,16);label(spanNames[d.k],0,h+12,11,gold)}
+ })();g.restore()}
  for(let o of b.flight){
  let f=t-o.start;o.step=t*15
  at(X(o.x,o.y)+o.flip*f*215,depth(o)+(o.p?f*f*370-f*180:-f*223),()=>{g.scale(1-f*.56,1-f*.56);g.globalAlpha=min(1,max(0,(1.27-f)*4));if(o.p)g.rotate(sin(f*4)*.36);spanBird(o,true)})}
- let target=[...b.friends,...visible.filter(o=>!o.returning)].sort((x,y)=>spanDist(a,x)-spanDist(a,y))[0]
- if(target&&(b.hint>t||spanDist(a,target)>160)){
+ let target=b.snapshot?null:b.trial?visible[0]:[...b.friends,...visible.filter(o=>!o.returning)].sort((x,y)=>spanDist(a,x)-spanDist(a,y))[0]
+ if(target&&(b.trial||b.hint>t||spanDist(a,target)>160)){
  let dx=X(target.x,target.y)-X(a.x,a.y),dy=depth(target)-depth(a)
  let theta=atan2(dy,dx)
  if(b.hint>t){
@@ -1616,7 +1938,8 @@ function spanScene(){
  for(let p of towers)if(abs(a.x-p)<120&&abs(a.y)<65&&(a.x-p)*(target.x-p)<0)theta=atan2(.46*(Math.sign(a.y)||1),.5*(Math.sign(a.y)||1))
  at(X(a.x,a.y)+67*cos(theta),depth(a)+67*sin(theta),()=>{g.rotate(theta);poly('#122633',20,0,-14,-16,-10,0,-14,16);poly('#fff8bb',13,0,-8,-10,-5,0,-8,10);poly('#fd9428',8,0,-4,-5,-2,0,-4,5)})}
  g.restore()
- bridgeHUD(b,a)
+ brBurst135(b)
+ if(!b.snapshot)bridgeHUD(b,a)
 }
 function spanCard(){
  let m=W/2,w=min(W-14,400),x=m-w/2
@@ -1639,7 +1962,7 @@ function spanCard(){
  box(x+10,205,w-20,79,'#a36b4e')
  for(let j of towers)box(x+12+(w-24)*j/spanLen,205,2,79,'#d39160')
  let dot=(d,k,r)=>oval(x+12+(w-24)*d.x/spanLen,244+d.y*.08,r,r,k)
- for(let o of birdList())if(!o.returning)dot(o,o.p?'#192139':cream,3)
+ for(let o of span.trial?[birdState(span.trial.goal)]:birdList())if(!o.returning)dot(o,o.trial?gold:o.p?'#192139':cream,3)
  for(let d of span.friends)dot(d,gold,5)
  dot(span.dogs[0],'#65ffd0',5)
  label('Mint • You    Gold • Friends',m,302,10)
@@ -1650,14 +1973,15 @@ function spanCard(){
  panel(m-43,4,86,25);label('‹ Levels',m,21,12,gold)
  let pick=mode==='pick'
  label(pick?'Choose your lead dog':'All 25 birds away!',m,93,13)
- for(let i=0;i<3;i++){
- let cell=(w-12)/3,z=x+6+cell*(i+.5)
+ let slots=pick?4:span.roster
+ for(let i=0;i<slots;i++){
+ let cell=(w-12)/slots,z=x+6+cell*(i+.5)
  box(z-cell/2+2,112,cell-4,106,pick&&choice===i?'#41786a':'#28505a')
- at(z,190,()=>{let f=min(1,cell/82);g.scale(f,f);spanDog({k:i,dir:0,q:0},-1)})
+ at(z,190,()=>{let f=min(.89,cell/78);g.scale(f,f);spanDog({k:i,dir:0,q:0},-1)})
  label(spanNames[i],z,209,12,gold)}
- label(pick?'Find both friends • Bark together':'The whole pack made it!',m,243,min(12,w/23))
+ label(pick?'Find 3 friends • Bark together':'The whole pack made it!',m,243,min(12,w/20))
  label(pick?'Sniff (E)    Bark (Space)':'Tap to play again',m,264,11)
- if(pick&&previousRun){box(x+10,279,w-20,34,choice===3?'#41786a':'#244c52');label('Resume '+spanNames[previousRun.team[0]]+' · '+previousRun.gone.length+'/25',m,301,12,gold)}
+ if(pick&&previousRun){box(x+10,279,w-20,34,choice===4?'#41786a':'#244c52');label('Resume '+spanNames[previousRun.team[0]]+' · '+previousRun.gone.length+'/25'+(spanRoster(previousRun)===3?' · Trio':''),m,301,min(12,w/18),gold)}
  else if(pick)label('Tap a dog to start',m,302,12,gold)
  else{box(x+10,279,w-20,34,'#346754');label('Keep walking  ·  R',m,301,12,gold)}
 }
@@ -1665,14 +1989,14 @@ function spanTap(x,y){
  if(mode!=='map'&&y<37&&abs(x-W/2)<52)return menu('levels')
  if(mode==='map')return menu('')
  if(mode==='clear')return y>=279&&y<=314?freeWalk():spanSelect()
- let w=min(W-14,400),i=floor((x-W/2+w/2-6)*3/(w-12))
- if(y>=110&&y<220&&i>=0&&i<3)spanStart(i)
- if(y>=277&&y<316&&abs(x-W/2)<w/2)spanStart(3)
+ let w=min(W-14,400),i=floor((x-W/2+w/2-6)*4/(w-12))
+ if(y>=110&&y<220&&i>=0&&i<4)spanStart(i)
+ if(y>=277&&y<316&&abs(x-W/2)<w/2&&previousRun)spanStart(4)
 }
 function freeWalk(){span.roam=true;menu('');spanMsg('Free walk · Explore the bridge')}
 function spanKeys(e){
  if(mode==='clear'&&e.code==='KeyR')return freeWalk()
- let n=previousRun?4:3
+ let n=previousRun?5:4
  if(e.code.startsWith('Arrow'))choice=(choice+(['ArrowLeft','ArrowUp'].includes(e.code)?n-1:1))%n
  if(e.code==='Escape'||e.code==='KeyL')menu('levels')
  if(e.code==='Space'||e.code==='Enter')mode==='clear'?spanSelect():spanStart(choice)
@@ -1704,8 +2028,8 @@ function bridgeTower(x,y,s){
   wall.moveTo(-542,64)
   for(const mid of [-250,250]){
    wall.lineTo(mid-208,mid>0?0:64);wall.lineTo(mid-208,-94)
-   wall.quadraticCurveTo(mid-208,-220,mid,-310)
-   wall.quadraticCurveTo(mid+208,-220,mid+208,-94)
+   wall.bezierCurveTo(mid-208,-196,mid-78,-256,mid,-323)
+   wall.bezierCurveTo(mid+78,-256,mid+208,-196,mid+208,-94)
    wall.lineTo(mid+208,mid<0?0:64)
   }
   wall.lineTo(542,64);wall.lineTo(542,-380);wall.lineTo(-542,-380);wall.closePath()
@@ -1746,7 +2070,8 @@ function bridgeTower(x,y,s){
     // Individual wedge-shaped voussoirs follow the same curve as the vault.
     function arch(i,w){
      let a=i/20
-     return [mid+sign*(208+w)*(1-a*a),-94-(252*a-36*a*a)*(216+w)/216]
+     let b=1-a
+     return [mid+sign*(208+w)*(b*b*b+3*b*b*a+3*b*a*a*78/208),-94-(306*b*b*a+486*b*a*a+229*a*a*a)*(229+w)/229]
     }
     for(let i=0;i<20;i++){
      polygon('#604744',arch(i,0),arch(i,27),arch(i+1,27),arch(i+1,0))
@@ -1761,10 +2086,18 @@ function bridgeTower(x,y,s){
      rect(edge+sign*23,z,sign*3,13,'#f8cb93')
     }
    }
-   polygon('#92674e',[mid-22,-332],[mid+22,-332],[mid+9,-300],[mid-9,-300])
-   polygon('#f0c797',[mid-18,-333],[mid+18,-333],[mid+6,-304],[mid-6,-304])
+   polygon('#92674e',[mid-22,-346],[mid+22,-346],[mid+9,-316],[mid-9,-316])
+   polygon('#f0c797',[mid-18,-345],[mid+18,-345],[mid+6,-319],[mid-6,-319])
   }
-  for(let z of [-364,-348,-98,-18]){
+  // Deep shadow under the granite cornice. Recessed upper spandrels.
+  for(let l of [-500,0,500]){
+   for(let h of [-335,-282,-229]){
+    rect(l-28,h,56,45,'#745551');rect(l-25,h+3,50,42,'#e1ba8c')
+    rect(l-22,h+4,44,37,'#99725d');rect(l-20,h+6,40,35,'#b38867')
+    for(let i=0;i<4;i++)rect(l-20,h+8+i*8,40,1,'#886453')
+   }
+  }
+  for(let z of [-372,-352,-98,-18]){
    rect(-542,z,1084,7,'#785445');rect(-542,z,1084,2,'#f1c48b')
    rect(-542,z+7,1084,4,'#42334645')
   }
@@ -1795,6 +2128,17 @@ function bridgeTower(x,y,s){
    block(-37,37,l-43,l+43,383,396,'#bd9270','#675356','#f6d5aa')
    block(-40,40,l-46,l+46,396,401,'#956f5c','#594651','#f4c996')
    block(-19,19,l-24,l+24,401,409,'#554557','#302c40','#a88069')
+  }
+  // Separate coping stones and cable saddle plates on the two parapets.
+  for(let l=-452;l<452;l+=35)for(let k=0;k<2;k++){
+   let x=-37+38*k,a=l+k*12,b=Math.min(452,a+34)
+   if(b<=a)continue
+   polygon(['#dba97f','#ebc096','#e3b58a'][Math.abs(l+k)%3],pt(x,a,383),pt(x+36,a,383),pt(x+36,b,383),pt(x,b,383))
+   polygon('#a67660',pt(x,a,383),pt(x+36,a,383),pt(x+36,a+1,383),pt(x,a+1,383))
+  }
+  for(let l of [-500,-18,18,500]){
+   block(-26,26,l-11,l+11,409,414,'#554459','#352f43','#c38e6a')
+   for(let x of [-18,0,18])block(x-2,x+2,l-12,l+12,414,417,'#433249','#503643','#ebbc84')
   }
   rect(-1,-470,3,62,'#312b41');rect(0,-470,1,62,'#e5bf89')
   for(let i=0;i<13;i++)for(let j=0;j<53;j++){
@@ -1918,7 +2262,7 @@ function bridgeTraffic(lo,hi,X,Y,stroke,strip){
    for(let i=floor((lo-dist)/gap)-1;i<=(hi-dist)/gap+1;i++){
     let id=((i*17+j*31+side*49)%997+997)%997
     let s=i*gap+dist+(id*47%70),x=X(s,l),y=Y(s,l)
-    if(x< -68||x>W/.75+68||y< -60||y>H/.75+55)continue
+    if(x< -68||x>W/(span.wide?.35:.75)+68||y< -60||y>H/(span.wide?.35:.75)+55)continue
     at(x,y,()=>{g.transform(1,-.23,0,1,0,0);bridgeCar92(id,side,dist/7)})
    }
   }
@@ -1949,10 +2293,10 @@ function bridgeHUD(b,a){
  // Remaining targets are unique birds. A returning bird does not increase this count.
  box(x-1,y-1,w+2,37,ocean);box(x,y,w,35,border);box(x+1,y+1,w-2,33,'#12343a')
  poly(cream,x+4,y+7,x+9,y+8,x+11,y+10,x+14,y+7,x+18,y+7,x+11,y+13)
- label(count+' LEFT',x+20,y+13,9,count?gold:mint,'left')
+ label(b.trial?b.trial.n+'/3 '+Math.ceil(b.trial.end-b.elapsed)+'s':count+' LEFT',x+20,y+13,9,count?gold:mint,'left')
  box(x+62,y+5,1,10,'#4c7475')
  label(spanNames[a.k],x+70,y+13,11,cream,'left')
- label(b.dogs.length+'/3',x+w-8,y+13,11,mint,'right')
+ label(b.dogs.length+'/'+b.roster,x+w-8,y+13,11,mint,'right')
  const start=x+24,end=x+w-25,mark=round(start+(end-start)*pos)
  label('MN',x+7,y+28,9,cream,'left');label('BK',x+w-7,y+28,9,cream,'right')
  box(start,y+24,end-start+1,2,'#648789');box(start,y+24,mark-start,2,mint)
@@ -1988,7 +2332,7 @@ function makeButton(parent,text,fn,tag='',active=false){
  parent.appendChild(b);return b
 }
 function lineText(str,kind='p'){let a=document.createElement(kind);a.textContent=str;listBody.appendChild(a)}
-function chooseStop(o){
+function chooseStop(o){course135=null;
  guideOn=false;sniff=0
  if(island){nyTarget=o.id;palTrack=false}
  else if(dock)cTarget=o.id
@@ -1998,7 +2342,7 @@ function chooseStop(o){
 function clearGuide(){
  waypoint=null;selected=0
 }
-function nextStop(){
+function nextStop(){course135=null;
  guideOn=false
  if(island){nyTarget=-1;palTrack=false}
  else if(dock)cTarget=-1
@@ -2008,7 +2352,7 @@ function nextStop(){
 const journalKey='baygl.journal.1'
 function readJournal(v){
  const marks=Array.isArray(v?.marks)?[...new Set(v.marks.filter(i=>Number.isInteger(i)&&i>=0&&i<12))]:[]
- return {marks,sky:[0,1,2].includes(v?.sky)?v.sky:0,leader:[0,1,2].includes(v?.leader)?v.leader:0}
+ return {marks,relay:Number.isFinite(v?.relay)&&v.relay>0&&v.relay<=45?v.relay:0,lap:Number.isFinite(v?.lap)&&v.lap>0?v.lap:0,glow:v?.glow===true,sky:[0,1,2].includes(v?.sky)?v.sky:0,leader:[0,1,2,3].includes(v?.leader)?v.leader:0}
 }
 let journal=readJournal(),pursuit=-1
 try{journal=readJournal(JSON.parse(localStorage.getItem(journalKey)))}catch{}
@@ -2042,7 +2386,7 @@ function leadDog(){if(ciOn)return Fair.data.lead;return bridgeOn&&span?span.dogs
 function roleDog(slot){let k=slot===6?2:1;return k===journal.leader?0:k}
 function palText(s){return s.replace(/Stella|Edie/g,v=>spanNames[roleDog(v==='Stella'?6:7)])}
 function changeLead(k){if(ciOn){Fair.choose(k);menu('');return}
- if(![0,1,2].includes(k))return
+ if(![0,1,2,3].includes(k))return
  if(bridgeOn){
   const next=span?.dogs.find(d=>d.k===k)
   if(!next)return
@@ -2065,19 +2409,75 @@ function leadPanel(){
   btn.disabled=!available;btn.setAttribute('aria-pressed',String(k===leadDog()))
   btn.style.cssText='flex:1;min-width:0;font: bold 14px system-ui;padding:5px 0 8px;opacity:'+(available?1:.5)+';background:'+(k===leadDog()?'#ffd880;color:#103239':'#244c52;color:#fff4d6')
   let pic=newCan(140,106),ctx=pic.getContext('2d')
-  ctx.translate(70,102);drawCanine(ctx,k,0,'idle',.2,k===2?98:87)
+  ctx.translate(70,102);drawCanine(ctx,k,0,'idle',.2,k>=2?98:87)
   pic.style.cssText='position:static;display:block;width:100%;height:52px;object-fit:contain;pointer-events:none'
   btn.prepend(pic)
  })
- if(bridgeOn&&span.dogs.length<3)lineText('Find each friend on the bridge to unlock them as leader.')
+ if(bridgeOn&&span.friends.length)lineText('Find each friend on the bridge to unlock them as leader.')
+}
+
+function walkMenu135(row,head){
+ head.textContent='Five Walks'
+ leadPanel()
+ row('Choose a walk',()=>menu('levels'),'L  ›')
+ row('Pocket journal',()=>menu('journal'),'P  ›')
+ row('Motion studio',()=>menu('hero'),'B  ›')
+ let audioState=()=>musicOn?'Music + FX':fx?'FX only':'Off'
+ let btn=row('Sound',()=>{soundMode();btn.lastChild.textContent=audioState()},audioState())
+ row('Controls, saves & settings',()=>menu('help'),'?  ›')
+}
+function passport135(row){
+ lineText('FIVE WALKS   •   TRAVEL LOG','h3')
+ let summaries=[0,1,2].map(walkSummary).concat((bridgeOn&&span?span.gone.length:spanRead()?.gone.length||0)+' / 25 birds away',(ciOn?CI.dog.step:CI.read().step)+' / 3 rescues')
+ for(let [i,name] of walkNames.entries()){
+  let entry=document.createElement('section')
+  entry.className='stamp135'
+  let title=document.createElement('strong')
+  title.textContent=['I','II','III','IV','V'][i]+'   '+name
+  entry.appendChild(title)
+  let detail=document.createElement('div')
+  detail.textContent=summaries[i]+(i<4?'  ·  '+journal.marks.filter(m=>floor(m/3)===i).length+'/3 keepsakes':'')
+  entry.appendChild(detail)
+  if(i+1===currentWalk())entry.classList.add('present')
+  listBody.appendChild(entry)
+ }
+ if(journal.relay)lineText('★  Bridge relay  ·  '+journal.relay.toFixed(1)+' s')
+ if(journal.lap)lineText('★  Mossbell circuit  ·  '+journal.lap.toFixed(2)+' s')
+ if(journal.glow)lineText('★  Firefly hollow  ·  a tiny light followed you home.')
+ let score=0
+ try{score=dock&&!island&&!bridgeOn&&!ciOn?dubBest:JSON.parse(localStorage.getItem(townKey))?.buoys}catch{}
+ if(score)lineText('★  Dublin harbour  ·  '+score+' / 3 buoys')
+ let shot=typeof getRIPhoto==='function'&&getRIPhoto()
+ let finds=0
+ try{finds=(nyGround?riFinds:JSON.parse(localStorage.getItem(winterKey))?.tramFinds)||0}catch{}
+ if(finds)lineText('★  Tram sights  ·  '+[finds&1?'Red tug':'',finds&2?'Clock tower':''].filter(Boolean).join(' + '))
+ if(shot&&/^data:image\/jpeg;base64,/.test(shot)){
+ lineText('WINTER TRAM   •   LAST PHOTO','h3')
+ let im=document.createElement('img');im.alt='Roosevelt Island tram photograph';im.src=shot;im.style.width='100%';listBody.append(im)
+ row('Save photograph',()=>{let a=document.createElement('a');a.href=shot;a.download='Winter-tram.jpg';a.click()},'JPG')
+ }
+}
+function explore135(row){
+ if(currentWalk()===1){
+ row('Mossbell circuit',()=>start135(),course135?'Stop race':'Agility  ›',!!course135)
+ lineText('Follow the gold trail from Bell Square. Run left across the rope walk, through the tunnel and hop through the ring. Beat your own time.')
+ row('Firefly hollow',()=>{clock=166;chooseStop(garden)},journal.glow?'Revisit':'Dusk  ›')
+ }else if(currentWalk()===2){
+ if(finished)row('Theatre curtain call',()=>{curtain135=t;menu('curtain')},'Replay')
+ row('Docklands cruise',()=>{menu('');rideDub()},nearDub()?'Board':'Find quay  ›')
+ }else if(currentWalk()===3){
+ row('Snowball fetch',()=>chooseStop(lights[3]),'McManus Field  ›')
+ row('Roosevelt Island tram',()=>{menu('');rideRI()},nearRI()?'Board':'Find station  ›')
+ }
 }
 
 function journalView(row,head){
  head.textContent='Pocket journal'
- makeButton($('tabs'),'‹ Trails',()=>menu('book'))
+ makeButton($('tabs'),'‹ Explore',()=>menu('book'))
  leadPanel()
  row('Weather',()=>{journal.sky=(journal.sky+1)%3;keepJournal();sheetBody()},['Changing',currentWalk()===3?'Light snow':'Dry',currentWalk()===3?'Flurries':'Rain'][journal.sky]+' ↻')
- if(ciOn){row('Park • Rides, pack & album',()=>{menu('');Fair.page()});lineText('DINO   '+CI.dog.step+' / 3','h3');row('Explore Coney Island',()=>menu('book'),'Trails ›');return}
+ passport135(row)
+ if(ciOn){row('Park • Rides, pack & album',()=>{menu('');Fair.page()});lineText('RESCUES   '+CI.dog.step+' / 3','h3');row('Explore Coney Island',()=>menu('book'),'Explore ›');return}
  lineText('KEEPSAKES   '+journal.marks.length+' / 12','h3')
  lineText('Choose a clue, then follow the compass. It points straight to the scent. Find a way around obstacles and Sniff when close.')
  let start=3*(currentWalk()-1)
@@ -2086,8 +2486,6 @@ function journalView(row,head){
   if(journal.marks.includes(i)){lineText('✓ '+name+' · '+story);continue}
   row(place,()=>{pursuit=pursuit===i?-1:i;menu('')},pursuit===i?'Stop':'Track ›',pursuit===i)
  }
- lineText('THE FIVE WALKS','h3')
- walkNames.slice(0,4).forEach((w,n)=>lineText(w+'  '+journal.marks.filter(i=>floor(i/3)===n).length+' / 3'))
  if(journal.marks.length===12)lineText('★  Keeper of four walks  ★','h3')
 }
 function compass(){
@@ -2111,12 +2509,19 @@ function sheetBody(tab=0){
  tabs.replaceChildren();listBody.replaceChildren();listBody.scrollTop=0
  let row=(...args)=>makeButton(listBody,...args)
  head.textContent=mode==='help'?'Controls':mode==='confirm'?'Restart this walk?':walkNames[currentWalk()-1]
- if(ciOn&&mode==='book')return CI.book(row,head)
+ if(mode==='hub')return walkMenu135(row,head)
+ if(mode==='book')explore135(row)
+ if(ciOn&&mode==='book'){row('Pocket journal',()=>menu('journal'),'P  ›');return CI.book(row,head)}
+ if(mode==='help')makeButton(tabs,'‹ Menu',()=>menu('hub'))
  if(mode==='journal')return journalView(row,head)
  if(mode==='book')row('Pocket journal',()=>menu('journal'),journal.marks.length+' / 12  ›')
  if(bridgeOn&&mode==='book'){
- lineText('Approach each friend to recruit them. Each Bark sends birds away from every dog in your pack. Find both friends and bark away each bird once. Birds return after 22–40 seconds with a mint mark. They never erase progress.')
+ lineText('Approach each friend to recruit them. Each Bark sends birds away from every dog in your pack. Find all friends and bark away each bird once. Birds return after 22–40 seconds with a mint mark. They never erase progress.')
  lineText(span.gone.length+' of 25 birds away • '+span.dogs.map(d=>spanNames[d.k]).join(' + '),'h3')
+ lineText('Two gold dots mark a flock. Bark together or bark twice within four seconds. Sniff near a flock to fan out. The optional relay needs two dogs within reach of each star. Clear three in 45 seconds.')
+ row(span.trial?'End flock relay':'Flock relay • 45 seconds',brTrial135)
+ row(span.wide?'Close view':'Tower panorama',brWide135)
+ row('Save a bridge photo',brPhoto135)
  row('Show the bridge',()=>menu('map'));row('Find nearest dog or bird',()=>{menu('');nose()});return}
  if(bridgeOn&&mode==='help')lineText('Bark with Space or F. Sniff points to the nearest bird or friend. Use Q or tap the dog portrait to switch recruited dogs. G hops. Press 4 to start again.')
  if(mode==='confirm'){
@@ -2124,10 +2529,10 @@ function sheetBody(tab=0){
  lineText('This clears the saved position and progress for '+walkNames[currentWalk()-1]+'. The other walks will keep their progress.')
  row('Cancel',()=>menu('help'));row('Restart '+walkNames[currentWalk()-1],restartWalk).classList.add('warn')
  }else if(mode==='help'){
- lineText('Open Journal (P) to choose a dog, change weather or hunt for keepsakes. Use Motion to inspect each dog frame by frame. Move to stand up after sitting. On Coney Island use R for Park, I to board, Space for zoom and Bark to rescue Dino.')
- lineText('Move the stick farther to run. Select a destination in Trails to keep its scent visible until you arrive. Tap Sniff to hide or show it.')
+ lineText('Open Menu → Pocket journal (P) to choose a dog, change weather or hunt for keepsakes. Use Motion to inspect each dog frame by frame. Move to stand up after sitting. On Coney Island use R for Park, I to board, Space for zoom and Bark to clear the way for your friend.')
+ lineText('Move the stick farther to run. Select a destination in Explore to keep its scent visible until you arrive. Tap Sniff to hide or show it.')
  let dl=document.createElement('dl')
- for(let [key,what] of [['WASD / arrows','Move in eight directions'],['C / Shift','Hold to tiptoe or sprint'],['E','Sniff'],['Space / Enter','Interact or hop'],['J / M','Trails or map'],['P','Pocket journal'],['B / L','Motion or levels'],['F / X','Bark or sit'],['Q','Swap lead on bridge or at Coney Island'],['G','Hop on Brooklyn Bridge'],['R / I','Park guide / board nearby ride'],['Shift + C','Coney photo'],['1 / 2 / 3 / 4 / 5','Choose a walk'],['? / Esc','Controls or return']]){
+ for(let [key,what] of [['WASD / arrows','Move in eight directions'],['C / Shift','Hold to tiptoe or sprint'],['E','Sniff'],['Space / Enter','Interact or hop'],['J / M','Explore or map'],['P','Pocket journal'],['B / L','Motion or levels'],['F / X','Bark or sit'],['Q','Cycle available dogs'],['G','Hop on Brooklyn Bridge'],['R / I','Park guide / board nearby ride'],['Shift + C','Coney photo'],['1 / 2 / 3 / 4 / 5','Choose a walk'],['? / Esc','Controls or return']]){
  for(let [k,v] of [['dt',key],['dd',what]]){let a=document.createElement(k);a.textContent=v;dl.appendChild(a)}}
  listBody.appendChild(dl)
  lineText('PREFERENCES','h3')
@@ -2141,11 +2546,11 @@ function sheetBody(tab=0){
  lineText(unsaved?'Storage is unavailable. Progress may be lost on close.':'Saves stay in this browser. Downloading another version can create a separate save on some devices.')
  row('Restart this walk…',()=>menu('confirm')).classList.add('warn')
  }else{
- if(mode==='animals'){head.textContent='Animals';makeButton(tabs,'‹ Trails',()=>menu('book'));lineText('On walks I–III, Bark invites nearby dogs over. Each breed roams at its own pace. Look for a unicorn on each of these walks.');petGuide();return}
+ if(mode==='animals'){head.textContent='Animals';makeButton(tabs,'‹ Explore',()=>menu('book'));lineText('On walks I–III, Bark invites nearby dogs over. Each breed roams at its own pace. Look for a unicorn on each of these walks.');petGuide();return}
  row('Animals',()=>menu('animals'),'Field guide ›')
  let names=island?[]:dock?['Theatre','South','North']:['Quests','Places']
  names.forEach((v,i)=>{let b=makeButton(tabs,v,()=>{sheetBody(i);tabs.children[i].focus()},'',i===tab);b.setAttribute('aria-pressed',String(i===tab))})
- if(island||dock||waypoint||selected)row('Clear destination',nextStop,'Free roam')
+ if(island||dock||waypoint||selected||course135)row('Clear destination',nextStop,'Free roam')
  if(island){
  lineText('SIDE QUEST','h3')
  row(palText('♥  Stella and Edie'),()=>{if(palStep===4){menu('');say('Find them on the East River promenade.');return}guideOn=false;nyTarget=-1;palTrack=true;menu('');nose();save()},palTask(),palTrack)
@@ -2177,33 +2582,33 @@ if(bridgeOn&&!span&&!['levels','pick'].includes(v))v='pick'
  if(floater!==null){if(c.hasPointerCapture(floater))c.releasePointerCapture(floater);floater=null;stick.removeAttribute('style')}
  knob.style.transform=''
  mode=mode===v?'':v;if(bridgeOn&&!span&&!mode)mode='pick'
- if(mode==='hero'){studio.last=t;studioChange(focusGait,leadDog()===3?0:leadDog())}
+ if(mode==='hero'){studio.last=t;studioChange(focusGait,leadDog())}
  gesture='';if(span)span.action=''
  keys={};joy=[0,0];velocity=0;walk=0;sniff=0
  document.body.classList.toggle('overlay',!!mode);if(mode==='levels'){levelInfo=null;walkCursor=currentWalk()-1}
  if(!mode){until=0;c.focus({preventScroll:true})}
-if(mode==='map')$('voice').textContent='Map. Choose Trails with J for the keyboard list. Escape to close.'
- if(['book','animals','help','confirm','journal'].includes(mode)){
+if(mode==='map')$('voice').textContent='Map. Choose Explore with J for the keyboard list. Escape to close.'
+ if(['book','animals','help','confirm','journal','hub'].includes(mode)){
  sheetBody(mode==='book'&&dock&&!island&&cTarget>=16?(cTarget>=24?2:1):0)
  drawer.showModal();$('dismiss').focus()
  }
  $('closeMap').hidden=mode!=='map'
 }
-function restartWalk(){if(ciOn)return CI.start(true);
+function restartWalk(){if(bridgeOn){journal.relay=0;keepJournal()}if(ciOn)return CI.start(true);
 if(bridgeOn){span=null;localStorage.removeItem(spanKey);return spanSelect()}
 
  let n=currentWalk()
- if(n===3){palReset();nyLit=[];nyTarget=nyMark=-1;nyGoal=-1;nyRoute=[];p={x:lights[8].x,y:lights[8].y}}
- else if(n===2){visited=[];sticker=[];pieces=[];cTarget=-1;finished=false;quiz=0;p={x:200,y:420}}
+ if(n===3){riShot="";riFinds=0;riFetch=null;riGlow=-100;palReset();nyLit=[];nyTarget=nyMark=-1;nyGoal=-1;nyRoute=[];p={x:lights[8].x,y:lights[8].y}}
+ else if(n===2){visited=[];sticker=[];dubBest=0;pieces=[];cTarget=-1;finished=false;quiz=0;p={x:200,y:420}}
  else{
-  seen.clear();flags={};carry='';won=false;clock=0;clearGuide()
+  journal.lap=0;journal.glow=false;keepJournal();seen.clear();flags={};carry='';won=false;clock=0;clearGuide()
   for(let o of [...bells,...treats])o.got=false
   Object.assign(stickItem,{x:-19.5,y:-18.5});Object.assign(toy,{x:22,y:59});Object.assign(ball,{x:22.3,y:26.3,vx:0,vy:0,z:0,vz:0,spin:0})
   p={x:22.5,y:24.8}
  }
  landing=ride=null;jump=dig=sniff=0;save();walkLevel(n)
 }
-$('help').onclick=()=>menu('help')
+$('help').onclick=()=>menu('hub')
 $('dismiss').onclick=$('closeMap').onclick=()=>menu('')
 drawer.oncancel=e=>{e.preventDefault();menu('')}
 drawer.onkeydown=e=>{
@@ -2216,9 +2621,9 @@ $('hero').onclick=()=>menu('hero')
 $('journalBtn').onclick=()=>menu('journal')
 $('book').onclick=()=>menu('book')
 let focusGait=2,freeze=false,step=0,chosen=2,slowMo=false
-const studio={dog:0,phase:0,last:0,names:['Baygl','Edie','Stella'],acts:['idle','sniff','sit','jump','bark'],dirs:['N','NE','E','SE','S','SW','W','NW']}
+const studio={dog:0,phase:0,last:0,names:spanNames,acts:['idle','sniff','sit','jump','bark'],dirs:['N','NE','E','SE','S','SW','W','NW']}
 function studioGaits(){return [1,2,3,4,5]}
-function studioFrames(){return studio.dog&&[2,3,5].includes(focusGait)?6:8}
+function studioFrames(){return (studio.dog===1||studio.dog===2)&&[2,3,5].includes(focusGait)?6:8}
 function studioTitle(a){return typeof a==='string'?a[0].toUpperCase()+a.slice(1):gaits[a]}
 function studioSeek(n){
  let count=studioFrames()
@@ -2299,7 +2704,7 @@ function galleryTap(x,y){
  let w=studioWidth(),u=(x-round((W-w)/2))/w
  if(u<0||u>=1||y<5||y>=355)return menu('')
  if(y<31)return
- if(y<56)return studioChange(focusGait,floor(u*3))
+ if(y<56)return studioChange(focusGait,floor(u*studio.names.length))
  if(y<79){let a=studioGaits();return studioChange(a[floor(u*a.length)])}
  if(y<102)return studioChange(studio.acts[floor(u*5)])
  if(y<206)return studioControl(1)
@@ -2311,7 +2716,7 @@ function galleryKey(e){
  let k=e.code,moves=studioGaits().concat(studio.acts)
  if(k==='ArrowRight'||k==='ArrowLeft')chosen=(chosen+(k==='ArrowRight'?1:7))%8
  else if(k==='ArrowDown'||k==='ArrowUp')studioChange(moves[(moves.indexOf(focusGait)+(k==='ArrowDown'?1:moves.length-1))%moves.length])
- else if(k==='KeyD')studioChange(focusGait,(studio.dog+1)%3)
+ else if(k==='KeyD')studioChange(focusGait,(studio.dog+1)%studio.names.length)
  else if(k==='Space')studioControl(1)
  else if(k==='Comma'||k==='BracketLeft')studioControl(0)
  else if(k==='Period'||k==='BracketRight')studioControl(2)
@@ -2338,7 +2743,7 @@ if(bridgeOn&&(mode==='pick'||mode==='clear'))return spanKeys(e)
 if(!mode&&e.code==='KeyP')return menu('journal')
 if(!mode&&e.code==='KeyF')return trick('bark')
 if(!mode&&e.code==='KeyX')return trick('sit')
-if(!mode&&e.code==='KeyQ'&&(bridgeOn||ciOn))return Fair.quick()
+if(!mode&&e.code==='KeyQ')return bridgeOn||ciOn?Fair.quick():changeLead((leadDog()+1)%4)
 if(!mode&&e.code==='KeyG'&&bridgeOn)return trick('jump')
 if(!mode&&ciOn&&e.code==='KeyR')return Fair.page()
 if(!mode&&ciOn&&e.code==='KeyI')return Fair.interact()
@@ -2355,7 +2760,7 @@ if(e.code==='Space'||e.code==='Enter'){e.preventDefault();return doAct()}
 if(mode)return
 keys[e.code]=1;if(e.code==='KeyE')nose()
 }
-document.addEventListener('click',e=>{if(!Fair.open&&!drawer.open&&e.target.closest('button'))c.focus({preventScroll:true})})
+document.addEventListener('click',e=>{if(!Fair.open&&!riWindow.open&&!drawer.open&&e.target.closest('button'))c.focus({preventScroll:true})})
 for(let [id,fn] of [['act',doAct],['nose',nose]])$(id).onclick=e=>{if(!e.detail)fn()}
 onkeyup=e=>{delete keys[e.code]}
 onblur=()=>{keys={};joy=[0,0];save()}
@@ -2478,10 +2883,14 @@ for(let [q,w] of crossings){
  drawShape(a,q,null,'#f2c56f',.45,false)
 }
 for(let [x,y] of [[85,339],[248,339],[328,300],[573,394],[67,521],[395,309]])for(let j=-4;j<5;j+=2)drawShape(a,[[x+j,y],[x+j-.6,y+4]],null,'#f4edda',1,false)
-drawShape(a,geo.sq,'#bdb7b2','#ebe2d5',.7)
+drawShape(a,geo.sq,'#c7bab0','#ebe2d5',.7)
 a.save();a.clip()
 for(let j=0;j<37;j++)drawShape(a,[[125,360+j*4],[260,377+j*4]],null,'#575b7038',.22,false)
 for(let i=0;i<14;i++)drawShape(a,[[167+i*5,390],[165+i*5,446]],null,'#888687',.22,false)
+for(let j=0;j<39;j++)for(let i=0;i<18;i++){
+ let x=143+i*6.6,y=365+j*3.4
+ drawShape(a,[[x,y+.131*x],[x+6.6,y+.131*x+.865],[x+6.1,y+.131*x+4.265],[x-.5,y+.131*x+3.4]],['#ede5dc23','#53677319','#8a58450e','#ffffff29'][(i*73+j*41+i*j)%4],'#67574926',.12)
+}
 let carpet=[[152,407],[168,398],[242,431],[240,444]]
 drawShape(a,carpet,'#c23043','#ffe1b7',.8)
 a.save();a.clip()
@@ -2519,11 +2928,11 @@ for(let i=0;i<22;i++){let x=168+i*3.2,y=405+.435*(x-168)+sin(i*13.4)*4;if(hypot(
 for(let i=0;i<43;i++){let x=-98+i*20;cityProps.push({x,y:157+x*.125,kind:i%3?'post':'lamp'});if(x>250)cityProps.push({x,y:370+x*.142,kind:i%3?'post':'lamp'})}
 for(let [x,y,id,w] of [[160,311,8,66],[210,448,8,64],[522,425,8,65],[291,452,6,117],[522,491,6,98],[257,550,6,102],[596,195,6,100],[705,500,6,94],[652,368,8,66],[80,356,7,90],[107,190,7,103],[373,413,7,97]])cityProps.push({x,y,id,w,kind:'art'})
 addStreets();
-try{let v=JSON.parse(localStorage.getItem(townKey));if(v){if(cityFree(v.pos.x,v.pos.y))cityPos=v.pos;cTarget=spots[v.target]?v.target:-1;visited=validIds(v.visited);pieces=validIds(v.pieces).filter(id=>spots[id].type==='paw');finished=!!v.finished&&pieces.length===5;quiz=v.quiz||0;sticker=validIds(v.sticker).filter(id=>id>=16)}}catch{}
+try{let v=JSON.parse(localStorage.getItem(townKey));if(v){if(cityFree(v.pos.x,v.pos.y))cityPos=v.pos;cTarget=spots[v.target]?v.target:-1;visited=validIds(v.visited);pieces=validIds(v.pieces).filter(id=>spots[id].type==='paw');finished=!!v.finished&&pieces.length===5;quiz=v.quiz||0;dubBest=[1,2,3].includes(v.buoys)?v.buoys:0;sticker=validIds(v.sticker).filter(id=>id>=16)}}catch{}
 }
 function cityFree(x,y){return x>=-190&&x<830&&y>=-320&&y<660&&mask[floor((y+320)*2)*2040+floor((x+190)*2)]>200}
 function freePoint(o){for(let r=0;r<26;r++)for(let j=0;j<24;j++){let x=round(o.x+r*cos(j*PI/12)),y=round(o.y+r*sin(j*PI/12));if(cityFree(x,y)&&cityFree(x+1,y)&&cityFree(x-1,y)&&cityFree(x,y-1)&&cityFree(x,y+1))return {x,y}}return {x:200,y:420}}
-function townSave(){if(!dock)return;try{localStorage.setItem(townKey,JSON.stringify({pos:p,target:cTarget,visited,pieces,finished,quiz,sticker}))}catch{unsaved=true}}
+function townSave(){if(!dock)return;try{localStorage.setItem(townKey,JSON.stringify({pos:p,target:cTarget,visited,pieces,finished,quiz,sticker,buoys:dubBest}))}catch{unsaved=true}}
 function switchLevel(v){
 showUntil=0;effect=-1;if(v!==dock){
 if(v){save();parkPos={...p};townSetup();p={...cityPos};blocks.clear()}else{townSave();cityPos={...p};p=parkPos}
@@ -2542,9 +2951,9 @@ let a=dockAct(),o=nearDock()
 if(a==='Hop'){jump=.48;tone(490,.09);return}
 if(o.id>=16){playDock(o);if(cTarget>=0&&guideOn)sniff=3;townSave();return}
 if(a==='Find'){pieces.push(o.id);dig=.58;chime();say(pieces.length<5?'Ticket scrap  ·  '+pieces.length+' / 5':'Return to the theatre!');if(cTarget===o.id)cTarget=-1}
-else if(a==='Deliver'){finished=true;chime();menu('curtain')}
+else if(a==='Deliver'){finished=true;curtain135=t;chime();townSave();menu('curtain')}
 else if(a==='Levels'){menu('levels');return}
-else if(a==='Sail'){let q=spots[o.id===11?12:11];p={x:q.x,y:q.y};velocity=0;say('Across the basin!')}
+else if(a==='Sail')return rideDub()
 else say(['Grand Canal Square','Five scraps make one ticket.','Pearse Street','West to Pearse Square','Coffee on Cardiff Lane','Sir John Rogerson’s Quay','The way to Misery Hill','Blood Stoney Road','Benson Street','Capital Dock','The old lock gates','Hanover Quay','Grand Canal Quay','Misery Hill','Asgard Road','Green Street East'][o.id])
 sniff=cTarget>=0&&guideOn?3:0;townSave()}
 const navPrev=new Int32Array(511*491),navQueue=new Int32Array(511*491)
@@ -2648,9 +3057,20 @@ let A=[PX(39,163),PY(39,163)],B=[PX(52,34),PY(52,34)]
 let [x,y]=A,dx=B[0]-x,dy=B[1]-y
 at(x,y,()=>{
 let path=(q,c,w)=>drawShape(g,q,null,c,w,false)
-path([[0,6],[dx,dy+6]],ink,57);path([[0,1],[dx,dy]],'#f2ede1',54);path([[0,1],[dx,dy]],'#536276',34)
+for(let i=0;i<32;i++){
+  let a=i/32,b=(i+1)/32
+  path([[dx*a,dy*a+43],[dx*b,dy*b+43]],'#0a3f5899',58)
+  path([[dx*a,dy*a+32],[dx*b,dy*b+32]],'#253f51',10)
+  path([[dx*a,dy*a+32],[dx*b,dy*b+32]],'#91aebc',4)
+  path([[dx*a,dy*a+25],[dx*a,dy*a+36]],'#233747',3)
+ }
+ path([[0,6],[dx,dy+6]],ink,57);path([[0,1],[dx,dy]],'#f2ede1',54);path([[0,1],[dx,dy]],'#536276',34)
 for(let d of [-22,22])path([[0,d],[dx,dy+d]],'#bb8c73',6)
-for(let i=0;i<20;i++)path([[dx*i/20,dy*i/20],[dx*(i+.48)/20,dy*(i+.48)/20]],gold,2)
+for(let j of [-22,22]){
+  for(let i=0;i<48;i++){let a=dx*i/48,b=dy*i/48+j;path([[a,b],[a,b-7]],'#d3e2e8',1)}
+  path([[0,j-7],[dx,dy+j-7]],'#bcc4c4',2)
+ }
+ for(let i=0;i<20;i++)path([[dx*i/20,dy*i/20],[dx*(i+.48)/20,dy*(i+.48)/20]],gold,2)
 g.save();if(p.y>32&&p.y<165&&abs(p.x-(39+(163-p.y)*13/129))<10)g.globalAlpha=.66;let arc=u=>[dx*(.19+.085*u+.29*u*u),dy*.19-188*u]
 for(let i=1;i<=21;i++)path([arc(i/21),[dx*(.29+i*.033),dy*(.29+i*.033)]],'#d8f6fa',1.45)
 for(let i=0;i<6;i++)path([arc(1-i*.045),[dx*(.035+i*.019),dy*(.035+i*.019)]],'#f4fcf7',1.6)
@@ -2709,7 +3129,16 @@ function markerHotel(b){
  }else{box(l,z,2,15,i?'#71878c':'#adbebd');box(l,z+13,s,2,i?'#87979a':'#c8d1cd');box(l+2,z,s-2,1,'#fffdec')}
  }}
  box(0,-H,w,2,'#eff0dc');box(0,-21,w,2,'#192e39')
- if(!i){let mid=w*.52
+ if(!i){
+ for(let j=0;j<n;j++){
+  const l=j*w/n,s=w/n
+  if(j%5===1)drawShape(g,[[l,-108],[l+s,-108],[l+2,-65]],'#fffcd655')
+  if(j%3===0)drawShape(g,[[l,-62],[l+s,-62],[l+s,-23]],'#6b8eb542')
+ }
+ for(let q of [.14,.27,.76,.88]){
+  box(w*q-7,-6,15,7,'#5d5144');oval(w*q,-9,8,6,'#274c42');oval(w*q-2,-12,6,4,'#7b9d45')
+ }
+ let mid=w*.52
  box(mid-28,-17,56,17,'#162a34')
  for(let j=-2;j<=2;j++)box(mid+j*10-4,-14,8,14,j?'#966b49':'#ffce87')
  box(mid-44,-26,88,11,'#172d39');label('A N A N T A R A',mid,-18,8,'#ffe79d')
@@ -2717,6 +3146,22 @@ function markerHotel(b){
  g.restore()
  }}
 function architecture(b){
+ if(!b.winter&&!b.name&&b.pts.length===4&&[173.4,220.1].includes(geo.b[b.i]?.[0]?.[0]?.[0])){
+  for(let i=0;i<3;i++){
+   let [x,y]=b.pts[i],[a,d]=b.pts[i+1]
+   if(a<x)continue
+   drawShape(g,[[x,y],[a,d],[a,d-19],[x,y-19]],'#164556',ink,2)
+   for(let j=1;j<12;j++){
+    let X=x+(a-x)*j/12,Y=y+(d-y)*j/12
+    box(X,Y-17,2,15,j%3?'#7dbdc9':'#ffd78b')
+   }
+  }
+  let r=b.pts.map(([x,y])=>[x,y-19])
+  drawShape(g,r,'#5d9998',cream,2)
+  for(let i=0;i<3;i++)drawShape(g,[r[i],r[i+1],[(b.left+b.right)/2,b.top-24]],['#afd5da','#67929e','#286781'][i],'#e9ebd9')
+  return
+ }
+
 if(b.name==='The Marker')return markerHotel(b)
 let {left,right,top,bottom,pts,i,fl,name,sprite,height:h}=b
 let w=right-left,H=bottom-top
@@ -2743,7 +3188,7 @@ if(brick)for(let k=0;k<8;k++)rect(0,z+k/8,panels,.013,'#efc49a46')
 for(let l=0;l<panels;l++){
 let door=!z&&l%6===1,margin=brick?.23:style===3?.15:.04
 let lo=door?0:brick?.22:.1
-rect(l+margin,z+lo,1-2*margin,.9-lo,rnd()<.095?'#ffd482':pane)
+rect(l+margin,z+lo,1-2*margin,.9-lo,rnd()<(b.winter?.28:.095)?(b.winter?'#ffd897':'#ffd482'):pane)
 rect(l+margin,z+lo,.24,.89-lo,shade?'#91b6cf42':'#a8e5ee65')
 rect(l+margin,z+.67,1-2*margin,.035,'#c7e9ef99')
 if(brick){rect(l+.16,z+.89,.68,.07,'#e7c8a9');if(!door)rect(l+.15,z+.16,.7,.07,cream)}
@@ -2780,7 +3225,13 @@ if(b.winter&&/Bloomberg Center|Tata Innovation Center/.test(name)){
  }
  g.restore();drawShape(g,roof,null,'#fffefe',7)
  }
- else if(b.winter){drawShape(g,roof,null,'#fffefe',5);for(let z=0;z<w/4;z++)box(left+rnd()*w,top-h+rnd()*H,4,2,'#f9ffff')}if(!terrace)for(let j=0;j<min(10,w/38);j++){
+ else if(b.winter){
+drawShape(g,roof,null,'#adc9df',11);drawShape(g,roof,null,'#fffefe',6);
+for(let z=0;z<roof.length-1;z++){
+ let [x,y]=roof[z],[dx,dy]=roof[z+1]
+ for(let j=0;j<1;j+=12/max(12,hypot(dx-x,dy-y)))oval(x+(dx-x)*j,y+(dy-y)*j,6,3,'#ffffff')
+}
+for(let z=0;z<w/4;z++)box(left+rnd()*w,top-h+rnd()*H,4,2,'#f9ffff')}if(!terrace)for(let j=0;j<min(10,w/38);j++){
 let x=left+w*(.25+rnd()*.5),y=top-h+H*(.2+.6*rnd())
 g.save();g.translate(x,y);g.transform(1,.5,-1,.5,0,0)
 if(i%3===0){box(0,0,27,17,'#243d56');for(let n=0;n<4;n++)box(n*7,0,1,16,'#7eb1bf');box(0,8,27,1,'#cee5ed')}
@@ -2838,12 +3289,199 @@ fg.drawImage(reveal,round(anchorX)-radius,anchorY-radius-9-round(7*sin(PI*jump/.
  fg.restore()
  scene.save();scene.resetTransform();scene.drawImage(foreground,0,0);scene.restore()
 }
+
+// 1.30 · Window bands, stepped apron, iron mooring rings & canal reflections.
+function dubWater(cx,cy){
+ const near=(a,b)=>abs(a-cx)<W/dockZoom*.75+150&&abs(b-cy)<H/dockZoom*.86+180
+ const pt=(x,y)=>[PX(x,y),PY(x,y)]
+ function wall(x,y,X,Y){
+  const A=pt(x,y),B=pt(X,Y)
+  drawShape(g,[A,B,[B[0],B[1]+10],[A[0],A[1]+10]],'#365060','#26394c',2)
+  const n=round(hypot(X-x,Y-y)/4)
+  for(let i=0;i<n;i++){
+   let a=A[0]+(B[0]-A[0])*i/n,b=A[1]+(B[1]-A[1])*i/n
+   if(!near(a,b))continue
+   box(a,b+1,1,7,'#799098')
+   if(i%3===0){oval(a,b+5,4,4,'#102e3e');oval(a,b+5,2,2,'#607e85');box(a-3,b+9,9,2,'#fff6b05e')}
+  }
+  drawShape(g,[A,B],null,'#ffe6c1',3,false)
+ }
+ wall(250,409,728,477);wall(224,608,243,463);wall(245,445,250,409)
+ wall(245,445,270,457);wall(270,457,262,472);wall(262,472,243,463)
+ wall(-108,22,766,121)
+ for(let bank=0;bank<2;bank++)for(let i=0;i<118;i++){
+  const x=bank?-95+i*7.25:273+i*3.84,y=bank?35+.113*x:382+.142*x
+  let [a,b]=pt(x,y)
+  if(!near(a,b))continue
+  let golden=bank&&x>422&&x<503,glass=bank&&x>125&&x<186
+  let col=golden?'#e7aa57a8':glass?'#9dfbff94':['#16334f8f','#0f40567f','#a8dde37a','#18406066','#d3e6e474'][i%5]
+  for(let j=0;j<10;j++){
+   let u=sin(t*1.6+i*7+j*89),h=(j*6+3*sin(i+j))*(1+.36*cos(i*83))
+   if(j>6&&u<0)continue
+   box(a-7+u*5,b+h,12+u*4,5-j*.41,col)
+   if(u>.75)box(a-6,b+h+3,6,1,'#e7f8eabd')
+  }
+ }
+ for(let [x,y,dir] of [[237,493,1],[478,441,-1]]){
+  let [a,b]=pt(x,y)
+  if(!near(a,b))continue
+  at(a,b,()=>{
+   g.save();g.transform(1,dir*.5,-dir,.5,0,0)
+   box(-31,-6,62,20,'#163040')
+   for(let j=-30;j<30;j+=5){box(j,-9,4,19,j%2?'#9b6447':'#b17f53');box(j,-9,1,17,'#e1c490')}
+   g.restore()
+   for(let j of [-28,28]){
+    let z=j*dir*.5;box(j-3,z-10,7,17,ink);box(j-2,z-9,3,14,wood)
+    oval(j,z-10,4,2,gold)
+   }
+  })
+ }
+}
+// 1.31 · The same basin as the walk. Keep the saved dog on dry land until disembarkation.
+let dubBoat=null,dubBest=0
+function nearDub(){return currentWalk()===2&&nearest([spots[11],spots[12]])!=null&&min(dist(spots[11]),dist(spots[12]))<7}
+function rideDub(){
+ if(currentWalk()!==2||mode)return
+ const q=nearest([spots[11],spots[12]])
+ if(!nearDub()){cTarget=q.id;guideOn=true;dockSniff();townSave();return}
+ if(jump||dig)return
+ dubBoat={from:q.id,at:t,hits:[],ring:-10,score:0}
+ menu('dubSail');c.focus({preventScroll:true});$('voice').textContent='Canal launch. Space to ring the bell by each buoy. Enter skips ahead. Escape returns.'
+}
+function dubLeave(arrive){
+ let v=dubBoat;if(!v)return
+ dubBoat=null;menu('')
+ if(arrive){
+  let o=spots[v.from===11?12:11];p={x:o.x,y:o.y}
+  dubBest=max(dubBest,v.score)
+  say(o.name+' · Bells '+v.score+'/3 · Best '+dubBest);chime()
+ }else say('Back on the quay')
+ if(cTarget>=0&&guideOn)dockSniff()
+ townSave()
+}
+function dubProgress(){
+ let z=min(1,(t-dubBoat.at)/25)
+ return dubBoat.from===11?1-z:z
+}
+const dubBuoys=[.17,.445,.785]
+function dubRing(){
+ let v=dubBoat
+ if(!v||t-v.ring<.48)return
+ let i=dubBuoys.findIndex(z=>abs(z-dubProgress())<.059)
+ v.ring=t
+ if(i>=0&&!v.hits[i]){
+  v.hits[i]=t;v.score++;chime();$('voice').textContent=v.score+' of three bells'
+ }else tone(610,.18)
+}
+window.addEventListener('keydown',e=>{
+ if(mode!=='dubSail'||e.ctrlKey||e.altKey||e.metaKey)return
+ e.preventDefault();e.stopImmediatePropagation()
+ if(e.repeat)return
+ if(e.code==='Escape')dubLeave(false)
+ else if(e.code==='Enter')dubLeave(true)
+ else if(e.code==='Space'||e.code==='KeyF')dubRing()
+},true)
+c.addEventListener('pointerdown',e=>{
+ if(mode!=='dubSail')return
+ e.preventDefault();e.stopImmediatePropagation()
+ let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*360/r.height
+ if(y>305&&x<66)dubLeave(false)
+ else if(y>305&&x>W-66)dubLeave(true)
+ else dubRing()
+},true)
+function dubTrack(z){
+ let v=[[244,493],[275,505],[393,514],[545,534],[655,530],[679,495],[594,484],[493,469],[478,451]]
+ let a=max(0,min(7.99999,z*8)),i=floor(a),u=a-i
+ let [x,y]=[0,1].map(k=>{
+  let b=v[i][k],d=v[i+1][k],m=(d-v[max(0,i-1)][k])/2,n=(v[min(8,i+2)][k]-b)/2
+  return b+u*(m+u*(3*(d-b)-2*m-n+u*(2*(b-d)+m+n)))
+ })
+ return [PX(x,y),PY(x,y)]
+}
+function dubLaunch(z){
+ let v=dubBoat,f=v.from===11?-1:1
+ for(let [j,u] of dubBuoys.entries()){
+  let [a,b]=dubTrack(u),hit=v.hits[j],active=abs(u-z)<.059
+  at(a-75,b+sin(t*4)*2,()=>{
+   oval(0,0,22,5,'#adeff17d');oval(0,0,16,3,'#163e4f')
+   drawShape(g,[[-10,-2],[-4,-13],[4,-13],[10,-2]],hit?'#8efabb':'#f25d44',ink,2)
+   box(-6,-9,13,3,cream);box(-2,-24,4,12,ink)
+   oval(0,-24,5,5,active||hit?gold:cream)
+   if(!hit){
+    let h=-30+sin(t*4)*2
+    oval(4,h,8,4,cream);oval(10,h-4,4,4,'#ffffff');box(11,h-6,2,2,ink);box(14,h-3,5,2,gold)
+   }else if(t-hit<3)for(let k=0;k<3;k++){
+    let h=(t-hit),x=h*(36*k-50),y=-31-h*(45+k*18),w=sin(14*h+k)*8
+    drawShape(g,[[x-12,y-w],[x,y],[x+13,y-w]],null,cream,3,false)
+   }
+  })
+ }
+ let [x,y]=dubTrack(z),[x1,y1]=dubTrack(z-.002*f),[x2,y2]=dubTrack(z+.002*f)
+ let angle=atan2((y2-y1)*2,x2-x1)
+ for(let i=1;i<30;i++){
+  let a=z-i*.00093*f;if(a<0||a>1)continue
+  let [l,r]=dubTrack(a)
+  for(let d of [-1,1])box(l-(24+i)*d*sin(angle)+sin(i*17+t*4)*4,r+(12+i*.45)*d*cos(angle),7+i*.22,2,i%3?'#d8fbf7bf':'#7ecbc9b2')
+ }
+ at(x,y+sin(t*3)*1.5,()=>{
+  const proj=(a,b,h=0)=>[a*cos(angle)-b*sin(angle),.5*(a*sin(angle)+b*cos(angle))-h]
+  function tier(pts,h,col,edge){drawShape(g,pts.map(q=>proj(...q,h)),col,edge,2)}
+  let hull=[[-49,-17],[22,-17],[44,-10],[56,0],[44,10],[22,17],[-49,17],[-53,9],[-53,-9]]
+  for(let h=0;h<=13;h+=2)tier(hull,h,ink,h<4?'#a84437':h<9?'#18344b':cream)
+  tier(hull,13,'#c38b51',ink)
+  for(let j=-14;j<=14;j+=4)drawShape(g,[proj(-47,j,13),proj(36-abs(j),j,13)],null,'#fdd38c',1,false)
+  let pup=()=>at(...proj(25,0,14),()=>{
+   let k=leadDog()
+   oval(0,0,14,6,'#44262a5e')
+   drawCanine(g,k,round(2-4*angle/PI),t-v.ring<.48?'bark':'sit',t-v.ring<.48?(t-v.ring)/.48:.47,canineHeight[k]*.56)
+  })
+  if(sin(angle)<0)pup()
+  const cabin=[[-45,-15],[6,-15],[6,15],[-45,15]]
+  for(let i=0;i<4;i++){
+   let [a,b]=cabin[i],[l,r]=cabin[(i+1)%4]
+   if((l-a)*cos(angle)-(r-b)*sin(angle)>0)continue
+   let pt=(u,h)=>proj(a+u*(l-a),b+u*(r-b),h)
+   drawShape(g,[pt(0,13),pt(1,13),pt(1,35),pt(0,35)],cream,ink,2)
+   for(let j=0;j<3;j++){
+    let lo=j/3+.035,hi=lo+.27
+    drawShape(g,[pt(lo,19),pt(hi,19),pt(hi,32),pt(lo,32)],'#437496',ink)
+    drawShape(g,[pt(lo,21),pt(hi,29)],null,'#92d7ed',2,false)
+   }
+  }
+  tier(cabin,35,'#cf453c',ink);tier(cabin,37,'#e56445',cream)
+  tier([[-31,-8],[-11,-8],[-11,8],[-31,8]],38,'#407c92',ink)
+  let [m,n]=proj(-39,0,37);box(m,n-19,2,19,ink)
+  for(let j=0;j<3;j++)box(m+1+j*4,n-19+sin(j+t*5)*1.4,4,8,['#29ac83',cream,'#f58b36'][j])
+  if(sin(angle)>=0)pup()
+ })
+}
+function dubHud(z){
+ let v=dubBoat,m=W/2,ring=dubBuoys.some((b,i)=>abs(z-b)<.059&&!v.hits[i])
+ let title=z<.2?'Grand Canal Square':z<.48?'Hanover Quay':z<.75?'Grand Canal Locks':'Hanover Quay'
+ panel(m-95,8,190,43);label(title,m,24,12,gold)
+ box(m-76,37,152,2,cream)
+ dubBuoys.forEach((b,i)=>oval(m-76+152*b,38,4,4,v.hits[i]?'#77f1b1':'#ec773c'))
+ box(m-78+152*z,32,4,12,gold)
+ let s=ring?'Ring now!':v.score===3?'All bells rung!':'Ring by each buoy'
+ panel(m-87,273,174,24);label(s+' · '+v.score+'/3',m,289,11,ring?gold:cream)
+ for(let [x,w,text] of [[3,60,'Return'],[m-32,64,'Bell'],[W-63,60,'Skip']]){
+  panel(x,309,w,43);label(text,x+w/2,335,12,text==='Bell'?gold:cream)
+ }
+ if(t-v.at>=25)dubLeave(true)
+}
 function renderDock(){
+
 let cx=PX(p.x,p.y),cy=PY(p.x,p.y),m=W/2
 box(0,0,W,H,p.y<220+p.x*.125?'#848e89':'#204f66')
 let shore=max(0,min(1,(214+.125*p.x-p.y)/52,(p.y-36-.113*p.x)/55)),vista=max(0,min(1,(showUntil-t)*2,(t-started)*2))
 vista*=shore;dockZoom=(.8-.28*shore)*(1-vista)+min(.32,(W-48)/1100)*vista
 anchorX=round(m-min(m*.31,100)*shore);if(effect===19)anchorX=round(anchorX+(max(25,m-130)-anchorX)*vista);anchorY=round(187+69*shore+22*vista)
+const sailing=mode==='dubSail',dz=sailing?dubProgress():0
+ if(sailing){
+  ;[cx,cy]=dubTrack(dz)
+  anchorX=round(m);anchorY=215
+  dockZoom=.58-.21*sin(dz*PI)**2
+ }
 g.save();g.translate(anchorX,anchorY);g.scale(dockZoom,dockZoom);g.translate(-cx,-cy);g.imageSmoothingEnabled=true
 g.save();g.transform(S/2,S/4,-S/2,S/4,20*S,-430*S);g.drawImage(streetTex,0,0);g.restore()
 for(let i=0;i<60;i++){
@@ -2856,7 +3494,7 @@ let pts=[[x,y],[x+10,y-31],[x+15,y-30],[x+5,y+1]].map(([u,v])=>[PX(u,v),PY(u,v)]
 drawShape(g,pts,'#1c4859','#d0b38b',3)
 for(let d of [4,26]){
 let xx=PX(x+1+d*.3,y-d),yy=PY(x+1+d*.3,y-d);line(xx,yy,xx+14,yy+9,wood,5);line(xx,yy,xx+14,yy+9,gold,1)}}
-let layers=[];riverScene(layers,shore);canalScene(layers)
+dubWater(cx,cy);let layers=[];riverScene(layers,shore);canalScene(layers)
 if(p.y<10)for(let j=0;j<6;j++)for(let i=-9;i<26;i++){
 let x=i*48+j%2*17,y=-376+x*.11-j*38,X=PX(x,y),Y=PY(x,y)
 if(X<cx-anchorX/dockZoom-130||X>cx+(W-anchorX)/dockZoom+130||Y<cy-anchorY/dockZoom-30)continue
@@ -2876,13 +3514,16 @@ layers.push({y,paint:()=>at(x,y,()=>{
 if(o.extra)streetProp(o);if(o.kind==='tree'&&art[0]){oval(1,1,16,6,'#18373a55');g.drawImage(art[0],-27,-52,55,55)}
 if(o.kind==='lamp'&&art[13])g.drawImage(art[13],-31,-57,61,61)
 if(o.kind==='rod'){
-let shine=.5+.5*sin(t*2+o.x)
+ drawShape(g,[[0,0],[24+o.off*.5,4]],null,'#62273e70',4,false)
+ drawShape(g,[[0,1],[o.off*.6,o.h*.43]],null,'#ffb8a33c',5,false)
+let shine=.5+.5*sin(t*2+o.x);if(finished){oval(0,0,16,5,'#ffe27149');oval(o.off,-o.h,7,7,'#ffb13a5a')}
 if(quality){g.save();g.globalAlpha=.11+shine*.1;line(-5,-4,o.off-5,-o.h-4,'#ff2937',10);oval(0,1,11,4,'#ffca7e');g.restore()}
 oval(0,0,6,2,'#563345');line(-2,0,o.off,-o.h,'#791f36',5);line(-1,0,o.off+1,-o.h,'#ff4538',3);line(0,-6,o.off+2,-o.h+1,shine>.65?'#ffd88d':'#ff9480');box(o.off,-o.h,3,7,'#ffc079')}
 if(o.kind==='post'){oval(0,0,4,2,ink);box(-2,-9,5,10,ink);box(-3,-9,7,3,gold)}
 if(o.kind==='art'&&cityArt[o.id])g.drawImage(cityArt[o.id],round(-o.w/2),-o.w+(o.id===6?sin(t*2)*2+17:o.id===4?37:10),o.w,o.w)
 })})}
 animalLayers(layers,cx,cy);dockLayers(layers,cx,cy)
+if(sailing){dubLaunch(dz);g.restore();dubHud(dz);return}
 activityFX();northFX()
 let activeStop=finished&&visited.length===32&&sticker.length===16&&cTarget<0?null:quest();for(let o of spots)if(dist(o)<165)at(PX(o.x,o.y),PY(o.x,o.y),()=>{g.scale(1/dockZoom,1/dockZoom)
 let active=o===activeStop,ticket=o.type==='paw'&&!pieces.includes(o.id)
@@ -2909,14 +3550,34 @@ let s=cTarget>=0?quest().name+' · '+round(dist(quest()))+' m':finished?'Explore
 let sw=min(W-14,max(122,s.length*6.2+16));panel(m-sw/2,327,sw,24);label(s,m,342,min(10,(sw-12)/(s.length*.61)),cream)
 if(unsaved)label('Saving unavailable',m,78,10,cream);if(!mode&&vista<.1){let s=nearest(spots);if(dist(s)<33&&t>until&&!nearDock()&&!sniff){let w=min(W-10,s.name.length*6+18);panel(m-w/2,43,w,20);label(s.name,m,57,10,cream)}}
 }
+let curtain135=0
 function dockTitle(){
 let m=W/2,w=min(360,W-14),end=mode==='curtain'
 panel(m-w/2,44,w,274)
 label('D U B L I N   /   I I',m,70,11,gold)
 label(end?'Curtain up!':'Grand Canal Dock',m,100,min(26,w/11))
-if(cityArt[0])g.drawImage(cityArt[0],m-68,109,91,91)
-at(m+48,192,()=>pose(-1,2,0))
-let text=end?['You returned the lost ticket.','The theatre lights are on!','Stay to find all 32 landmarks.']:['The wind tore up a theatre ticket.','Sniff out five scraps along the quays.','Trails → North to cross the Liffey.']
+if(end){
+ at(m,198,()=>{
+ let r=min(133,w/2-9),u=min(1,(t-curtain135)/2.1),f=u*u*(3-2*u)
+ box(-r,-88,r*2,88,'#14283b')
+ for(let j=0;j<39;j++)box(-r+(j*27)%(2*r),-83+j*47%55,2,2,sin(t*3+j)>0?cream:'#8a7959')
+ for(let j=-1;j<2;j++)poly('#fff1aa26',j*r*.72,-88,j*r*.39-32,-6,j*r*.39+32,-6)
+ for(let j=0;j<4;j++){
+ let x=r*(j-1.5)*.44,y=-9-abs(sin(t*3+j))*5
+ at(x,y,()=>drawCanine(g,(leadDog()+j)%4,0,'idle',t/3+j/4,canineHeight[(leadDog()+j)%4]*r/213))
+ }
+ for(let sign of [-1,1])at(sign*r,0,()=>{
+ g.scale(-sign,1)
+ for(let i=0;i<r*(1-.89*f);i+=4)box(i,-88,5,84,['#721f3e','#ae2942','#e44a46','#962037'][i/4%4])
+ })
+ for(let j=-r;j<r;j+=14)oval(j+6,-85,8,6,'#a5273c')
+ box(-r,-5,r*2,5,'#aa6549');box(-r,-5,r*2,2,gold)
+ })
+}else{
+ if(cityArt[0])g.drawImage(cityArt[0],m-68,109,91,91)
+ at(m+48,192,()=>pose(-1,2,0))
+}
+let text=end?['You returned the lost ticket.','The theatre lights are on!','Stay to find all 32 landmarks.']:['The wind tore up a theatre ticket.','Sniff out five scraps along the quays.','Explore → North to cross the Liffey.']
 text.forEach((s,i)=>label(s,m,215+16*i,min(11,(w-14)/(s.length*.62))))
 box(m-82,270,164,29,gold);label(end?'Keep exploring':'Explore the dock',m,289,13,ink);label('© OpenStreetMap contributors · ODbL',m,311,min(9,w/24),'#c4ddcb')}
 function mapPoint(x,y){let s=min((W-28)/990,.248);return [W/2+(x-300)*s,150+(y-165)*s]}
@@ -2975,7 +3636,7 @@ function palReset(){palStep=0;palTrack=false;palCrumbs=[];palHappy=0;packLevel=0
 function palHeading(a,dx,dy){if(hypot(dx,dy)>.001)a.dir=round(atan2(IX(a.x+dx,a.y+dy)-IX(a.x,a.y),IY(a.x+dx,a.y+dy)-IY(a.x,a.y))*4/PI)}
 function palStride(a,old,dt){
  let d=hypot(a.x-old.x,a.y-old.y),speed=d/max(dt,.001)
- a.moving=d>.005
+ a.moving=d>.0001&&speed>.18
  if(!a.moving){a.palGait=0;return}
  a.palGait=speed<13?0:speed<24?1:2;a.paceBand=speed<6?1:speed<13?2:speed<24?3:speed<29?4:5
  let stepLength=(a.k===6?[8,12,17]:[6,9,13])[a.palGait]
@@ -3017,13 +3678,19 @@ function palTick(a,dt){
   palStride(a,old,dt);return true
  }
  let end=palCrumbs.at(-1),gap=dist(a)
- if(!end||dist(end)>1.3)palCrumbs.push({x:p.x,y:p.y})
- if(gap>150||palCrumbs.length>150){
+ if(!end||dist(end)>.65)palCrumbs.push({x:p.x,y:p.y})
+ if(gap>150||palCrumbs.length>280){
   // Recover after a large position jump (e.g. a loaded save).
   let q=palCrumbs.at(-1);if(snowFree(q.x,q.y))Object.assign(a,q)
   palCrumbs=[];a.moving=false;return true
  }
- let left=gap>13&&palCrumbs.length>1?dt*min(48,8+gap*.9):0
+ // Ease toward the desired trailing distance instead of toggling at 13.
+ let remaining=0,from=a
+ for(let point of palCrumbs){remaining+=hypot(from.x-point.x,from.y-point.y);from=point}
+ if(end)remaining+=dist(palCrumbs.at(-1))
+ let targetSpeed=min(48,max(0,remaining-12)*4.5)
+ a.followSpeed=(a.followSpeed||0)+(targetSpeed-(a.followSpeed||0))*(1-Math.exp(-dt*13))
+ let left=min(max(0,remaining-12),dt*a.followSpeed)
  while(left>0&&palCrumbs.length){
   let q=palCrumbs[0],len=hypot(q.x-a.x,q.y-a.y)
   if(len<.05){palCrumbs.shift();continue}
@@ -3075,7 +3742,7 @@ function palSigns(){
   at(IX(a.x,a.y),IY(a.x,a.y)-(k===6?46:36)-(a.heart?12:0),()=>{let w=name.length*7+10;box(-w/2-1,-10,w+2,15,gold);box(-w/2,-9,w,13,ink);label(name,0,1,10,k===6?gold:'#ff9fc0')})}
  if(palStep===2)at(IX(p.x,p.y)+sin(face*PI/4)*12,IY(p.x,p.y)-6+cos(face*PI/4)*4,palBall)
 }
-function walkLevel(n){
+function walkLevel(n){course135=null;
  if(n===5){if(!ciOn){save();walkLevel(1)}return CI.start()}
  if(ciOn)CI.leave()
 if(n===4)return spanSelect()
@@ -3091,7 +3758,148 @@ save();parkPos={...p};iceSetup()
 island=dock=true;p={...nyPos};face=heading=phase=idle=dig=jump=shake=sniff=wet=velocity=gait=stride=brake=0;landing=ride=null;prints=[];particles=[]
 menu('');guideOn=pinned();if(!nyLit.length&&dist(lights[8])<12)menu('winter')
 }
-function winterSave(){try{localStorage.setItem(winterKey,JSON.stringify({x:p.x,y:p.y,lights:nyLit,goal:nyTarget,pals:palStep,palTrack}))}catch{unsaved=true}}
+
+// III • Roosevelt Island, winter crossing
+let riShot='',riFinds=0,riFetch=null,riGlow=-100;
+function getRIPhoto(){try{
+ let img=riShot||JSON.parse(localStorage.getItem(winterKey))?.tramPhoto
+ return typeof img==='string'&&img.length<155000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img)?img:''
+}catch{return ''}}
+function nearRI(){return currentWalk()===3&&dist(lights[8])<10}
+const riWindow=document.createElement('dialog')
+riWindow.id='riWindow'
+riWindow.setAttribute('aria-label','Roosevelt Island tramway')
+document.body.append(riWindow)
+function rideRI(){
+ if(currentWalk()!==3||riWindow.open)return
+ menu('')
+ if(!nearRI()){nyTarget=8;palTrack=false;guideOn=true;iceSniff();winterSave();return}
+ if(!nyLit.includes(8)){nyLit.push(8);nyMark=8;nyWhen=t;if(nyLit.length===13){riGlow=t;winterSave();menu('lit');return}}
+ winterSave();chime()
+ const d=riWindow
+ d.innerHTML='<div style="background:#102e38;padding:8px"><div style="display:flex;justify-content:space-between;color:#ffe1a0;font:bold 12px monospace;padding:4px 2px 9px"><span>ROOSEVELT ISLAND</span><span id="riCount"></span></div><canvas width="480" height="300" aria-label="Tram crossing over the East River at sunset" style="display:block;width:100%;height:auto;image-rendering:pixelated"></canvas><div style="height:4px;background:#385762"><div id="riProgress" style="background:#ffcf74;height:4px"></div></div><div style="font:13px monospace;color:#fff4d8;min-height:32px;padding:8px 0" role="status"></div><div style="display:flex;gap:6px;justify-content:center"><button>Photo</button><button>Pause</button><button>Exit</button></div></div>'
+ d.style.cssText='width:min(96vw,max(270px,calc(148dvh - 214px)),780px);max-width:96vw;height:fit-content;color:#fff4d8;max-height:96dvh;overflow:auto;padding:0;border:2px solid #fed880;background:#102e38;border-radius:10px;margin:auto'
+ const stage=d.querySelector('canvas'),out=stage.getContext('2d'),[snap,hold,exit]=d.querySelectorAll('button'),status=d.querySelector('[role=status]'),count=d.querySelector('#riCount'),bar=d.querySelector('#riProgress')
+ for(let button of [snap,hold,exit])button.style.cssText='font:bold 14px monospace;min-height:42px;padding:4px 9px;min-width:0;flex:1;color:#fff4d8;background:#163b40'
+ d.showModal();snap.focus({preventScroll:true})
+ let tick=performance.now(),prevPaint=0,u=0,paused=false,raf,notice='',expires=0,found=0,done=false
+ function close(){cancelAnimationFrame(raf);d.close();d.replaceChildren();keys={};joy=[0,0];menu('');say('Back at Tram Plaza')}
+ exit.onclick=close
+ d.oncancel=e=>{e.preventDefault();close()}
+ hold.onclick=()=>{if(done){u=0;done=paused=false;expires=0;chime()}else paused=!paused;hold.textContent=paused?'Resume':'Pause'}
+ snap.onclick=()=>{
+  riShot=stage.toDataURL('image/jpeg',.89)
+  const fresh=found&&!(riFinds&found);riFinds|=found;winterSave()
+  notice=unsaved?'Storage unavailable':fresh?(found===1?'Found the red tug!':'Found the clock tower!'):'Latest photo saved to Journal'
+  expires=performance.now()+1450;tone(880,.065)
+  stage.animate([{opacity:.15},{opacity:1}],{duration:245})
+ }
+ d.onkeydown=e=>{
+  e.stopPropagation()
+  if(e.code==='KeyP'){e.preventDefault();if(!e.repeat)snap.click()}
+  if(e.code==='Escape'){e.preventDefault();close()}
+ }
+ // Parallel layers, distant high rises and the riverside. Cached for this trip.
+ const sky=newCan(780,203),old=g
+ g=sky.getContext('2d')
+ try{
+  let dusk=g.createLinearGradient(0,0,0,200)
+  ;['#5069a2','#9aaede','#f3beae','#ffdb9d','#ee8867'].forEach((v,i)=>dusk.addColorStop(i/4,v))
+  box(0,0,780,203,dusk)
+  oval(409,88,31,31,'#ffecb043');oval(409,88,24,24,'#fff2b758');oval(409,88,19,19,'#fffad2')
+  for(let i=0;i<42;i++){
+   let x=i*157%780,y=i*31%106+15;box(x,y,20+i%70,2,'#ffd7bc92');box(x+8,y-2,15+i%28,2,'#ffe6c54a')
+  }
+  for(let j=0;j<3;j++)for(let i=0;i<65;i++){
+   let x=i*(13+j*6)-j*6,y=93+(i*313%59)+j*16,w=12+(i*7%8)+j*6
+   if(x>780)break
+   let shade=['#ba8c9b','#806f89','#505677'][j],edge=['#dfaaa1','#b18990','#8d737f'][j]
+   box(x,y,w,203-y,shade);box(x,y,5,203-y,edge);box(x,y,w,2,'#f1bc9d')
+   if(i%3===0){box(x+3,y-7,w-7,7,shade);box(x+6,y-16,1,13,shade)}
+   if(j===0)continue
+   for(let a=x+6;a<x+w-2;a+=4)for(let b=y+4;b<202;b+=6)box(a,b,2,3,(a*b+i)%7<2?'#ffcd85':'#393d5b70')
+  }
+  // Art Deco crown
+  for(let i=0;i<7;i++){
+   let y=151-i*12,w=20-i*2;box(236-w,y,w*2,16,'#424864');box(236-w,y,6,16,'#9b7c88')
+   for(let a=236-w+2;a<236+w;a+=5)box(a,y,2,10,'#ffc784')
+  }
+  box(234,53,4,30,'#384662');box(235,31,2,26,'#393950');box(235,31,2,3,'#ff674e')
+ }finally{g=old}
+ function paint(now){
+  if(!d.open)return
+  if((paused||done)&&now-prevPaint<125){tick=now;raf=requestAnimationFrame(paint);return}
+  prevPaint=now
+  if(!paused&&!document.hidden)u=min(1,u+min(80,now-tick)/27000)
+  tick=now
+  if(u>=1&&!done){done=true;hold.textContent='Again';chime()}
+  let a=.5-.5*cos(PI*u), lift=sin(PI*a),x=102+276*a,y=187-92*lift+2*sin(22*a),tm=27*u
+  found=a>.17&&a<.45?1:a>.66&&a<.87?2:0
+  let tip=now<expires?notice:paused?'Paused • Take a photo or resume':done?'Manhattan reached • Exit returns to the island':found===1?'Photo opportunity • Red tugboat':found===2?'Photo opportunity • Clock tower':a<.1?'Take photos to find two hidden sights.':paused?'Paused • Take a photo or resume':'East River • Keep watch for the next sight'
+  if(status.textContent!==tip)status.textContent=tip
+  count.textContent='SIGHTS '+((riFinds&1)+(riFinds>>1&1))+' / 2'
+  bar.style.width=100*u+'%'
+  let prev=g;g=out
+  try{
+   g.drawImage(sky,round(-260*a),round(-28*lift))
+   let horizon=201-28*lift,sea=g.createLinearGradient(0,horizon,0,300)
+   sea.addColorStop(0,'#a28296');sea.addColorStop(.4,'#486584');sea.addColorStop(1,'#213d62');box(0,horizon,480,150,sea)
+   for(let i=0;i<340;i++){
+    let q=(i*371+floor(tm*3))%501-12,r=i*79%138
+    box(q,horizon+r,3+i%17,1+i%2,abs(q-409+260*a)<6+r*.42?'#ffc478cc':i%3?'#acbad344':'#22345055')
+   }
+   at(720-650*a,horizon,()=>{
+    box(-18,-92,36,93,'#5e4d66');box(-17,-92,8,90,'#ac6c69')
+    for(let i=-13;i<=13;i+=6)box(i,-56,3,49,'#ffba7d')
+    poly('#294659',-22,-90,0,-125,22,-90);poly('#699686',-22,-90,0,-125,-5,-90)
+    box(-21,-92,42,3,'#fff2df');oval(0,-73,14,14,'#323752');oval(0,-73,11,11,'#ffe095')
+    line(0,-73,0,-81,ink,2);line(0,-73,6,-70,ink,2)
+   })
+   at(508-a*1050,249+2*sin(tm*3),()=>{
+    for(let n=0;n<10;n++)box(18+n*6,sin(n+tm)*2,10,2,'#b4d2e8')
+    poly('#2a3449',-33,-10,31,-10,24,1,-23,1);box(-27,-13,55,5,'#dc4139');box(-16,-23,24,10,'#fff1c8')
+    box(11,-27,6,16,'#b53436');box(-20,-26,29,3,ink)
+    for(let i=-14;i<6;i+=7)box(i,-22,5,6,'#245276')
+    box(-6,-34,2,8,ink);box(-6,-34,7,4,gold)
+   })
+   // Quays, terminal platforms and riveted support pylons
+   for(let k=0;k<=1;k++)at(102+1276*k-1000*a,187,()=>{
+    box(-110,33,220,86,'#37405c');box(-110,33,220,5,'#e1eeff')
+    for(let i=-102;i<103;i+=13){box(i,45,9,37,'#172a43');box(i,49,9,8,'#ffc271')}
+    box(-100,-61,200,9,'#35445e');box(-105,-67,210,6,'#fff2df')
+    for(let i of [-93,89])box(i,-54,5,89,'#273b50')
+    box(-49,42,98,19,'#91333a');label(k?'MANHATTAN':'TRAM PLAZA',0,56,12,'white')
+   })
+   for(let i of [375,713,1011])at(i-1000*a,0,()=>{
+    for(let k of [-1,1]){line(k*6,7,k*33,300,'#314464',7);line(k*6,7,k*33,300,'#db9c7d',2)}
+    for(let j=1;j<11;j++){line(-6-j*3,j*30,9+j*3,j*30+30,'#3f516c',3);line(6+j*3,j*30,-9-j*3,j*30+30,'#334560',3)}
+    box(-28,12,57,9,'#2d4056');box(-28,12,57,3,'#faf3e6')
+   })
+   for(let j=0;j<3;j++)for(let i=-10;i<500;i+=8){
+    let u1=(i-x)/1276+a,u2=u1+8/1276
+    line(i,147-92*sin(PI*u1)+j*4,i+8,147-92*sin(PI*u2)+j*4,'#1b2b48',2)
+   }
+   at(x,y,()=>{
+    box(-16,-41,32,12,ink);for(let i of [-10,0,10])oval(i,-38,3,3,'#b4c8ce')
+    line(-12,-34,1,-10,ink,3);line(11,-34,-2,-10,ink,3)
+    g.rotate(.015*sin(tm*3))
+    box(-54,-11,110,66,'#321f36');box(-52,-9,106,58,'#b32837')
+    box(-50,-6,101,47,'#ee4540');box(-47,-3,94,34,'#1c344b')
+    box(-45,-1,90,29,'#668aa4')
+    for(let k of [-38,-30,25,33])line(k,-1,k-6,23,'#a2c2d0',3)
+    for(let k of [-24,21])box(k,-3,4,34,ink)
+    let step=min(1,u*19)
+    at(-64+64*step,30,()=>{g.scale(.6,.6);pose(step<1?2:0,2,step<1?step*3%1:0)})
+    box(-53,30,107,13,'#c93234');box(-55,-12,110,4,'#fcf8ec');box(-52,29,104,2,'#f9ce87')
+    label('ROOSEVELT',0,41,10,'#fffcea');for(let k of [-46,39])box(k,34,7,4,gold)
+   })
+   for(let i=0;i<97;i++)box(((i*43-tm*21)%490+490)%490,(i*71+tm*33)%300,1+i%2,1+i%2,'#ffffffaa')
+  }finally{g=prev}
+  raf=requestAnimationFrame(paint)
+ }
+ paint(tick)
+}
+function winterSave(){try{localStorage.setItem(winterKey,JSON.stringify({x:p.x,y:p.y,lights:nyLit,goal:nyTarget,pals:palStep,palTrack,tramPhoto:riShot,tramFinds:riFinds}))}catch{unsaved=true}}
 function snowFree(x,y){return x>=0&&y>=0&&x<440&&y<3230&&nyMask[round(x)+440*round(y)]===1}
 function iceSetup(){
 if(nyGround)return
@@ -3103,6 +3911,7 @@ drawShape(z,ny.land,'#fff','#000',2)
 drawShape(a,ny.land,'#e5f1fc','#173e5b',7);drawShape(a,ny.land,'#e1edfb','#8bafc8',4);drawShape(a,ny.land,'#deebf9','#ffffff',2)
 a.save();a.clip()
 for(let q of ny.parks)drawShape(a,q,'#c7e3ef','#afcfdf',.8)
+for(let q of ny.parks)drawShape(a,q,null,'#fbfeff',2)
 for(let i=0;i<11000;i++){a.fillStyle=i%3?'#ffffff73':'#8cb7d133';a.fillRect(97+rnd()*280,35+rnd()*3150,1+rnd()*5,1.3)}
 for(let [q,w] of ny.roads)drawShape(a,q,null,w>4?'#f8fcff':'#fffefa',w+2,false)
 for(let [q,w] of ny.roads){
@@ -3133,7 +3942,7 @@ let best=1e5,a=o.x,b=o.y
 for(let x=a-28;x<=a+28;x++)for(let y=b-28;y<=b+28;y++)if(nyNav[x+440*y]&&hypot(x-a,y-b)<best){best=hypot(x-a,y-b);o.x=x;o.y=y}
 }
 nyPos={x:lights[8].x,y:lights[8].y}
-try{let v=JSON.parse(localStorage.getItem(winterKey));if(v&&snowFree(v.x,v.y)){nyPos={x:v.x,y:v.y};nyLit=[...new Set(v.lights.filter(i=>Number.isInteger(i)&&lights[i]))];nyTarget=lights[v.goal]?v.goal:-1;palStep=[0,1,2,3,4].includes(v.pals)?v.pals:0;palTrack=!!v.palTrack&&palStep<4}}catch{}
+try{let v=JSON.parse(localStorage.getItem(winterKey));if(v&&snowFree(v.x,v.y)){riShot=getRIPhoto();riFinds=v.tramFinds&3;nyPos={x:v.x,y:v.y};nyLit=[...new Set(v.lights.filter(i=>Number.isInteger(i)&&lights[i]))];nyTarget=lights[v.goal]?v.goal:-1;palStep=[0,1,2,3,4].includes(v.pals)?v.pals:0;palTrack=!!v.palTrack&&palStep<4}}catch{}
 for(let i=0;i<12;i++)nyTrees.push(winterTree(i))
 function put(x,y,type,n=0){nyProps.push({x,y,type,n,X:IX(x,y),Y:IY(x,y)})}
 function plant(x,y,n){if(!(y>2870&&y<2955&&x>211&&x<273)&&snowFree(x,y)&&!lights.some(o=>hypot(o.x-x,o.y-y)<9))put(x,y,'tree',n)}
@@ -3172,6 +3981,16 @@ let pal=palAct();if(pal)return palDo(pal)
 let o=closeLight()
 if(!o){jump=.48;tone(480,.08);return}
 let fresh=!nyLit.includes(o.id)
+if(o.id===8&&!fresh)return rideRI()
+if(o.act==='Fetch'){
+ let start=floor(t)%8
+ for(let j=0;j<8;j++){
+  let a=(start+j)*PI/4,dx=cos(a),dy=sin(a)
+  if(Array.from({length:20},(_,i)=>snowFree(p.x+i*dx,p.y+i*dy)).every(Boolean)){
+   riFetch={x:p.x+19*dx,y:p.y+19*dy,origin:{...p},start:t};break
+  }
+ }
+}
 if(fresh)nyLit.push(o.id)
 nyMark=o.id;nyWhen=t;sniff=0;if(nyTarget===o.id)nyTarget=-1
 if(o.act==='Dig'||o.act==='Build')dig=.58
@@ -3179,15 +3998,21 @@ if(o.act==='Fetch')jump=.48
 chime()
 if(o.act==='Ring'||o.act==='Wave')tone(o.id===4?118:482,.85)
 say(['A beam sweeps the East River','A new snow friend!','A mitten under the snow','Catch the snowball!','A tug sounds its horn','The chapel bell rings','A pine cone!','A snow dog for Riverwalk','The tram bell rings','The plaza lights up','Catch the snowball!','Snow in the empty windows','The last stones face Manhattan'][o.id])
-winterSave();if(fresh&&nyLit.length===lights.length)menu('lit')
+winterSave();if(fresh&&nyLit.length===lights.length){riGlow=t;menu('lit')}
 }
 function iceUpdate(dt){
-jump=max(0,jump-dt);dig=max(0,dig-dt);sniff=max(0,sniff-dt);move(dt);prints=prints.filter(o=>t-o.time<7)
+jump=max(0,jump-dt);dig=max(0,dig-dt);sniff=max(0,sniff-dt);move(dt);prints=prints.filter(o=>t-o.time<65)
+if(riFetch){
+ if(t-riFetch.start>30)riFetch=null
+ else if(t-riFetch.start>.8&&dist(riFetch)<4){
+ riFetch=null;chime();say('Snowball caught! Fetch again by the lamp.')
+ }
+}
 let o=closeLight()
 if(o&&o.id===nyTarget&&nyLit.includes(o.id)){nyTarget=-1;guideOn=false;sniff=0;say(o.name+' reached');winterSave()}
 if(o&&sniff&&!palTrack&&o===iceEnd()){sniff=0;guideOn=false}
 if(sniff&&(!nyRoute.length||dist(iceEnd(),{x:nyRoute.at(-1)[0],y:nyRoute.at(-1)[1]})>1||hypot(p.x-nyRoute[0][0],p.y-nyRoute[0][1])>5))icePath()
-$('act').textContent=palAct()||(o?o.act:'Hop')
+$('act').textContent=palAct()||(o?.id===8&&nyLit.includes(8)?'Ride':o?o.act:'Hop')
 }
 function winterTree(n){
 let old=g,s=newCan(84,98);g=s.getContext('2d');g.translate(42,91)
@@ -3214,7 +4039,11 @@ function nyProp(o){
 let n=o.n,k=o.type
 if(k==='tree'){g.drawImage(nyTrees[n],-33,-71,66,76);return}
 if(k==='post'){box(-1,-6,3,7,'#3f596b');box(-2,-7,4,2,'#fff');return}
-if(k==='lamp'){box(-2,-34,4,35,ink);oval(0,-36,12,12,'#ffc45029');box(-4,-41,9,11,ink);box(-3,-40,6,9,'#ffde87');box(-6,-43,12,3,'#fff');return}
+if(k==='lamp'){
+ oval(1,-36,23,23,'#fff39c20')
+ oval(2,0,16,6,'#ffdf9260')
+ box(-4,-6,9,7,'#3b5071');box(-6,-2,13,3,'white')
+ box(-2,-34,4,35,ink);oval(0,-36,12,12,'#ffc45029');box(-4,-41,9,11,ink);box(-3,-40,6,9,'#ffde87');box(-6,-43,12,3,'#fff');return}
 if(k==='bench'){g.transform(1,.21,0,1,0,0);box(-10,-9,2,9,ink);box(8,-9,2,9,ink);box(-12,-11,24,5,'#844437');box(-12,-4,24,3,'#984637');box(-12,-12,24,2,'white');return}
 if(k==='light'){
 let a=sin(t*.72)*1.5
@@ -3433,7 +4262,7 @@ if(j%320===0){box(j-3,-a-6,9,a+10,steel);box(j,-a-10,4,5,gold)}
 function winterLantern(o){
 let on=nyLit.includes(o.id),u=nyMark===o.id?t-nyWhen:100
 if(on&&o.act==='Build'){for(let [x,y,r] of [[-19,-8,10],[-19,-21,7],[-19,-32,6]]){oval(x,y,r+1,r+1,'#7999b4');oval(x,y,r,r,'#fff')}box(-25,-27,13,3,red);box(-23,-34,2,2,ink);box(-18,-34,2,2,ink);box(-17,-31,6,2,'#ee853f');box(-26,-39,14,3,ink);box(-23,-45,8,7,ink)}
-if(u<2&&o.act==='Fetch')oval(-49*sin(u*1.57),-9-24*abs(sin(u*4.7)),6,6,'#c94737')
+
 if(u<2&&(o.act==='Ring'||o.act==='Wave'||o.act==='Chime'))for(let j=0;j<3;j++){g.beginPath();g.arc(0,-19,8+(j*9+u*18)%27,-1.15,1.15);g.strokeStyle='#d5811c';g.lineWidth=2;g.stroke()}
 if(u<2&&o.act==='Dig')box(9,-9-20*sin(u*1.57),8,10,o.id===2?red:wood)
 if(on){oval(0,-17,21,21,'#ffd76836');oval(0,-17,13,13,'#ffbd5266')}
@@ -3457,9 +4286,19 @@ let wy=floor((p.y-y+405)/810)*810+y,wx=side<0?61:409
 if(abs(wy-p.y)<300)at(IX(wx,wy),IY(wx,wy),()=>{
 eastFerry(side)
 })}
-for(let o of prints)at(o.x,o.y,()=>{g.rotate(o.a);g.globalAlpha=.78*min(1,(7-t+o.time)/2);oval(0,0,1.6,1,'#687f9b');for(let x of [-2,0,2])box(x,2,1,1,'#546a87')})
+for(let o of prints)at(o.x,o.y,()=>{g.rotate(o.a);g.globalAlpha=.78*min(1,(65-t+o.time)/5);oval(0,0,1.6,1,'#687f9b');for(let x of [-2,0,2])box(x,2,1,1,'#546a87')})
 for(let b of nyWalls)if(b.right>cx-m/z-10&&b.left<cx+m/z+10&&b.bottom>cy-250&&b.top<cy+230+b.height)layers.push({y:b.bottom,paint:()=>architecture(b)})
 for(let o of nyProps)if(abs(o.X-cx)<m/z+(o.type==='tram'?440:90)&&abs(o.Y-cy)<400)layers.push({y:['house','ruin','chapel','stone','light'].includes(o.type)&&abs(o.Y-cy)<30?min(cy,o.Y):o.Y+(o.type==='octagon'?130:o.type==='tram'?270:0),paint:()=>at(o.X,o.Y,()=>nyProp(o))})
+if(riFetch){
+ let b=riFetch,a=min(1,(t-b.start)*1.25),x=b.origin.x*(1-a)+b.x*a,y=b.origin.y*(1-a)+b.y*a
+ layers.push({y:cy+200,paint:()=>at(IX(x,y),IY(x,y),()=>{
+  oval(0,0,9,3,'#33496380')
+  at(0,-6-25*abs(sin(a*PI*2))*(1-a),()=>{
+   oval(0,0,6,6,'#42698e');oval(0,0,5,5,'#adc6e7');oval(-1,-1,4,4,'white')
+   poly('#bb4848',-5,-15,5,-15,0,-9)
+  })
+ })})
+}
 if(abs(p.y-2188)<470)queensboro(layers)
 if(abs(p.y-1140)<300)winterBridge(layers,1140,308,680,38)
 
@@ -3473,6 +4312,18 @@ at(anchorX,anchorY,()=>{g.scale(.52*z,.52*z);g.imageSmoothingEnabled=true;dog()}
 for(let i=0;i<W*(quality?.45:.19);i++){let size=i%7===0?3:i%3===0?2:1,x=((i*123.7+t*(6+size*3)+sin(i+t)*6-cx*.25)%(W+15)+W+15)%(W+15),y=((i*61+t*(19+size*11)-cy*.25)%360+360)%360;box(x,y,size,size,size===3?'#ffffffb5':'#ffffffdf')}
 if(mode==='map')return winterAtlas()
 if(mode==='hero')return gallery()
+if(nyLit.length===13&&(mode==='lit'||t-riGlow<14)){
+ let v=t-riGlow
+ box(0,0,W,H,'#15133e55')
+ for(let j=0;j<13;j++){
+  let x=W*(.06+j*.88/12),y=H-((j*91+v*22)%410),k=.75+.2*sin(t*2+j)
+  at(x,y,()=>{
+   g.globalAlpha=k;oval(0,0,20,20,'#ffc94728');oval(0,0,11,11,'#ffd16450')
+   box(-4,-6,9,13,'#ed9742');box(-2,-4,5,9,'#fffaac');box(-4,6,9,2,ink)
+   for(let i=0;i<5;i++)box(9*sin(j+t+i),10+(v*13+i*5)%25,2,2,gold)
+  })
+ }
+}
 if(mode==='winter'||mode==='lit'){
 let w=min(344,W-14),win=mode==='lit'
 panel(m-w/2,36,w,290)
@@ -3480,12 +4331,16 @@ label('N E W   Y O R K    /    III',m,63,11,gold)
 label(win?'The island glows':'Roosevelt Island',m,93,min(24,w/11))
 at(m-30,175,()=>{g.scale(.58,.58);nyProp({type:'light'})})
 at(m+25,174,()=>pose(-2,2,t%1))
-let words=win?['All 13 lanterns are lit.','The whole island is yours to roam.','Choose a place in Trails to revisit.']:['Find 13 lanterns in the snow.','Trails picks a stop. Sniff shows the way.','Use Space or the action by each lamp.']
+if(win)for(let j=0;j<13;j++){
+ let x=m+sin(j*PI/6.5)*min(93,w*.41),y=150+cos(j*PI/6.5)*33
+ oval(x,y,8,8,'#ffc66540');box(x-3,y-4,7,9,'#ffb036');box(x-1,y-3,3,7,'#fff5b4')
+}
+let words=win?['All 13 lanterns are lit.','The whole island is yours to roam.','Choose a place in Explore to revisit.']:['Find 13 lanterns in the snow.','Explore picks a stop. Sniff shows the way.','Use Space or the action by each lamp.']
 words.forEach((v,i)=>label(v,m,201+17*i,min(11,(w-20)/(.62*v.length))))
 box(m-82,260,164,32,gold);label(win?'Keep exploring':'Start at the tram',m,281,13,ink)
 label('© OpenStreetMap contributors · ODbL',m,312,min(10,w/24),'#bcdae9');return}
 panel(8,9,104,24);label('III  '+nyLit.length+' / 13',60,25,11,gold)
-let o=closeLight(),pal=palAct(),v=t<until?msg:pal?(matchMedia('(pointer:coarse)').matches?'Tap ':'Space / ')+pal:o?o.name+' · '+(matchMedia('(pointer:coarse)').matches?'':'Space / ')+o.act:sniff?goal.name:''
+let o=closeLight(),pal=palAct(),v=t<until?msg:pal?(matchMedia('(pointer:coarse)').matches?'Tap ':'Space / ')+pal:o?o.name+' · '+(matchMedia('(pointer:coarse)').matches?'':'Space / ')+(o.id===8&&nyLit.includes(8)?'Ride':o.act):sniff?goal.name:''
 if(v){let w=min(W-14,v.length*6.4+19);panel(m-w/2,43,w,23);label(v,m,59,min(10,(w-9)/(.61*v.length)))}
 let caption=nyLit.length===13&&!pinned()?'All lanterns lit':goal.name+' · '+round(dist(goal))+' m'
 let w=min(W-16,caption.length*6.3+18)
@@ -4633,7 +5488,7 @@ function start(reset=false){
  if(!reset)save()
  ciOn=true;bridgeScale=2;resize();$('hopDog').hidden=true;$('act').hidden=false;$('act').textContent='Zoom'
  a={...initial(),...(reset?{}:read()),speed:0,dir:2,q:0};paws=[];flight=[];aim=-1;path=[];trailUntil=burst=-10;zoom=1
- Fair.init(a);pack();menu('');if(reset)store();note(a.step<3?'Find Dino • Sniff for a trail':'Dino is safe • Free walk')
+ Fair.init(a);pack();menu('');if(reset)store();note(a.step<3?'Find '+Fair.friend+' • Sniff for a trail':'Pack reunited • Free walk')
 }
 function leave(){store();ciOn=false;bridgeScale=bridgeOn?2:1;resize();$('act').hidden=bridgeOn;$('hopDog').hidden=!bridgeOn}
 let grid
@@ -4678,17 +5533,17 @@ function act(v){
  for(let b of list)if(distance(b)<(leadDog()===0?8.5:6.6)){flight.push({...b,start:t});hit++;a.bits|=1<<b.id}
  if(hit){
  if(a.bits===15){
- let step=a.step++;a.bits=0;chime();flight.push({...places[step],start:t,dino:true})
+ let step=a.step++;a.bits=0;chime();flight.push({...places[step],start:t,dino:true,id:Fair.data.rescue})
  aim=-1;path=[];if(a.step<3)track(a.step)
- note(['Dino ran to Nathan’s!','Lunch saved • Pier next!','Dino is safe! ♥'][step])
+ note([Fair.friend+' ran to Nathan’s!','Lunch saved • Pier next!',Fair.friend+' is safe! ♥'][step])
  }else note(pests().length+' left • Move closer and bark')
  store()
- }else if(a.step<3&&!Fair.tracking)note('Closer to Dino • Sniff for a trail')
+ }else if(a.step<3&&!Fair.tracking)note('Closer to '+Fair.friend+' • Sniff for a trail')
  }
  gesture=gesture==='sit'&&v==='sit'?'':v;gestureStart=t
 }
 function tick(dt){
- neighbors(dt);Fair.tick(a,dt)
+ neighbors(dt)
  let u=joy[0]+(+!!(keys.KeyD||keys.ArrowRight))-(+!!(keys.KeyA||keys.ArrowLeft)),v=joy[1]+(+!!(keys.KeyS||keys.ArrowDown))-(+!!(keys.KeyW||keys.ArrowUp)),r=hypot(u,v)
  let d=throttle(min(1,r)),speed=d*(hypot(...joy)>.08||keys.ShiftLeft||keys.ShiftRight?11.2:keys.KeyC?1.1:3.2)
  let sand=a.y>206&&a.y<328&&abs(a.x-220)>8
@@ -4701,6 +5556,7 @@ function tick(dt){
  if(free(a.x+dx*l,a.y))a.x+=dx*l
  if(free(a.x,a.y+dy*l))a.y+=dy*l
  let travel=distance(old);a.moving=travel>.0001;a.q+=travel/[4.1,3.8,4.6,5.6][leadDog()]
+ Fair.tick(a,dt,old)
  if(a.moving&&a.y>206&&abs(a.x-220)>8&&(!paws.length||distance(paws.at(-1))>.95)){
  paws.push({x:a.x,y:a.y,start:t,angle:-theta});if(paws.length>54)paws.shift()
  }
@@ -4720,13 +5576,7 @@ function rat(b){
  oval(0,-7,11,7,'#393241');oval(-1,-9,9,4,'#736779');oval(8,-7,6,5,'#524759')
  oval(6,-12,3,3,'#412f40');oval(6,-12,2,2,'#e28d83');box(10,-9,2,2,'#fffada');box(14,-6,3,2,'#df8782')
 }
-function dino(frame,h=53){
- if(!ciArt.naturalWidth)return
- let col=frame%4,row=floor(frame/4),sy=[0,382,675][row],sh=[379,287,411][row]
- let z=h/340
- g.save();g.imageSmoothingEnabled=true
- g.drawImage(ciArt,col*240,sy*960/1448,240,sh*960/1448,-181*z,-[362,269,375][row]*z,362*z,sh*z);g.restore()
-}
+function dino(frame,h=53){drawCanine(g,3,0,'sit',.5,h)}
 const scales=[.29,.74,1.08]
 function cycle(){zoom=(zoom+1)%3;note(['Wide view','Street view','Close up'][zoom])}
 function render(){
@@ -4734,7 +5584,7 @@ function render(){
  if(mode==='map')return atlas()
  let z=scales[zoom],mx=W*.5,my=H*(zoom===0?.73:.59),cx=X(a.x,a.y),cy=Y(a.x,a.y),b=ceilCI((W/40+23)/z)+4
  function ceilCI(x){return Math.ceil(x)}
- g.save();g.translate(mx,my);g.scale(z,z);g.translate(-round(cx),-round(cy))
+ g.save();g.translate(mx,my);g.scale(z,z);g.translate(-cx,-cy)
  ground(a.x-b,a.x+b,a.y-b,a.y+b)
  for(let f of paws)if(t-f.start<12)at(X(f.x,f.y),Y(f.x,f.y),()=>{g.rotate(f.angle);g.globalAlpha=.5*(1-(t-f.start)/12);oval(0,0,2,1,'#755436');box(-2,2,2,1,wood);box(1,2,2,1,wood)})
  let layers=[]
@@ -4759,29 +5609,29 @@ function render(){
  for(let b of pests())place(b,()=>{if(b.rat)rat(b);else{spanBird(b);if(a.step===1&&b.id===pests()[0]?.id){oval(12,-10,11,4,'#fbba54');box(4,-11,16,2,red);box(5,-11,10,1,cream)}}})
  const dog=places[min(2,a.step)]
  if(a.step<3)place(dog,()=>{
- oval(0,0,23,6,'#39243e55');dino(a.step===3?[9,10,11,9][floor(t*1.6)%4]:[0,8,2,8][floor(t*.9)%4])
- panel(-23,-77,46,16);label('Dino',0,-65,11,gold)
+ oval(0,0,23,6,'#39243e55');drawCanine(g,Fair.data.rescue,0,'idle',t/2.5,53)
+ panel(-23,-77,46,16);label(Fair.friend,0,-65,11,gold)
  })
  for(let i=0;i<path.length;i++)if(i%2===0)place(path[i],()=>{oval(0,0,5,3,'#4e4656');oval(0,0,4,2,'#ffec70')})
  place(a,()=>{
  let k=leadDog(),act=a.moving?(a.speed<1.6?1:a.speed<4?2:a.speed<7?3:a.speed<9?4:5):'idle',ph=a.moving?a.q:t/3
- if(gesture){act=gesture;ph=trickPhase(act,t-gestureStart)}
+ if(gesture&&(!a.moving||gesture==='bark')){act=gesture;ph=trickPhase(act,t-gestureStart)}
  oval(0,0,17,5,'#27263c5c');let height=k===3?56:canineHeight[k]*.62;pet123(g,k,0,0,height,a.dir,act,ph);g.save();Fair.dress(height);g.restore()
  if(a.y>333+4*sin(a.x/38)&&abs(a.x-220)>8)oval(0,-2,18,3,'#cffaff85')
  if(t-burst<.46){g.strokeStyle='#fff78b';g.lineWidth=3;g.beginPath();g.ellipse(0,-4,190*(t-burst),95*(t-burst),0,0,7);g.stroke()}
  })
- layers.sort((l,r)=>l.y-r.y);for(let o of layers)at(o.x,o.y,o.f)
+ layers.sort((l,r)=>l.y-r.y);for(let o of layers){g.save();g.translate(o.x,o.y);o.f();g.restore()}
  for(let f of flight){
  let q=(t-f.start)/1.6
  at(X(f.x,f.y)+(f.dino?(a.step===3?0:a.step===1?-1:1):f.flip)*q*165,Y(f.x,f.y)-q*(f.dino?26:f.rat?65:191),()=>{
- g.globalAlpha=min(1,(1-q)*4);if(f.dino){if(a.step===3)dino(11);else{if(a.step===2)g.scale(-1,1);dino(4+floor(13*t)%4,44)}}else if(f.rat)rat(f);else spanBird(f,true)
+ g.globalAlpha=min(1,(1-q)*4);if(f.dino){drawCanine(g,f.id,a.step===3?0:a.step===2?2:6,a.step===3?'sit':4,a.step===3?.48:q*4,50)}else if(f.rat)rat(f);else spanBird(f,true)
  })
  }
  g.restore()
- Fair.tint(a,z,mx,my);let text=a.step===3?(Fair.data.final?'♥ One last ride':'♥ Dino joined'):(a.step+1)+'/3  '+['Subway rats','Nathan’s gulls','Pier gulls'][a.step]
+ Fair.tint(a,z,mx,my);let text=a.step===3?(Fair.data.final?'♥ One last ride':'♥ Pack reunited'):(a.step+1)+'/3  '+['Subway rats','Nathan’s gulls','Pier gulls'][a.step]
  panel(8,9,128,22);label(text,72,24,11,gold)
  let near=distance(dog)<10&&a.step<3
- let info=t<until?notice:near?'Bark • '+pests().length+' left':aim>=0?places[aim].name+' · '+round(distance(places[aim]))+' m':a.step===3?'Free walk • Trails':('Sniff • '+dog.name)
+ let info=t<until?notice:near?'Bark • '+pests().length+' left':aim>=0?places[aim].name+' · '+round(distance(places[aim]))+' m':a.step===3?'Free walk • Explore':('Sniff • '+dog.name)
  if(!near&&t>=until&&aim<0){
  let q=places.slice(13).find(o=>distance(o)<8)
  if(q)info=q.name
@@ -4816,9 +5666,9 @@ function tap(x,y){
 }
 function book(row,head){
  head.textContent='Coney Island';row('Park • Rides & quests',()=>{menu('');Fair.page()},'R')
- lineText('DINO   '+a.step+' / 3','h3')
- lineText(a.step===3?'Dino is in the pack. Open Park for the sunset finale.':'Bark close to each rat or gull to scatter it. Sniff lays a gold trail to Dino.')
- if(a.step<3)row('Find Dino',()=>{menu('');sniffTrail()},places[a.step].name)
+ lineText('RESCUES   '+a.step+' / 3','h3')
+ lineText(a.step===3?'The pack is together. Open Park for the sunset finale.':'Bark close to each rat or gull to scatter it. Sniff lays a gold trail to '+Fair.friend+'.')
+ if(a.step<3)row('Find '+Fair.friend,()=>{menu('');sniffTrail()},places[a.step].name)
  row('Change view',()=>{menu('');cycle()},'Zoom')
  row('Hide trail',()=>{aim=-1;path=[];menu('')})
  lineText('Bark to call nearby dogs. Walk up to say hello. Look for a unicorn near the aquarium.')
@@ -4849,10 +5699,10 @@ function walkSummary(i){
 }
 let levelInfo
 function levels(){
-if(!levelInfo)levelInfo=[0,1,2].map(walkSummary).concat((spanRead()?.gone.length||0)+' / 25 birds away',CI.read().step+' / 3 Dino rescues')
+if(!levelInfo)levelInfo=[0,1,2].map(walkSummary).concat((spanRead()?.gone.length||0)+' / 25 birds away',CI.read().step+' / 3 rescues')
 let w=min(W-12,348),m=W/2
 panel(m-w/2,7,w,351)
-label('B A Y G L',m,36,23,gold);label('FIVE WALKS   /   1.23.0',m,55,10)
+label('B A Y G L',m,36,23,gold);label('FIVE WALKS   /   1.35.0',m,55,10)
 for(let i=0;i<5;i++){
  let y=77+i*56;box(m-w/2+11,y,w-22,52,['#285344','#285069','#33496b','#854942','#266560'][i])
  at(m-w/2+37,y+37,()=>{if(i===4)CI.dino(9,33);else if(i===3)spanBird({id:1,p:true},false)
@@ -5625,19 +6475,11 @@ function arcade123(g,w,h,s,dt){
 // Dog renderer shared by the rides, party and portrait buttons.
 function pet123(ctx,id,x,y,height,dir=0,pose='idle',phase=0){
  ctx.save();ctx.translate(x,y)
- if(id!==3)drawCanine(ctx,id,dir,pose==='walk'?2:pose==='run'?5:pose,phase,height)
- else if(ciArt.naturalWidth){
- dir=(dir+8)%8;let moving=typeof pose==='number'||['walk','run'].includes(pose),side=abs(dir)>0&&abs(dir)!==4
- let frame=moving?4+floor(phase*4)%4:pose==='sit'?(side?2:11):pose==='sniff'?10:side?1:pose==='bark'?9:8
- if(side&&((dir+8)%8)<4)ctx.scale(-1,1)
- let row=floor(frame/4),sy=[0,382,675][row],sh=[379,287,411][row],z=height/355
- ctx.translate(0,moving?0:height*.012*sin(phase*PI*2))
- ctx.drawImage(ciArt,frame%4*240,sy*960/1448,240,sh*960/1448,-181*z,-[362,269,375][row]*z,362*z,sh*z)
- }
+ drawCanine(ctx,id,dir,pose==='walk'?2:pose==='run'?5:pose,phase,height)
  ctx.restore()
 }
 const Fair=(()=>{
- const dialog=$('fun123'),names=[...spanNames,'Dino'],dockBar=document.createElement('div')
+ const dialog=$('fun123'),names=spanNames,dockBar=document.createElement('div')
  dockBar.id='dock123';document.querySelector('main').append(dockBar)
  function el(p,type,str='',cls=''){let e=document.createElement(type);e.className=cls;e.textContent=str;p.append(e);return e}
  function btn(p,str,fn,cls=''){let e=el(p,'button',str,cls);e.onclick=fn;return e}
@@ -5665,36 +6507,38 @@ const Fair=(()=>{
  const asInt=(v,n)=>Number.isInteger(v)&&v>=0&&v<=n?v:0
  function clean(v={}){
  v=v||{}
- return {lead:asInt(v.lead,3),tickets:asInt(v.tickets,999999),dino:v.dino===true,final:v.final===true,solo:!!v.solo,phase:asInt(v.phase,4),auto:v.auto!==false,wear:asInt(v.wear,10),bought:asInt(v.bought,7),plush:asInt(v.plush,15),
+ return {lead:asInt(v.lead,3),tickets:asInt(v.tickets,999999),rescue:v.rescue===0?0:3,dino:v.dino===true,final:v.final===true,solo:!!v.solo,phase:asInt(v.phase,4),auto:v.auto!==false,wear:asInt(v.wear,10),bought:asInt(v.bought,7),plush:asInt(v.plush,15),
  quest:qlist.map((q,i)=>asInt(v.quest?.[i],q[3].length)),best:games.map((_,i)=>asInt(v.best?.[i],999999)),plays:games.map((_,i)=>asInt(v.plays?.[i],999999)),
  album:Array.isArray(v.album)?v.album.filter(f=>typeof f==='string'&&f.length<175000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f)).slice(-8):[]}
  }
  function init(v){data=clean(v.park);if(!v.park)data.lead=journal.leader
- if(v.step===3)data.dino=true
- if(!data.dino&&data.lead===3)data.lead=0
+ data.dino=v.step===3
+ if(data.lead===data.rescue)data.rescue=data.lead===3?0:3
  clock=0;tracked=-1;trail=[];lastDog=-1}
- function team(){return [data.lead,...(data.solo?[]:[0,1,2,3].filter(i=>i!==data.lead&&(i!==3||data.dino)))]}
+ function team(){return [data.lead,...(data.solo?[]:[0,1,2,3].filter(i=>i!==data.lead&&(i!==data.rescue||data.dino)))]}
  function quick(){
  if(mode||dialog.open)return
  if(bridgeOn&&span){if(span.dogs.length<2)return spanMsg('Find a friend to swap')
  let ids=span.dogs.map(o=>o.k).sort();changeLead(ids[(ids.indexOf(leadDog())+1)%ids.length])}
- else if(ciOn)choose((data.lead+1)%(data.dino?4:3))
+ else if(ciOn)choose((data.lead+1)%4);else changeLead((leadDog()+1)%4)
  sync()
  }
- function choose(k){data.lead=k;CI.store();gesture='';CI.note(names[k]+' takes the lead')}
+ function choose(k){
+ if(!data.dino&&k===data.rescue)data.rescue=k===3?0:3
+ data.lead=k;CI.store();gesture='';CI.note(data.dino?names[k]+' takes the lead':names[k]+' • Rescue '+names[data.rescue])}
  function stop(i){let j=games[i][2];return typeof j==='number'?j:CI.places.findIndex(o=>o.name===j)}
  function dist(p){return hypot(CI.dog.x-p.x,CI.dog.y-p.y)}
  function nearest(){let winner=-1,r=9
  for(let i=0;i<7;i++){let d=dist(CI.places[stop(i)]);if(d<r){winner=i;r=d}}
  return winner}
  function sync(){
- let active=!mode&&!opening&&(ciOn||bridgeOn&&span)
- dockBar.style.display=active?'flex':'none';if(!active)return
+ let active=!mode&&!opening&&!riWindow.open&&(!bridgeOn||!!span)
+ if(dockBar.style.display!==(active?"flex":"none"))dockBar.style.display=active?'flex':'none';if(!active)return
  if(dialog.open)return;let k=ciOn?data.lead:leadDog()
- if(lastDog!==k){lastDog=k;let ctx=portrait.getContext('2d');ctx.clearRect(0,0,74,68);pet123(ctx,k,37,65,66,0,'sit',.2);swapText.textContent=names[k]+' ⇄'}
- park.hidden=!ciOn;entry.hidden=true
+ if(lastDog!==k){lastDog=ciArt.naturalWidth&&palArt.every(x=>x.naturalWidth)?k:-1;let ctx=portrait.getContext('2d');ctx.clearRect(0,0,74,68);pet123(ctx,k,37,65,66,0,'sit',.2);swapText.textContent='⇄';swap.setAttribute('aria-label',names[k]+', switch dog')}
+ park.hidden=!ciOn;if(!ciOn)entry.hidden=true
  if(ciOn){let i=nearest(),pt=target(),snap=tracked===6&&pt&&hypot(pt[0]-CI.dog.x,pt[1]-CI.dog.y)<7
- entry.hidden=i<0&&!snap;entry.textContent=snap?'Photo':i===6?'Arcade':i>=0?'Ride • '+games[i][1]:'Ride'}
+ if(entry.hidden!==(i<0&&!snap))entry.hidden=i<0&&!snap;let caption=snap?'Photo':i===6?'Arcade':i>=0?'Ride • '+games[i][1]:'Ride';if(entry.textContent!==caption)entry.textContent=caption}
  }
  function interact(){if(!ciOn||mode)return;if(entry.textContent==="Photo")return photo();let i=nearest();if(i===6)page('Arcade');else if(i>=0)board(i);else page('Rides')}
  function close(){run++;session=null;held={};dialog.close();keys={};joy=[0,0];c.focus({preventScroll:true});CI.store()}
@@ -5730,7 +6574,7 @@ const Fair=(()=>{
  team().forEach((id,j)=>pet123(ctx,id,(j+.5)*480/team().length,97,88,0,'sit',.27))
  el(p,'p',hint+' Use arrows or the stick, Space or the action button. C takes a photo. Esc leaves.')
  let bar=el(p,'div','','bar123')
- if(i===0){el(p,'p',data.dino&&!data.final?'Bring the whole pack at sunset for Dino’s finale.':'Fixed cabins stay level. Swinging cabins glide along the rails.')
+ if(i===0){el(p,'p',data.dino&&!data.final?'Bring the whole pack at sunset for the finale.':'Fixed cabins stay level. Swinging cabins glide along the rails.')
  btn(bar,'Fixed',()=>play(i,false),'sun');btn(bar,'Swinging',()=>play(i,true),'on')
  if(data.dino&&!data.final)btn(p,'Sunset finale • All four',()=>{data.phase=2;data.auto=false;data.solo=false;play(0,true)},'sun')
  }else btn(bar,'Start ›',()=>play(i,false),'sun')
@@ -5792,7 +6636,7 @@ const Fair=(()=>{
  if(finale)data.final=true
  CI.store();chime()
  let p=shell();head(p,finale?'One last ride':games[i][1])
- if(finale)el(p,'p','Four dogs, one cabin and the whole shore lit up below. Dino’s Day Out is complete. ♥')
+ if(finale)el(p,'p','Four dogs, one cabin and the whole shore lit up below. Your day out is complete. ♥')
  el(p,'h3','SCORE '+score+'   /   BEST '+data.best[i]+'   /   +'+reward+' TICKETS')
  if(s.noPhoto)el(p,'p','To save pictures, use the standalone game or open the hosted version.')
  let b=el(p,'div','','bar123');btn(b,'Again',()=>board(i),'sun');btn(b,'Park',()=>page(i>=6?'Arcade':'Rides'));btn(b,'Prizes',()=>page('Pack'))
@@ -5815,7 +6659,7 @@ const Fair=(()=>{
  el(p,'h3','LEAD DOG')
  el(p,'p','Baygl barks farther. Edie hits harder in bumper cars. Stella can catch rings a little earlier. Dino runs faster on foot.')
  let bar=el(p,'div','','bar123')
- names.forEach((v,k)=>{let b=btn(bar,v,()=>{choose(k);page(tab)},k===data.lead?'sun':'');if(k===3&&!data.dino){b.disabled=true;b.textContent='Dino 🔒'}})
+ names.forEach((v,k)=>{let b=btn(bar,v,()=>{choose(k);page(tab)},k===data.lead?'sun':'');})
  btn(p,data.solo?'Walking solo • Bring friends':'Full pack • Walk solo',()=>{data.solo=!data.solo;trail=[];page(tab)})
  el(p,'h3','LIGHT & SKY')
  bar=el(p,'div','','bar123')
@@ -5831,9 +6675,9 @@ const Fair=(()=>{
  }
  function quests(p){
  let step=CI.dog.step
- el(p,'h3','DINO’S DAY OUT')
- el(p,'p',step<3?['Bark at the rats by Stillwell Avenue.','Recover lunch from the gulls at Nathan’s.','Clear the gulls at the end of the pier.'][step]:data.final?'Sunset ride complete ♥':'Dino joined the pack. Take all four dogs up the Wonder Wheel at sunset.')
- if(!data.final)btn(p,step<3?'Trail to Dino':'Sunset ride',()=>{tracked=-1;if(step<3)go(step,false);else{go(6,true);board(0)}},'sun')
+ el(p,'h3',step<3?'RESCUE '+names[data.rescue].toUpperCase():'ONE LAST RIDE')
+ el(p,'p',step<3?['Bark at the rats by Stillwell Avenue.','Recover lunch from the gulls at Nathan’s.','Clear the gulls at the end of the pier.'][step]:data.final?'Sunset ride complete ♥':'The pack is together. Take all four dogs up the Wonder Wheel at sunset.')
+ if(!data.final)btn(p,step<3?'Trail to '+names[data.rescue]:'Sunset ride',()=>{tracked=-1;if(step<3)go(step,false);else{go(6,true);board(0)}},'sun')
  qlist.forEach(([name,how,item,points],j)=>{
  let b=el(p,'div','','card123'),n=data.quest[j]
  el(b,'strong',name+'  '+n+'/'+points.length)
@@ -5853,13 +6697,84 @@ const Fair=(()=>{
  else guide()
  CI.store();return true
  }
- function tick(a,dt){
+ // Record the collision-resolved route in metres. Only discard straight,
+ // redundant samples. Followers interpolate along each segment, even on bends.
+ const spacing124=4.8, stride124=[4.1,3.8,4.6,5.6]
+ let pack124=[]
+ function reset124(a){
+   trail=[];pack124=[]
+   // Give a newly arrived group a walkable approach, preferring behind the lead.
+   let best=[],dir=a.dir
+   for(let delta of [0,1,-1,2,-2,3,-3,4]){
+     let r=(a.dir+delta)*PI/4,x=2*cos(r)+sin(r),y=2*cos(r)-sin(r),n=hypot(x,y),pts=[]
+     for(let i=1;i<=120;i++){
+       let d=i*.12,b={x:a.x-d*x/n,y:a.y-d*y/n,s:-d}
+       if(!CI.free(b.x,b.y))break
+       pts.push(b)
+     }
+     if(pts.length>best.length){best=pts;dir=(a.dir+delta+8)%8}
+     if(best.length===120)break
+   }
+   trail=best.reverse();trail.push({x:a.x,y:a.y,s:0})
+   for(let j=0;j<3;j++){
+     let s=max(trail[0].s,-spacing124*(j+1))
+     pack124.push({...point124(s),s,dir,q:.31*j,speed:0})
+   }
+ }
+ function point124(s){
+   let lo=0,hi=trail.length-1
+   while(hi-lo>1){let i=(lo+hi)>>1;if(trail[i].s<=s)lo=i;else hi=i}
+   let p=trail[lo],v=trail[hi],f=hi===lo?0:max(0,min(1,(s-p.s)/(v.s-p.s)))
+   let x=p.x+(v.x-p.x)*f,y=p.y+(v.y-p.y)*f
+   // The leader resolves X before Y. Reproduce that route at a clipped corner.
+   if(!CI.free(x,y)){
+     let dx=v.x-p.x,dy=v.y-p.y,d=f*(abs(dx)+abs(dy))
+     x=p.x+Math.sign(dx)*min(d,abs(dx));y=p.y+Math.sign(dy)*max(0,d-abs(dx))
+     if(!CI.free(x,y))return {x:p.x,y:p.y}
+   }
+   return {x,y}
+ }
+ function advance124(a,dt,old){
+   let p=trail.at(-1)
+   if(!p||hypot(p.x-old.x,p.y-old.y)>.00001){reset124(old);p=trail.at(-1)}
+   let dx=a.x-p.x,dy=a.y-p.y,d=hypot(dx,dy)
+   if(d>.6){reset124(a);return}
+   if(d>1e-9){
+     let prev=trail.at(-2)
+     if(prev&&prev.s>=0&&p.s-prev.s<.26){
+       let u=p.x-prev.x,v=p.y-prev.y
+       if(u*dx+v*dy>0&&abs(u*dy-v*dx)<1e-7*d*(p.s-prev.s))trail.pop()
+     }
+     // Split a substep if the diagonal chord touches a wall even though both
+     // axis-aligned moves were accepted. Preserve the length of the detour.
+     if(dx&&dy&&min(a.y,p.y)<=206&&CI.walls.some(o=>{
+       let a1=(o.x-o.w/2-.7-p.x)/dx,a2=(o.x+o.w/2+.7-p.x)/dx
+       let b1=(o.y-o.h/2-.7-p.y)/dy,b2=(o.y+o.h/2+.7-p.y)/dy
+       return max(0,min(a1,a2),min(b1,b2))<min(1,max(a1,a2),max(b1,b2))
+     })){
+       if(trail.at(-1)!==p)trail.push(p)
+       trail.push({x:a.x,y:p.y,s:p.s+abs(dx)})
+       d=abs(dx)+abs(dy)
+     }
+     trail.push({x:a.x,y:a.y,s:p.s+d})
+   }
+   let end=trail.at(-1).s
+   while(trail.length>2&&trail[1].s<end-19)trail.shift()
+   let ids=team()
+   pack124.forEach((b,j)=>{
+     let id=ids[j+1]??j,goal=end-spacing124*(j+1)
+     // Ease only the travelled distance. Blending screen positions cuts corners.
+     let gap=max(0,goal-b.s),ds=gap<.0005?gap:gap*(1-Math.exp(-dt/(.058+j*.014)))
+     let pos=point124(b.s+ds),x=pos.x-b.x,y=pos.y-b.y,moved=hypot(x,y)
+     if(moved>1e-6)b.dir=round(atan2(2*(x-y),x+y)*4/PI)
+     b.s+=ds;b.x=pos.x;b.y=pos.y
+     b.speed=dt>0?moved/dt:0;b.q=(b.q+moved/stride124[id])%1
+   })
+ }
+ function tick(a,dt,old=a){
  if(data.auto&&(clock+=dt)>90){clock=0;data.phase=(data.phase+1)%5;CI.note(phases[data.phase])}
- if(a.step===3&&!data.dino){data.dino=true;data.solo=false;CI.note('Dino joined! Q to swap');CI.store()}
- let q=trail[0]
- if(!q||hypot(a.x-q.x,a.y-q.y)>3)trail=[]
- if(!trail.length||hypot(a.x-q.x,a.y-q.y)>=.24)trail.unshift({x:a.x,y:a.y,dir:a.dir,q:a.q})
- if(trail.length>70)trail.length=70
+ if(a.step===3&&!data.dino){data.dino=true;data.solo=false;CI.note('Pack reunited! Q to swap');CI.store()}
+ advance124(a,dt,old)
  }
  function paint(place,a){
  let pt=target()
@@ -5883,12 +6798,27 @@ const Fair=(()=>{
  for(let j=-46;j<=46;j+=8)oval(j,-61,2,2,gold)
  label('ARCADE',0,-44,16,cream)
  },125)
+ let head=trail.at(-1)
+ if(!head||hypot(head.x-a.x,head.y-a.y)>.00001)reset124(a)
  team().slice(1).forEach((id,j)=>{
- let b=trail[(j+1)*14]
- if(!b||hypot(a.x-b.x,a.y-b.y)<1.9)return
- place(b,()=>{oval(0,0,16,4,'#102e3955');pet123(g,id,0,0,id===3?53:canineHeight[id]*.57,b.dir,a.moving?'walk':'idle',a.moving?b.q:t/3)})
+   let b=pack124[j],v=b.speed
+   let pose=b.band||1
+   while(pose<5&&v>[0,1.7,4.2,7.25,9.25][pose])pose++
+   while(pose>1&&v<[0,0,1.45,3.8,6.75,8.75][pose])pose--
+   b.band=pose
+   let age=t-gestureStart-.085*(j+1)
+   if(v<.035)pose='idle'
+   if(gesture==='bark'&&age>=0&&age<.38)pose='bark'
+   place(b,()=>{
+     oval(0,0,16,4,'#102e3955')
+     pet123(g,id,0,0,id===3?53:canineHeight[id]*.57,b.dir,pose,pose==='idle'?t/3+.31*j:pose==='bark'?age/.38:b.q)
+   })
  })
- if(data.wear===9)trail.forEach((v,i)=>{if(i%2===0)place(v,()=>oval(0,0,3,2,['#ff4767',gold,'#49e99b','#45dafa','#9a69ff'][i%5]))})
+ if(data.wear===9){
+   let end=trail.at(-1).s
+   for(let i=floor(end*2);i>=0&&i>end*2-34;i--)
+     place(point124(i*.5),()=>oval(0,0,3,2,['#ff4767',gold,'#49e99b','#45dafa','#9a69ff'][i%5]))
+ }
  }
  function dress(h){
  let k=data.wear;if(!k||k===9)return
@@ -5933,7 +6863,7 @@ const Fair=(()=>{
  }
  g.restore()
  }
- return {get data(){return data},get session(){return session},get open(){return dialog.open},init,clean,quick,sync,interact,page,play,photo,close,choose,team,tick,paint,dress,tint,event,guide,get tracking(){return tracked>=0},stop}
+ return {get friend(){return spanNames[data.rescue]},get data(){return data},get session(){return session},get open(){return dialog.open},init,clean,quick,sync,interact,page,play,photo,close,choose,team,tick,paint,dress,tint,event,guide,get tracking(){return tracked>=0},stop}
 })()
 
 let restoring=false
@@ -5996,7 +6926,7 @@ menu('levels')
 addEventListener('pagehide',save)
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();music.pause();keys={};joy=[0,0]}else if(musicOn)music.play().catch(()=>{})})
 setInterval(()=>{if((bridgeOn||!jump)&&!mode)save()},4000);let last=0
-function frame(ms){requestAnimationFrame(frame);Fair.sync();if(Fair.open||drawer.open||opening||(mode==='map'&&mapDrawn)){last=ms;return}if(document.hidden||((!quality||dock)&&ms-last<30))return;let dt=min(.09,(ms-last)/1000);last=ms;t+=dt;if(!mode){let n=Math.ceil(dt/.025);for(let i=0;i<n;i++)update(dt/n)}draw();if(!mode){atmosphere(dt);airDraw();if(!ciOn)compass()}mapDrawn=mode==='map'}
+function frame(ms){requestAnimationFrame(frame);Fair.sync();if(riWindow.open||Fair.open||drawer.open||opening||(mode==='map'&&mapDrawn)){last=ms;return}if(document.hidden||((!quality||(dock&&!bridgeOn))&&ms-last<30))return;let dt=min(.09,(ms-last)/1000);last=ms;t+=dt;if(!mode){let n=Math.ceil(dt/.025);for(let i=0;i<n;i++)update(dt/n)}draw();if(!mode){atmosphere(dt);airDraw();if(!ciOn)compass()}mapDrawn=mode==='map'}
 requestAnimationFrame(frame)
 let appReg,installPrompt,refreshGame=false,offlineState='Preparing offline play…',updateAvailable=false
 function appState(s){
@@ -6023,7 +6953,7 @@ async function checkGame(){
  }catch{appState('Update check unavailable. Try again online.')}
 }
 function appPanel(row){
- lineText('BAYGL   /   1.23.0','h3')
+ lineText('BAYGL   /   1.35.0','h3')
  let note=document.createElement('p');note.id='appStatus';note.textContent=offlineState;note.setAttribute('role','status');listBody.append(note)
  row(updateAvailable?'Save and update':'Check for updates',checkGame).id='checkGame'
  if(!matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches&&!navigator.standalone){
