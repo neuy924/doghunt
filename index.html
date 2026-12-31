@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Baygl • Five Walks</title>
-<meta name="baygl-build" content="1.16.0">
+<meta name="baygl-build" content="1.17.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Baygl">
@@ -875,7 +875,7 @@ at(m,176,()=>{oval(0,0,25,7,'#10232b');if(sprites.length)terrier(0,0,false,false
 let lines=mode==='win'?['The old tower calls across the park.',seen.size+' landmarks  ·  '+count(treats)+' biscuits','Keep exploring for secrets.']:['Find the three buried bells.','Sniff to follow a scent. Dig at a glint.','Open Trails to choose a destination.']
 lines.forEach((s,i)=>label(s,m,200+17*i,min(11,(w-14)/(s.length*.62)),cream))
 box(m-82,251,164,29,gold);label(mode==='win'?'Keep exploring':seen.size?'Continue walk':'Start walk',m,270,14,ink)
-label('TAP  /  SPACE     •     v1.16.0',m,300,9,gold)}
+label('TAP  /  SPACE     •     v1.17.0',m,300,9,gold)}
 let mapCache
 function atlas(){
 let w=min(W-10,440),m=W/2,s=min(1.59,(w-14)/256),y=45+101-64*s
@@ -3778,6 +3778,93 @@ function ciRide(kind){
  ring=(r,y,h,c,d)=>{b(-r,y,r*2,h,d);o(0,y+h,r,d,r*.43);o(0,y,r,c,r*.43)},
  pennant=(x,y)=>{l([x,y],[x,y-32],ink,2);path([[x,y-32],[x+24,y-31+S(t*4+x)*3],[x,y-20]],red);o(x,y-33,2,gold)}
  g.lineJoin='round'
+ if(typeof kind==='object'){
+ const {i,w,h,name,type:k}=kind,T=t*(1+i%4*.09)+i*3,U=w*5,V=h*5,
+ palette=[red,blue,mint,'#9045ad','#ed6731','#00a6c1'],c=palette[i%6],d=palette[(i+2)%6],R=Math.min(U,V)*.97
+ const bar=(p,q,z=5,col=c)=>{l(p,q,ink,z+2);l(p,q,col,z);l(p,q,iv,1)}
+ const cart=(x,y,j,s=1)=>at(x,y,0,()=>{
+ g.scale(s,s);let col=palette[j%6]
+ o(0,0,13,ink,7);o(0,-3,13,col,7);o(0,-6,10,iv,5);o(0,-7,8,nav,4);b(-10,-2,20,2,gold);o(-9,-2,2,iv)
+ if(k==='jets'){path([[-21,-7],[0,-4],[21,-16],[12,-3],[0,0]],gold);b(-11,-15,4,10,col)}
+ if(k==='cups'){g.strokeStyle=iv;g.lineWidth=2;g.beginPath();g.arc(12,-5,5,0,P);g.stroke()}
+ if(k==='cars'||k==='kart'){for(let x of [-7,6])o(x,1,3,ink);b(-7,-12,12,5,col);b(1,-11,4,3,iv)}
+ })
+ slab(3,5,U*2,V*2,3,sh,sh,sh);slab(0,0,U*2,V*2,7,iv,wine,nav)
+ slab(0,0,U*1.93,V*1.93,2,k==='boats'||k==='flume'?'#43d5d9':d,nav,ink,7)
+ if(k==='rail'||k==='flume'||k==='kart'||k==='cars'){
+ let flat=k==='kart'||k==='cars',fl=k==='flume',H=flat?0:Math.min(135,R*1.4)
+ if(flat){
+ slab(0,0,U*.77,V*.77,4,'#7dc667','#336655',nav,10)
+ for(let j of [-1,1]){let [x,y]=iso(j*U*.26,0,14);pennant(x,y)}
+ label(k==='kart'?'RACEWAY':'GO!',0,-20,U*.6,Math.min(18,V*.24),iv,ink,.5)
+ }else if(fl){
+ for(let j=0;j<20;j++){let [x,y]=iso(U*.33*C(j*1.6),V*.33*S(j),13);b(x,y,10+5*S(j+t*2),2,iv)}
+ }else{
+ for(let j of [-1,1]){let [x,y]=iso(j*U*.38,0,12);pennant(x,y)}
+ }
+ function lane(a,r=1,water=false){return iso(U*.81*r*C(a),V*.8*r*S(a),12+(water?H*.37:H)*(.52+.28*C(3*a)+.20*S(a*2)))}
+ for(let water of fl?[true,false]:[false]){
+ let pt=a=>lane(a,water?.61:1,water)
+ if(!flat)A(18,(j,a)=>{let p=pt(a),q=iso(U*.81*C(a)*(water?.61:1),V*.8*S(a)*(water?.61:1),10);bar(q,p,3,nav);l(q,pt(a+P/18),iv,2)})
+ let track=A(72,(j,a)=>pt(a));track.push(track[0])
+ for(let [color,s] of [[ink,water?23:flat?17:9],[water?'#45bcff':flat?'#5e6572':c,water?19:flat?14:7],[water?'#c7ffff':flat?iv:gold,2]]){
+ g.beginPath();for(let p of track)g.lineTo(...p);g.strokeStyle=color;g.lineWidth=s;g.stroke()}
+ A(flat?5:water?2:4,(j,a)=>{let p=pt(T*(water?.44:flat?1.18:.78)-(water||flat?a:j*.19));cart(p[0],p[1]+(name==='Phoenix'?9:-4),j+i,.81)})
+ }
+ }else if(k==='tower'||k==='sling'||k==='rope'){
+ let H=k==='rope'?R*1.7:k==='sling'?252:name==='Astro Tower'?304:R*3.4
+ for(let side of k==='tower'?[0]:[-1,1]){
+ let x=side*U*.71
+ for(let j of [-7,7])bar([x+j,-10],[x+j,-H],4,c)
+ for(let y=14;y<H;y+=13)l([x-7,-y],[x+7,-y-12],gold,3)
+ o(x,-H,15,nav,7);o(x,-H-4,14,gold,6);pennant(x,-H)
+ }
+ if(k==='rope'){
+ for(let j=1;j<=3;j++)for(let n=0;n<16;n++){let x=(n-8)*U*.087;let y=-j*H*.26+9*C(x/U*2);b(x,y,U*.08,6,gold);l([x,y],[x,y-15],iv,1)}
+ }else{
+ let y=-20-(H-37)*(.5+.5*S(T*1.32))**2
+ if(k==='sling')for(let j of [-1,1])bar([j*U*.71,-H],[0,y],2,iv)
+ else ring(26,y,9,red,nav)
+ for(let j of [-1,0,1])cart(j*15,y+4,i+1,.7)
+ }
+ }else if(k==='arm'||k==='ship'||k==='tilt'){
+ let H=k==='ship'?R*1.2:R*2.15,theta=k==='ship'?1.04*S(T):T*1.43
+ for(let j of [-1,1])bar([j*R*.75,-7],[0,-H-18],8,nav)
+ at(0,-H-18,theta,()=>{
+ let r=H*.88
+ bar([0,k==='ship'?0:-r],[0,r],7,c)
+ if(k==='ship'){path([[-R,-1+r],[R,-1+r],[R*.55,r+21],[-R*.55,r+21]],wine);b(-R,r-3,2*R,6,gold);A(5,j=>o((j-2)*R*.25,r+10,3,iv))}
+ else for(let j of [-1,1])at(0,r*j,T*2,()=>{o(0,0,23,nav);A(6,(u,a)=>cart(21*C(a),21*S(a),u,.64))})
+ })
+ o(0,-H-18,11,gold);o(0,-H-18,6,red)
+ }else if(k==='ghost'){
+ slab(0,0,U*2,V*2,65,'#744979','#352146',nav)
+ A(3,j=>{let x=(j-1)*U*.52;let y=-54+x*.5;path([[x-22,y],[x,y-45],[x+22,y]],ink);o(x,y-14,6,'#89ff78');o(x,y-14,3,ink,6)})
+ for(let j of [-1,1]){o(j*14,-21,12,ink,20);o(j*14-4,-23,3,gold);o(j*14+4,-23,3,gold)}
+ cart(S(T)*26,-3,i)
+ }else if(k==='rainbow'){
+ for(let j of [-1,1])bar([j*30,-8],[0,-68])
+ A(12,(j,a)=>{a+=T*.42;let p=[46*C(a),46*S(a)-68];l([0,-68],p,iv,3);cart(...p,j,.63)})
+ o(0,-68,11,gold)
+ }else{
+ let fly=k==='fly',H=fly?195:k==='jets'?58:40
+ ring(R,-16,8,c,nav)
+ bar([0,-11],[0,-H],9,gold)
+ A(8,(j,a)=>{
+ a+=T*(fly?1.28:.89)
+ let x=C(a)*R,y=S(a)*R*.45-(fly?H*.66:k==='jets'?46+19*S(a*2):-4+24)
+ bar([C(a)*R*.46,-H+S(a)*R*.2],[x,y],fly?1:3,iv)
+ if(k==='pony'){o(x,y-5,10,iv,5);o(x+8,y-11,4,sand);b(x-3,y-11,7,5,c)}
+ else cart(x,y,j,.82)
+ })
+ ring(R*.56,-H-5,6,gold,c);A(10,(j,a)=>path([[0,-H-29],[R*.56*C(a),-H-5+R*.24*S(a)],[R*.56*C(a+P/10),-H-5+R*.24*S(a+P/10)]],j%2?c:iv))
+ pennant(0,-H-29)
+ }
+ const title=name.split(' •')[0].toUpperCase(),z=Math.min(146,Math.max(58,title.length*7))
+ at(-V,U*.12+V*.5,0,()=>{g.transform(1,.5,0,1,0,0);b(-z/2,-19,z,19,ink);b(-z/2+1,-18,z-2,2,gold);label(title,0,-8,z-8,11,iv)})
+ g.restore();return
+ }
+
  if(kind==='wheel'){
  slab(12,2,270,115,1,sh,sh,sh);slab(0,0,260,110,12,iv,sand,wine)
  const pt=(a,r,f=0)=>[C(a)*r*.94-f*14,S(a)*r*.97+C(a)*r*.16-240+f*10]
@@ -4211,8 +4298,8 @@ const CI=(()=>{
 const X=(x,y)=>(x-y)*10,Y=(x,y)=>(x+y)*5
 const places=[
  ['Stillwell Avenue',410,26],['Nathan’s • Boardwalk',478,190],['Steeplechase Pier',220,457],
- ['Parachute Jump',128,180],['B&B Carousell',202,177],['Thunderbolt',294,134],
- ['Wonder Wheel',541,151],['Luna Park',600,83],['Cyclone',674,83],['NY Aquarium',793,176],
+ ['Parachute Jump',128,180],['B&B Carousell',202,177],['Thunderbolt',302,134],
+ ['Wonder Wheel',541,151],['Luna Park',600,56],['Cyclone',674,83],['NY Aquarium',793,176],
  ['Atlantic shallows',475,338],['Beach volleyball',360,254],['Steeplechase Plaza',224,191]
 ].map(([name,x,y])=>({name,x,y}))
 let city=[],walls=[],paws=[],a,flight=[],notice='',until=0,aim=-1,zoom=1,burst=-10,next=0,path=[],trailUntil=0,look=0
@@ -4220,7 +4307,35 @@ function add(f,k,x,y,w=0,h=0){
  let o={f,k,x,y,w,h};city.push(o);if(w)walls.push(o)
 }
 for(let [k,x,y,w,h] of [['station',410,10,50,18],['nathan',478,176,24,12],['aquarium',793,148,60,32],['nathan',380,62,24,12]])add(ciFacade,k,x,y,w,h)
-for(let [k,x,y,w,h] of [['wheel',541,134,26,12],['cyclone',674,65,66,14],['bolt',294,116,56,12],['jump',128,159,12,12],['carousel',202,160,14,14],['luna',600,70,21,6],['spin',631,124,14,14],['spin',332,152,14,14],['carousel',510,94,14,14],['spin',563,81,14,14],['carousel',670,158,14,14],['luna',603,171,21,6]])add(ciRide,k,x,y,w,h)
+for(let [k,x,y,w,h] of [['wheel',541,134,26,12],['cyclone',674,65,66,14],['bolt',302,116,56,12],['jump',128,159,12,12],['carousel',202,160,14,14],['luna',600,50,21,6],['luna',600,182,21,6]])add(ciRide,k,x,y,w,h)
+// Coordinates preserve the operator maps' clusters and pedestrian aisles.
+const rides=[
+ ['Sling Shot',453,146,16,12,'sling'],['Zenobio',443,91,16,13,'arm'],
+ ['Sky Chaser',317,145,17,31,'rope'],['Electric Eden Raceway',375,117,43,33,'kart'],
+ ['Astro Tower',335,100,10,10,'tower'],['Brooklyn Flyer',590,95,12,12,'fly'],
+ ['Coney Clipper',648,134,17,11,'ship'],['Electro Spin',582,125,12,12,'tilt'],
+ ['Endeavor',336,140,11,11,'tilt'],['Luna 360',650,111,12,12,'arm'],
+ ['Soarin’ Eagle',431,122,21,30,'rail'],['Steeplechase',476,122,21,41,'rail'],
+ ['The Tickler',583,66,21,19,'rail'],['Atlantic Aviator',620,108,11,11,'jets'],
+ ['Clockworkz',610,127,11,11,'gear'],['Tony’s Express',250,137,40,52,'flume'],
+ ['Circus Coaster',585,151,15,12,'rail'],['Hang Glider',633,123,12,11,'jets'],
+ ['Coney Tower',623,143,9,9,'tower'],['Lynn’s Trapeze',606,148,12,12,'fly'],
+ ['WindstarZ',612,173,10,10,'jets'],['Brooklyn Barge',682,154,14,9,'ship'],
+ ['Convoy',622,66,15,10,'cars'],['Magic Bikes',661,156,10,10,'jets'],
+ ['Seaside Swing',640,171,10,8,'ship'],['Speed Boat',645,151,10,10,'boats'],
+ ['Tea Party',590,171,10,10,'cups'],['Circus Candy',634,96,10,10,'cups'],
+ ['Fire Patrol',651,92,10,10,'cars'],['Rainbowheel',675,95,10,10,'rainbow'],
+ ['Sky Tykes',316,172,13,8,'rope'],['Grand Prix',619,85,16,10,'kart'],
+ ['Mini Mouse',697,99,19,12,'rail'],
+ ['Phoenix',545,95,32,20,'rail'],['Spook-A-Rama',507,132,11,19,'ghost'],
+ ['Bumper Cars',520,102,12,17,'kart'],['Thunderbolt • Music',506,98,10,11,'tilt'],
+ ['Stop the Zombies',519,126,9,10,'ghost'],['Deno’s Carousel',539,157,11,10,'pony'],
+ ['Jets',515,154,9,9,'jets'],['Samba',505,171,8,8,'cups'],['Boats',519,171,9,9,'boats'],
+ ['Dizzy Dragons',539,173,9,9,'cups'],['Fire Engines',555,172,10,9,'cars'],
+ ['Jump Around',526,155,8,8,'gear'],['Big Trucks',558,150,9,12,'cars'],
+ ['Pony Carts',559,118,10,9,'pony'],['Super Shot',560,135,7,7,'tower']
+]
+for(const [i,[name,x,y,w,h,type]] of rides.entries())add(ciRide,{name,type,i,w,h},x,y,w,h)
 function free(x,y){
  if(x<2||x>898||y<2||y>469)return false
  if(y>206)return y<=342+4*sin(x/38)||abs(x-220)<(y<450?7.4:15.4)
@@ -4228,6 +4343,7 @@ function free(x,y){
 }
 const roads=[50,128,220,257,347,410,498,568,600,652,720,855]
 for(let y of [11,60,174,108,144])for(let x=14;x<900;x+=18){
+ if(y!==11&&x>225&&x<715&&y>65&&y<168)continue
  if(y===11&&abs(x-410)<39||y!==11&&roads.some(r=>abs(r-x)<16)||walls.some(o=>abs(o.x-x)<o.w/2+12&&abs(o.y-y)<o.h/2+14))continue
  if(y===11||y===174||y===60||(x*7+y*13)%11<4)add(ciFacade,['ice','shop','pizza','arcade'][(floor(x/18)+floor(y/3))%4],x,y,14,10)
 }
@@ -4408,16 +4524,72 @@ function ground(x0,x1,y0,y1){
  }
  passing();ciShore(x0,x1,y0,y1)
 }
+const locals=[]
+function pack(){
+ locals.length=0
+ let serial=0,coat=0
+ function resident(x,y,kind){
+  if(!free(x,y)||places.slice(0,3).some(q=>hypot(q.x-x,q.y-y)<6))return
+  let i=serial++,k=kind??[0,2,0,1,0,4,0,3,0][i%9]
+  locals.push({x,y,x0:x,y0:y,k,coat:k?0:coat++%7,dir:i%8-4,ang:i*2.4,timer:.4+i%6*.36,step:0,moving:false,heart:0,reply:0,id:i})
+ }
+ resident(395,27,1);resident(416,23,0);resident(470,195,3)
+ for(let i=0;i<64;i++){
+ let x=8+i*14
+ resident(x,191+6*sin(i*7));resident(x,244+59*cos(i*3.2))
+ if(i%2)resident(x,26)
+ }
+ for(let x=129;x<795;x+=14)for(let y of [55,82,106,131,157,181])resident(x+4*sin(y+x),y+3*cos(x))
+ for(let y=215;y<441;y+=28)resident(220+3*sin(y),y)
+ resident(731,191,5)
+}
+function neighbors(dt){
+ for(let o of locals){
+  let dx=a.x-o.x,dy=a.y-o.y,r=hypot(dx,dy)
+  if(r>115)continue
+  o.heart=max(0,o.heart-dt)
+  if(r>4)o.met=false
+  if(r<2.8&&!o.met){o.met=true;o.heart=1.6}
+  let come=o.reply>t&&r>2.7&&r<17
+  if((o.timer-=dt)<=0){
+   o.timer=.8+((o.id*11+floor(t*2))%13)*.17
+   o.moving=!o.moving
+   o.ang=hypot(o.x-o.x0,o.y-o.y0)>5?atan2(o.y0-o.y,o.x0-o.x):o.ang+1.93+sin(o.id+t)
+  }
+  if(come||r<2.8){o.ang=atan2(dy,dx);o.moving=come}
+  let u=cos(o.ang),v=sin(o.ang)
+  o.dir=round(atan2(u-v,(u+v)/2)*4/PI)
+  if(!o.moving)continue
+  let step=dt*[1.45,1.08,2.7,1.6,1.38,1.86][o.k]*(come?2:1),x=o.x+u*step,y=o.y+v*step
+  if(!free(x,y)||places.slice(0,3).some(q=>hypot(q.x-x,q.y-y)<4.5)||locals.some(b=>b!==o&&abs(x-b.x)<1.9&&hypot(x-b.x,y-b.y)<1.9)){
+   o.ang+=2.2;o.timer=.35;o.moving=false;continue
+  }
+  o.x=x;o.y=y;o.step+=step*[3,3,2,4,4,2][o.k]
+ }
+}
+function approach(x,y){
+ for(let r=0;r<=42;r+=2)for(let i=0;i<24;i++){
+  let u=round((x+r*sin(i*PI/12))/2)*2,v=round((y+r*cos(i*PI/12))/2)*2
+  if(free(u,v))return {x:u,y:v}
+ }
+}
+for(let [name,x,y,w,h] of [...rides,['Leti’s Treasure',250,137,40,52]]){
+ places.push({name,...approach(x+(name.startsWith('Leti')?15:0),y+h/2+4)})
+}
+for(let o of places)if(!free(o.x,o.y)||!free(round(o.x/2)*2,round(o.y/2)*2))Object.assign(o,approach(o.x,o.y))
+
 function note(s){notice=s;until=t+3.1;$('voice').textContent=s}
 function initial(){return {x:402,y:27,step:0,bits:0,dir:2,q:0}}
-function validate(o){return o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&free(o.x,o.y)&&Number.isInteger(o.step)&&o.step>=0&&o.step<=3&&Number.isInteger(o.bits)&&o.bits>=0&&o.bits<15}
+function validate(o){
+ if(o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=2&&o.x<=898&&o.y>=2&&o.y<=206&&!free(o.x,o.y))Object.assign(o,approach(o.x,o.y))
+ return o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&free(o.x,o.y)&&Number.isInteger(o.step)&&o.step>=0&&o.step<=3&&Number.isInteger(o.bits)&&o.bits>=0&&o.bits<15}
 function read(){try{let v=JSON.parse(localStorage.getItem(ciKey));if(validate(v))return v}catch{}return initial()}
 function store(){if(restoring||!a)return;try{localStorage.setItem(ciKey,JSON.stringify({x:a.x,y:a.y,step:a.step,bits:a.bits}))}catch{unsaved=true}}
 function start(reset=false){
  if(!reset)save()
  ciOn=true;bridgeScale=2;resize();$('hopDog').hidden=true;$('act').hidden=false;$('act').textContent='Zoom'
  a={...initial(),...(reset?{}:read()),speed:0,dir:2,q:0};paws=[];flight=[];aim=-1;path=[];trailUntil=burst=-10;zoom=1
- menu('');if(reset)store();note(a.step<3?'Find Dino • Sniff for a trail':'Dino is safe • Free walk')
+ pack();menu('');if(reset)store();note(a.step<3?'Find Dino • Sniff for a trail':'Dino is safe • Free walk')
 }
 function leave(){store();ciOn=false;bridgeScale=bridgeOn?2:1;resize();$('act').hidden=bridgeOn;$('hopDog').hidden=!bridgeOn}
 let grid
@@ -4456,6 +4628,7 @@ function act(v){
  if(v==='bark'){
  if(t-burst<.5)return
  woof(leadDog(),0);burst=t
+ for(let o of locals)if(distance(o)<12){o.reply=t+3.4;o.heart=1.6}
  let list=pests(),hit=0
  for(let b of list)if(distance(b)<6.6){flight.push({...b,start:t});hit++;a.bits|=1<<b.id}
  if(hit){
@@ -4470,6 +4643,7 @@ function act(v){
  gesture=gesture==='sit'&&v==='sit'?'':v;gestureStart=t
 }
 function tick(dt){
+ neighbors(dt)
  let u=joy[0]+(+!!(keys.KeyD||keys.ArrowRight))-(+!!(keys.KeyA||keys.ArrowLeft)),v=joy[1]+(+!!(keys.KeyS||keys.ArrowDown))-(+!!(keys.KeyW||keys.ArrowUp)),r=hypot(u,v)
  let d=throttle(min(1,r)),speed=d*(hypot(...joy)>.08||keys.ShiftLeft||keys.ShiftRight?11.2:keys.KeyC?1.1:3.2)
  let sand=a.y>206&&a.y<328&&abs(a.x-220)>8
@@ -4529,12 +4703,13 @@ function render(){
  let occl=abs(dx)/(o.w?5*(o.w+o.h)+22:33)
  if(o.f!==backBlock&&dy>0&&dy<(o.w?430:65)&&occl<1)g.globalAlpha=1-.65*min(1,dy/22,(1-occl)*5,((o.w?430:65)-dy)/22)
  decoration(o)
- },o.w?(o.w>30||o.f===ciRide?505:205):o.k==='flags'?175:90)
+ },o.w?(o.w>30||typeof o.k==='string'&&o.f===ciRide?505:210):o.k==='flags'?175:90)
+ for(let o of locals)place(o,()=>{g.scale(.66,.66);actor(o)})
  for(let i=0;i<72;i++){
   let x=8+(i*137)%883+6*cos(t*.27+i),y=i%2?194+2*sin(t*.3+i):310+9*sin(i+t*.24)
-  if(abs(x-220)<14||abs(x-478)<13)continue
+  if(abs(x-220)<14||abs(x-478)<13||!(i%3))continue
   place({x,y},()=>{if(i%3){g.scale(.78,.78);spanBird({id:i,flip:sin(t*.27+i)<0?1:-1})}
-  else paintPet(g,i%5,i%7,sin(t*.27+i)<0?1:-3,floor(t*6+i)%6,30)})
+  })
  }
  for(let b of pests())place(b,()=>b.rat?rat(b):spanBird(b))
  const dog=places[min(2,a.step)]
@@ -4562,6 +4737,10 @@ function render(){
  panel(8,9,128,22);label(text,72,24,11,gold)
  let near=distance(dog)<10&&a.step<3
  let info=t<until?notice:near?'Bark • '+pests().length+' left':aim>=0?places[aim].name+' · '+round(distance(places[aim]))+' m':a.step===3?'Free walk • Trails':('Sniff • '+dog.name)
+ if(!near&&t>=until&&aim<0){
+ let q=places.slice(13).find(o=>distance(o)<8)
+ if(q)info=q.name
+ }
  let w=min(W-14,info.length*6.8+18);panel(mx-w/2,H-33,w,22);label(info,mx,H-18,min(11,(w-8)/(.61*info.length)))
 }
 function atlas(){
@@ -4573,7 +4752,7 @@ function atlas(){
  box(0,29,900,16,'#496372')
  for(let r of roads)box(r-4,45,8,139,cream)
  box(0,184,900,22,'#ac6549');box(212,205,16,265,'#ac6549')
- for(let o of walls)box(o.x-o.w/2,o.y-o.h/2,o.w,o.h,o.f===ciRide?'#ba4046':'#225365')
+ for(let o of walls)box(o.x-o.w/2,o.y-o.h/2,o.w,o.h,o.f===ciRide?(o.x<410?'#b84235':o.x<498?'#8a439d':o.x<568?'#bd3661':'#216da1'):'#225365')
  g.restore()
  for(let i of [0,1,2,3,6,9]){
  let o=places[i],px=x+10+o.x*s,py=y+o.y*s
@@ -4597,10 +4776,17 @@ function book(row,head){
  if(a.step<3)row('Find Dino',()=>{menu('');sniffTrail()},places[a.step].name)
  row('Change view',()=>{menu('');cycle()},'Zoom')
  row('Hide trail',()=>{aim=-1;path=[];menu('')})
- lineText('WALK TO A LANDMARK','h3')
- places.forEach((o,i)=>row((i+1)+'  '+o.name,()=>{menu('');track(i)},round(distance(o))+' m',i===aim))
+ lineText('Bark to call nearby dogs. Walk up to say hello. Look for a unicorn near the aquarium.')
+ lineText('LANDMARKS & RIDES','h3')
+ let zones=['Landmarks','West • South Brooklyn Cove','Stillwell • Scream Zone','Deno’s Wonder Wheel Park','East • Luna Park']
+ zones.forEach((zone,j)=>{
+ lineText(zone,'h3')
+ places.forEach((o,i)=>{
+ if((i<13?0:o.x<410?1:o.x<498?2:o.x<568?3:4)===j)row((i+1)+'  '+o.name,()=>{menu('');track(i)},round(distance(o))+' m',i===aim)
+ })
+ })
 }
-return {store,start,leave,read,validate,tick,render,act,cycle,book,tap,sniffTrail,dino,route,places,free,get dog(){return a},get trail(){return path},get rescue(){return pests()}}
+return {locals,rides,walls,store,start,leave,read,validate,tick,render,act,cycle,book,tap,sniffTrail,dino,route,places,free,get dog(){return a},get trail(){return path},get rescue(){return pests()}}
 })()
 
 let walkCursor=0
@@ -4620,7 +4806,7 @@ function levels(){
 if(!levelInfo)levelInfo=[0,1,2].map(walkSummary).concat((spanRead()?.gone.length||0)+' / 25 birds away',CI.read().step+' / 3 Dino rescues')
 let w=min(W-12,348),m=W/2
 panel(m-w/2,7,w,351)
-label('B A Y G L',m,36,23,gold);label('FIVE WALKS   /   1.16.0',m,55,10)
+label('B A Y G L',m,36,23,gold);label('FIVE WALKS   /   1.17.0',m,55,10)
 for(let i=0;i<5;i++){
  let y=77+i*56;box(m-w/2+11,y,w-22,52,['#285344','#285069','#33496b','#854942','#266560'][i])
  at(m-w/2+37,y+37,()=>{if(i===4)CI.dino(9,33);else if(i===3)spanBird({id:1,p:true},false)
@@ -4718,7 +4904,7 @@ async function checkGame(){
  }catch{appState('Update check unavailable. Try again online.')}
 }
 function appPanel(row){
- lineText('BAYGL   /   1.16.0','h3')
+ lineText('BAYGL   /   1.17.0','h3')
  let note=document.createElement('p');note.id='appStatus';note.textContent=offlineState;note.setAttribute('role','status');listBody.append(note)
  row(updateAvailable?'Save and update':'Check for updates',checkGame).id='checkGame'
  if(!matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches&&!navigator.standalone){

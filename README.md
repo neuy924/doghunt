@@ -1,4 +1,4 @@
-# Baygl • Five Walks 1.16.0
+# Baygl • Five Walks 1.17.0
 
 A static, installable game for keyboard and touch. All five walks, sound and existing artwork are embedded in index.html. Stella and Edie use two local gait sheets and a shared action atlas. No build step or external asset service is required.
 
@@ -27,7 +27,7 @@ Publish each future release as a complete set in one commit at the same address.
 
 For a local test, run `python3 -m http.server 8000` in the extracted folder and open http://localhost:8000/. Opening index.html directly cannot install a service worker. For direct file use, choose the separate standalone HTML edition.
 
-## 1.16.0
+## 1.17.0
 
 Walk IV • Brooklyn Bridge. Press 4, choose a dog, approach both friends, and bark with Space or F. E reveals a target. M shows remaining birds. Choosing a new leader starts a fresh run.
 
